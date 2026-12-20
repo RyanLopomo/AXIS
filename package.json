@@ -1,25 +1,57 @@
 {
   "scripts": {
+    "predev": "node --import tsx scripts/check-dev-database.ts",
     "dev": "next dev",
+    "dev:site": "node scripts/dev-static.mjs",
     "build": "next build",
     "start": "next start",
-    "test:public": "playwright test"
+    "lint": "eslint app src tests scripts proxy.ts",
+    "typecheck": "tsc --noEmit",
+    "test:public": "playwright test",
+    "db:migrate": "node --env-file-if-exists=.env.local --import tsx scripts/database.ts migrate",
+    "db:seed": "node --env-file-if-exists=.env.local --import tsx scripts/database.ts seed",
+    "admin:create": "node --env-file-if-exists=.env.local --import tsx scripts/database.ts create-admin",
+    "admin:recover": "node --env-file-if-exists=.env.local --import tsx scripts/database.ts recover-admin",
+    "test:commerce": "node --env-file-if-exists=.env.local --import tsx --test tests/commerce/*.test.ts",
+    "test:admin": "playwright test --config playwright.commerce.config.ts",
+    "db:backup": "node --env-file-if-exists=.env.local --import tsx scripts/backup.ts",
+    "release:upload": "node --env-file-if-exists=.env.local --import tsx scripts/release.ts",
+    "security:scan": "node --import tsx scripts/security-scan.ts"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "3.1184.0",
+    "@aws-sdk/s3-request-presigner": "3.1184.0",
+    "@next/env": "16.5.0",
     "@splinetool/react-spline": "^4.1.0",
+    "file-type": "22.3.0",
     "framer-motion": "^12.42.0",
     "gsap": "^3.15.0",
     "lucide-react": "^1.21.0",
-    "next": "^16.2.9",
+    "mediabunny": "1.66.5",
+    "mercadopago": "3.6.2",
+    "next": "16.5.0",
+    "pg": "8.23.1",
     "react": "^19.2.7",
-    "react-dom": "^19.2.7"
+    "react-dom": "^19.2.7",
+    "sharp": "0.35.6",
+    "stripe": "23.2.0",
+    "zod": "4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.64.1",
     "@tailwindcss/postcss": "^4.3.1",
     "@types/node": "26.0.1",
+    "@types/pg": "8.23.1",
     "@types/react": "19.2.17",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "16.5.0",
+    "lighthouse": "13.7.0",
     "tailwindcss": "^4.3.1",
+    "tsx": "4.23.15",
     "typescript": "6.0.3"
+  },
+  "engines": {
+    "node": "24.x"
   }
 }

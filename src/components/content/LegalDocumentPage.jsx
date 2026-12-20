@@ -4,6 +4,7 @@ import { useSitePreferences } from "../../context/site-preferences";
 import { siteLegalDocuments } from "../../data/siteLegalDocuments";
 import { institutionalData } from "../../config/institutionalData";
 import { InstitutionalContactDetails } from "./InstitutionalContactDetails";
+import { useCompany } from "../../context/public-site";
 
 const links = [
   { scope: "privacy", href: "https://www.gov.br/anpd/pt-br/assuntos/titular-de-dados-1/direito-dos-titulares", pt: "ANPD: direitos dos titulares", en: "ANPD: data subject rights" },
@@ -11,9 +12,10 @@ const links = [
 
 export function LegalDocumentPage({ kind }) {
   const { language } = useSitePreferences();
+  const company = useCompany();
   const text = siteLegalDocuments[language] || siteLegalDocuments["pt-BR"];
   const isPrivacy = kind === "privacy";
-  const sections = isPrivacy ? text.privacy : text.terms;
+  const sections = (isPrivacy ? text.privacy : text.terms).map(([title, body]) => [title, body.replaceAll(institutionalData.privacyEmail, company.privacyEmail)]);
   const title = isPrivacy ? text.privacyTitle : text.termsTitle;
 
   return (

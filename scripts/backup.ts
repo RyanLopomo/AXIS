@@ -1,0 +1,12 @@
+import { spawn } from 'node:child_process';
+import { createWriteStream } from 'node:fs';
+import path from 'node:path';
+const url=new URL(process.env.DATABASE_URL!);const output=process.argv[2];
+if(!output||!output.endsWith('.dump'))throw new Error('Informe caminho privado para backup .dump fora do Git.');
+const destination=path.resolve(output);
+const env={...process.env,PGHOST:url.hostname,PGPORT:url.port||'5432',PGDATABASE:url.pathname.slice(1),PGUSER:decodeURIComponent(url.username),PGPASSWORD:decodeURIComponent(url.password),PGSSLMODE:url.searchParams.get('sslmode')||'prefer'};
+const child=spawn(process.env.PG_DUMP_BIN||'pg_dump',['--format=custom','--no-owner','--no-privileges'],{env,windowsHide:true});
+const stream=createWriteStream(destination,{flags:'wx',mode:0o600});child.stdout.pipe(stream);
+child.stderr.resume();child.on('error',()=>{console.error('pg_dump indisponível. Configure PG_DUMP_BIN.');process.exitCode=1;});
+child.on('close',code=>{if(code){console.error('Backup falhou; arquivo parcial não é restaurável.');process.exitCode=1;}else console.log('Backup gravado. Valide com pg_restore em banco isolado.');});
+stream.on('error',()=>{child.kill();console.error('Não foi possível gravar o backup.');process.exitCode=1;});

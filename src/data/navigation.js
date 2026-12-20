@@ -15,3 +15,10 @@ export const navigationItems = [
   // Link para a seção de Contato.
   { label: "Contato", href: "#contato" },
 ];
+
+export const astockNavigationItems = [
+  { label: { "pt-BR": "Visão geral", en: "Overview" }, href: "#visao-geral" },
+  { label: { "pt-BR": "Funcionalidades", en: "Features" }, href: "#funcionalidades" },
+  { label: { "pt-BR": "Como funciona", en: "How it works" }, href: "#como-funciona" },
+  { label: { "pt-BR": "Download", en: "Download" }, href: "#download" },
+];

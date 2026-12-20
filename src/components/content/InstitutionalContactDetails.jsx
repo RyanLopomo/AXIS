@@ -1,6 +1,8 @@
+import { useCompany } from "../../context/public-site";
 import { institutionalData } from "../../config/institutionalData";
 
 export function InstitutionalContactDetails({ language = "pt-BR" }) {
+  const company = useCompany();
   const isEnglish = language === "en";
 
   return (
@@ -13,7 +15,7 @@ export function InstitutionalContactDetails({ language = "pt-BR" }) {
       {institutionalData.contactAddress && !institutionalData.contactAddressComplete ? <p className="text-xs leading-5">{isEnglish ? "Partial address: neighborhood, city/state, and postal code pending." : "Endereço parcial: bairro, cidade/UF e CEP pendentes."}</p> : null}
       <p>
         <strong className="text-[var(--axis-fg)]">{isEnglish ? "Privacy" : "Privacidade"}:</strong>{" "}
-        <a className="text-cyan-300 hover:text-cyan-200" href={`mailto:${institutionalData.privacyEmail}`}>{institutionalData.privacyEmail}</a>
+        <a className="text-cyan-300 hover:text-cyan-200" href={`mailto:${company.privacyEmail}`}>{company.privacyEmail}</a>
       </p>
       <p>
         <strong className="text-[var(--axis-fg)]">{isEnglish ? "Official website" : "Site oficial"}:</strong>{" "}

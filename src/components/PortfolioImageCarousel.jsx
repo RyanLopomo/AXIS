@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
@@ -29,7 +29,8 @@ export function PortfolioImageCarousel({
   const currentDescription = localize(currentSlide.description);
 
   useEffect(() => {
-    setPortalRoot(document.body);
+    const timer = window.setTimeout(() => setPortalRoot(document.body), 0);
+    return () => window.clearTimeout(timer);
   }, []);
 
   useEffect(() => {
@@ -58,6 +59,10 @@ export function PortfolioImageCarousel({
     onSlideChange?.(slideKey, currentSlide);
   }, [currentSlide, onSlideChange, slideKey]);
 
+  const moveBy = useCallback((amount) => {
+    setIndex((currentIndex) => (currentIndex + amount + images.length) % images.length);
+  }, [images.length]);
+
   useEffect(() => {
     if (!isOpen) return undefined;
 
@@ -75,11 +80,7 @@ export function PortfolioImageCarousel({
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isOpen, images.length]);
-
-  function moveBy(amount) {
-    setIndex((currentIndex) => (currentIndex + amount + images.length) % images.length);
-  }
+  }, [isOpen, moveBy]);
 
   function pauseForTouch(event) {
     if (event.pointerType === "touch") setIsPaused(true);

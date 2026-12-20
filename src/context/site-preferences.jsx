@@ -10,6 +10,7 @@ export function SitePreferencesProvider({ children }) {
   const [preferencesLoaded, setPreferencesLoaded] = useState(false);
 
   useEffect(() => {
+    const timer = window.setTimeout(() => {
     try {
       const storedLanguage = window.localStorage.getItem("axis-language");
       const storedTheme = window.localStorage.getItem("axis-theme");
@@ -25,6 +26,8 @@ export function SitePreferencesProvider({ children }) {
       // Browsing remains available when browser storage is disabled.
     }
     setPreferencesLoaded(true);
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, []);
 
   useEffect(() => {

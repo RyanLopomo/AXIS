@@ -3,6 +3,7 @@ import path from "path";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  serverExternalPackages: ["mediabunny"],
   async headers() {
     return [{
       source: "/:path*",
@@ -14,7 +15,10 @@ const nextConfig: NextConfig = {
         { key: "X-DNS-Prefetch-Control", value: "off" },
         { key: "Content-Security-Policy", value: "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'" },
       ],
-    }];
+    }, ...["/admin/:path*", "/api/:path*", "/compra/:path*", "/recuperar"].map(source => ({source,headers:[
+      {key:"Cache-Control",value:"private, no-store, max-age=0"},
+      {key:"X-Robots-Tag",value:"noindex, nofollow"},
+    ]}))];
   },
   turbopack: {
     root: path.resolve(__dirname),

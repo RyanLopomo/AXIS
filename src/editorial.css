@@ -1,0 +1,658 @@
+/* Camada editorial da home (decisão do proprietário em 14/12/2026).
+   Fica por cima de redesign.css e motion.css, só dentro de .ed-home, para
+   não tocar /astock, /axisclipes, /termos e /privacidade.
+   Princípios: manchete serifada em escala de capa, texto em Inter, filetes
+   finos no lugar de brilho, figuras com legenda, ciano só como acento. */
+
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/instrument-serif-0.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/instrument-serif-italic-0.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+.ed-home {
+  --ed-serif: "Instrument Serif", "Times New Roman", Georgia, serif;
+  --ed-sans: Inter, system-ui, sans-serif;
+  --ed-rule: color-mix(in srgb, var(--axis-fg) 16%, transparent);
+  --ed-quiet: color-mix(in srgb, var(--axis-fg) 62%, transparent);
+  font-family: var(--ed-sans);
+}
+
+/* ---------- Tipografia ---------- */
+
+.ed-home :is(.rd-title, .rd-hero-title, .rd-display, .rd-showcase-name, .rd-reward-title) {
+  font-family: var(--ed-serif);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.ed-home .rd-title {
+  font-size: clamp(3rem, 7.2vw, 6.75rem);
+  line-height: 0.92;
+}
+
+.ed-home .rd-showcase-name {
+  font-size: clamp(2.6rem, 5.5vw, 4.75rem);
+  line-height: 0.95;
+}
+
+.ed-home :is(.rd-title, .rd-hero-title) em {
+  font-style: italic;
+  color: var(--rd-accent);
+}
+
+/* Rótulo de seção: número, nome e filete até a margem. */
+.ed-home .rd-eyebrow {
+  font-family: var(--ed-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--ed-quiet);
+}
+
+.ed-home .ed-rule {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.ed-home .ed-rule[data-index]::before {
+  content: attr(data-index);
+  font-variant-numeric: tabular-nums;
+  color: var(--rd-accent);
+}
+
+.ed-home .ed-rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--ed-rule);
+}
+
+/* Primeiro parágrafo como "olho" da matéria; os demais, texto corrido. */
+.ed-home .rd-split-copy .rd-lead {
+  max-width: 36rem;
+}
+
+.ed-home .rd-split-copy .rd-title + .rd-lead {
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  font-size: clamp(1.15rem, 1.7vw, 1.45rem);
+  line-height: 1.5;
+  color: var(--axis-fg);
+}
+
+/* Etiquetas viram lista corrida separada por barras. */
+.ed-home .rd-chips {
+  gap: 0.35rem 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--ed-rule);
+}
+
+.ed-home .rd-chips li {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  font-size: 0.85rem;
+  color: var(--ed-quiet);
+}
+
+.ed-home .rd-chips li + li::before {
+  content: "/";
+  margin: 0 0.75rem;
+  color: var(--ed-rule);
+}
+
+/* ---------- Hero ---------- */
+
+.ed-home .ed-hero {
+  display: block;
+  min-height: auto;
+  padding-block: clamp(8rem, 16vh, 10rem) clamp(4rem, 8vw, 6rem);
+}
+
+.ed-hero-grid {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.5rem);
+}
+
+.ed-home .ed-hero .rd-hero-title {
+  font-size: clamp(4.6rem, 15.5vw, 15rem);
+  line-height: 0.84;
+  color: var(--axis-fg);
+}
+
+.ed-home .ed-hero .ed-indent {
+  padding-left: clamp(2.5rem, 16vw, 15rem);
+}
+
+.ed-home .ed-hero .rd-hero-tail {
+  margin-top: 0.35em;
+  padding-left: 0.04em;
+  font-size: 0.3em;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--ed-quiet);
+}
+
+.ed-home .ed-hero .rd-hero-text {
+  max-width: 28rem;
+  margin: 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--ed-rule);
+  color: var(--axis-fg);
+  opacity: 0.86;
+}
+
+@media (min-width: 900px) {
+  .ed-hero-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: end;
+  }
+
+  .ed-hero-head {
+    grid-column: 1 / -1;
+  }
+
+  .ed-hero-foot {
+    grid-column: 1 / 6;
+    align-self: end;
+  }
+
+  .ed-hero-head {
+    grid-row: 1;
+  }
+
+  .ed-hero-foot {
+    grid-row: 2;
+  }
+
+  /* A figura ocupa a direita, ao lado da manchete e descendo até o texto. */
+  .ed-hero-figure {
+    grid-column: 8 / -1;
+    grid-row: 1 / 3;
+    align-self: end;
+  }
+}
+
+/* ---------- Figuras ---------- */
+
+.ed-figure {
+  margin: 0;
+}
+
+.ed-figure-frame {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 0.35rem;
+  background: var(--rd-surface);
+}
+
+.ed-figure-frame img {
+  object-fit: cover;
+  object-position: 57% 50%;
+}
+
+.ed-figure figcaption {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--ed-quiet);
+}
+
+/* Molduras das seções: cantos discretos e sem brilho de neon. */
+.ed-home .rd-photo {
+  border: 0;
+  border-radius: 0.35rem;
+  box-shadow: none;
+}
+
+.ed-home .rd-photo.is-lit {
+  box-shadow: none;
+}
+
+.ed-home .rd-photo.is-lit img {
+  filter: none;
+}
+
+/* ---------- Seções em grade assimétrica ---------- */
+
+/* >>> EDITAR AQUI: COLUNAS DE FOTO E TEXTO (grade de 12 colunas) <<<
+   grid-column: onde começa / onde termina. margin-top da foto: altura em que ela começa.
+   align-items: stretch faz foto e texto terminarem juntos. Contato: .rd-contact em redesign.css */
+
+@media (min-width: 900px) {
+  /* Foto e texto formam um bloco só: começam na linha do rótulo e terminam juntos. */
+  .ed-home .rd-split-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    /* [TAMANHO] stretch: a foto acompanha exatamente a altura do texto (começa e termina junto). */
+    align-items: stretch;
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+  }
+
+  .ed-home .rd-split-grid > .rd-split-copy {
+    grid-column: 1 / 8;
+  }
+
+  .ed-home .rd-split-grid > .rd-photo {
+    grid-column: 8 / -1;
+    /* [TAMANHO] Largura igual em todas; a altura vem do texto ao lado. */
+    aspect-ratio: auto;
+    height: auto;
+    min-height: 24rem;
+    max-height: none;
+    margin-top: 0.55rem;
+  }
+
+  .ed-home .rd-split-reverse .rd-split-grid > .rd-photo {
+    grid-column: 1 / 6;
+    grid-row: 1;
+  }
+
+  .ed-home .rd-split-reverse .rd-split-grid > .rd-split-copy {
+    grid-column: 6 / -1;
+    grid-row: 1;
+  }
+}
+
+/* >>> EDITAR AQUI: POSIÇÃO DOS CONJUNTOS (esquerda / direita) <<<
+   --ed-set   largura do conjunto foto + texto (menor = sobra mais espaço para deslocar)
+   --ed-lean  quanto ele sai do centro: 0.2 é a fração do espaço livre, 10rem é o máximo
+   "- var(--ed-lean)" leva para a esquerda; "+" leva para a direita
+   .rd-split-grid = Sobre e Serviços | .rd-split-reverse = Proposta | .rd-contact = Contato
+   Scroll torto e linha: src/components/redesign/GlowThread.jsx */
+/* Conjuntos alternados: um mais à esquerda, o seguinte mais à direita. O fio passa
+   no vão entre foto e texto e a rolagem acompanha o lado de cada um (GlowThread). */
+@media (min-width: 900px) {
+  .ed-home .rd-split-grid {
+    --ed-set: min(64rem, 86%);
+    --ed-lean: min((100% - var(--ed-set)) * 0.02, 10rem);
+    width: var(--ed-set);
+    margin-left: calc((100% - var(--ed-set)) / 6 - var(--ed-lean));
+  }
+
+  .ed-home .rd-split-reverse .rd-split-grid {
+    margin-left: calc((100% - var(--ed-set)) /1.3 + var(--ed-lean));
+  }
+}
+
+@media (min-width: 1000px) {
+  .ed-home .rd-contact {
+    --ed-set: min(90rem, 86%);
+    width: var(--ed-set);
+    margin-left: calc((100% - var(--ed-set)) / 2 + min((100% - var(--ed-set)) * 0.2, 10rem));
+  }
+}
+
+/* >>> EDITAR AQUI: TAMANHO PADRÃO DAS SEÇÕES (todas iguais à 01 Sobre) <<<
+   --ed-set          largura do conjunto (no bloco "POSIÇÃO DOS CONJUNTOS")
+   O título de Serviços e o Contato seguem as mesmas medidas da 01. */
+/* >>> EDITAR AQUI: SERVIÇOS (03) <<<
+   A foto sobe com a página até o centro dela chegar ao meio da tela; dali em diante
+   fica parada (sticky) enquanto a lista corre do outro lado, e termina centralizada
+   ao lado da lista (o trilho .rd-photo-track acaba no meio da lista).
+   --svc-photo-h  altura da foto (o "top" usa esse valor para parar no meio exato)
+   font-size  tamanho do título */
+@media (min-width: 900px) {
+  .ed-home #servicos .rd-title {
+    font-size: clamp(2.4rem, 4vw, 3.75rem);
+    line-height: 0.95;
+  }
+
+  .ed-home #servicos .rd-split-grid {
+    align-items: start;
+  }
+
+  .ed-home #servicos .rd-photo-track {
+    --svc-photo-h: min(31rem, 70svh);
+    grid-column: 8 / -1;
+    align-self: start;
+    /* Vai do topo da lista até o meio dela + meia foto: a foto termina centrada na lista. */
+    height: calc(50% + var(--svc-photo-h) / 2);
+  }
+
+  .ed-home #servicos .rd-photo-track > .rd-photo {
+    position: sticky;
+    top: calc(50svh - var(--svc-photo-h) / 2);
+    width: 100%;
+    aspect-ratio: auto;
+    height: var(--svc-photo-h);
+    min-height: 0;
+    max-height: none;
+  }
+}
+
+@media (min-width: 1000px) {
+  /* >>> EDITAR AQUI: CONTATO (04) <<<
+     Centralizado, sem zoom e sem deslize, num tamanho que não ocupa a tela toda.
+     --ed-set        largura do conjunto (56rem = 896px no máximo)
+     font-size       tamanho do título
+     aspect-ratio    formato da foto (4 / 5 = retrato)
+     min-height      altura reservada do formulário (evita pulos entre as etapas) */
+  .ed-home .rd-contact {
+    --ed-set: min(56rem, 60%);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(0.5rem, 2vw, 3rem);
+    align-items: start;
+    /* Fica na lateral direita; a rolagem o leva ao centro (CENTER_SECTIONS no GlowThread). */
+    margin-left: calc((100% - var(--ed-set)) / 1.3);
+  }
+
+  .ed-home .rd-contact .rd-title {
+    font-size: clamp(2.4rem, 4vw, 3.75rem);
+    line-height: 0.95;
+  }
+
+  .ed-home .rd-contact > .rd-contact-form-column {
+    min-height: 50rem;
+  }
+
+  .ed-home .rd-contact > .rd-contact-art-column {
+    grid-column: 1 / 6;
+    grid-template-rows: auto auto;
+  }
+
+  .ed-home .rd-contact-art-column > .rd-contact-art {
+    aspect-ratio: 4 / 7;
+  }
+
+  .ed-home .rd-contact > .rd-contact-form-column {
+    grid-column: 6 / -1;
+  }
+}
+
+/* Fio: vira um filete fino, sem halo, atrás do texto. */
+.ed-home .rd-thread-halo {
+  display: none;
+}
+
+.ed-home .rd-thread-core {
+  stroke: color-mix(in srgb, var(--axis-fg) 30%, transparent);
+  stroke-width: 1;
+}
+
+.ed-home .rd-thread-track {
+  stroke: color-mix(in srgb, var(--axis-fg) 7%, transparent);
+  stroke-width: 1;
+}
+
+/* ---------- Serviços ---------- */
+
+.ed-home .rd-service-link h3 {
+  font-family: var(--ed-serif);
+  font-size: clamp(1.9rem, 2.7vw, 2.4rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.ed-home .rd-service-index {
+  font-family: var(--ed-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--ed-quiet);
+}
+
+/* ---------- Brilho reduzido a acento ---------- */
+
+.ed-home .rd-glow-text {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  filter: none;
+  animation: none;
+}
+
+.ed-home .rd-glow-card::before,
+.ed-home .rd-glow-card::after {
+  display: none;
+}
+
+.ed-home .rd-button-primary {
+  box-shadow: none;
+}
+
+/* ---------- Rodapé ---------- */
+
+.ed-footer {
+  border-top: 1px solid var(--ed-rule);
+}
+
+.ed-wordmark {
+  margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
+  overflow: hidden;
+  font-family: var(--ed-serif);
+  font-size: clamp(6rem, 30vw, 30rem);
+  line-height: 0.78;
+  letter-spacing: -0.03em;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--axis-fg);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+[data-theme="light"] .ed-footer .text-white {
+  color: var(--axis-fg);
+}
+
+/* ---------- Fechamento ---------- */
+
+/* Sem o fundo desfocado: fundo liso do site, texto na cor do tema. */
+.ed-home .rd-closing-bg,
+.ed-home .rd-closing-shade {
+  display: none;
+}
+
+.ed-home .rd-closing {
+  border-top: 1px solid var(--ed-rule);
+}
+
+.ed-home .rd-closing .rd-on-photo {
+  color: var(--axis-fg) !important;
+}
+
+/* ---------- Contato ---------- */
+
+/* Foto do celular: recorte centrado no aparelho, cantos discretos. */
+.ed-home .rd-contact-art {
+  overflow: hidden;
+  border-radius: 0.35rem;
+}
+
+.ed-home .rd-contact-art img {
+  object-fit: cover;
+  object-position: 49% 50%;
+}
+
+/* ---------- Hero com foto de fundo (desktop) ---------- */
+
+/* A foto ocupa o fundo do hero, deslocada para a direita: o personagem fica
+   à direita e a manchete à esquerda, sobre a parte escura da parede. Um
+   degradê na cor do fundo funde a borda esquerda e protege a leitura. */
+@media (min-width: 900px) {
+  .ed-home .ed-hero {
+    display: flex;
+    align-items: flex-end;
+    min-height: 100svh;
+  }
+
+  /* A grade fica estática: a foto se posiciona pela seção inteira. */
+  .ed-home .ed-hero-grid {
+    width: min(100% - 3rem, 80rem);
+  }
+
+  .ed-home .ed-hero-head,
+  .ed-home .ed-hero-foot {
+    position: relative;
+    z-index: 1;
+  }
+
+  .ed-home .ed-hero-figure {
+    position: absolute;
+    /* Foto inteira (3:2), ancorada embaixo e passando um pouco da borda
+       direita, para o monitor ficar longe da manchete. */
+    inset: auto -3vw 0 auto;
+    z-index: 0;
+    width: 72vw;
+    max-height: 100%;
+    aspect-ratio: 3 / 2;
+    margin: 0;
+  }
+
+  .ed-home .ed-hero-figure .ed-figure-frame {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+    border-radius: 0;
+    background: none;
+    /* Some na esquerda e no topo, fundindo com o fundo do site. */
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%), linear-gradient(180deg, transparent 0%, #000 22%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, transparent 0%, #000 30%), linear-gradient(180deg, transparent 0%, #000 22%);
+    mask-composite: intersect;
+  }
+
+  .ed-home .ed-hero-figure .ed-figure-frame img {
+    object-position: 50% 50%;
+  }
+
+  /* Escurece de leve a base, para o texto e a legenda. */
+  .ed-home .ed-hero-figure::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, var(--axis-bg) 0%, transparent 28%);
+    pointer-events: none;
+  }
+
+  .ed-home .ed-hero-figure figcaption {
+    position: absolute;
+    right: clamp(1.5rem, 4vw, 4rem);
+    bottom: 1.5rem;
+    z-index: 1;
+    max-width: 26rem;
+    margin: 0;
+    text-align: right;
+  }
+}
+
+/* No celular a foto fica abaixo do texto, alinhada às margens do conteúdo. */
+@media (max-width: 899px) {
+  .ed-home .ed-hero-figure {
+    width: min(100% - 3rem, 80rem);
+    margin: 2.5rem auto 0;
+  }
+}
+
+/* ---------- Manchete com palavra rotativa ---------- */
+.ed-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ed-home .ed-rotator {
+  display: inline-block;
+}
+
+.ed-home .ed-rotator em {
+  display: inline-block;
+}
+
+/* Texto e chamadas encostados na margem esquerda, liberando a direita para a foto. */
+@media (min-width: 900px) {
+  .ed-home .ed-hero-grid {
+    width: min(100% - clamp(3rem, 8vw, 10rem), 62rem);
+    margin-left: clamp(1.5rem, 4vw, 5rem);
+    margin-right: auto;
+  }
+
+  .ed-home .ed-hero .ed-indent {
+    padding-left: clamp(2rem, 9vw, 9rem);
+  }
+}
+
+/* Manchete um pouco menor no desktop: a palavra mais longa não alcança o monitor da foto. */
+@media (min-width: 900px) {
+  .ed-home .ed-hero .rd-hero-title {
+    font-size: clamp(5rem, 11vw, 13rem);
+  }
+
+  .ed-home .ed-hero-foot {
+    grid-column: 1 / 8;
+  }
+}
+
+/* Celular deitado: manchete menor para o botão de orçamento aparecer sem rolar. */
+@media (max-height: 520px) and (min-width: 560px) {
+  .ed-home .ed-hero {
+    min-height: 100svh;
+    padding-block: 5.5rem 1.25rem;
+  }
+
+  .ed-home .ed-hero-grid {
+    gap: 0.4rem;
+  }
+
+  .ed-home .ed-hero .rd-hero-title {
+    font-size: 16.5svh;
+  }
+
+  .ed-home .ed-hero .rd-eyebrow {
+    margin-bottom: 0.5rem;
+  }
+
+  .ed-home .ed-hero .rd-hero-text {
+    max-width: 34rem;
+    padding-top: 0.6rem;
+  }
+
+  .ed-home .ed-hero .rd-actions {
+    margin-top: 0.75rem;
+  }
+}
+
+/* iPhone deitado com as barras do Safari: sobra menos de 360px de altura. */
+@media (max-height: 360px) and (min-width: 560px) {
+  .ed-home .ed-hero {
+    padding-top: 5.25rem;
+  }
+
+  .ed-home .ed-hero .rd-actions {
+    margin-top: 0.5rem;
+  }
+
+  .ed-home .ed-hero .rd-eyebrow {
+    display: none;
+  }
+}
+
+/* Telas bem pequenas: aproxima os blocos do topo pelo mesmo motivo. */
+@media (max-width: 899px) and (max-height: 620px) and (orientation: portrait) {
+  .ed-home .ed-hero {
+    padding-top: 6.5rem;
+  }
+
+  .ed-home .ed-hero-grid {
+    gap: 1.25rem;
+  }
+}

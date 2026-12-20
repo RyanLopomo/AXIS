@@ -2,6 +2,24 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
+With `DATABASE_URL` configured, start the existing local PostgreSQL before the
+development server. Open Docker Desktop and wait for its engine to be ready, then:
+
+```powershell
+docker start axis-site-commerce-dev
+docker exec axis-site-commerce-dev pg_isready -U axis_site -d axis_site
+```
+
+Wait until the second command reports `accepting connections`. The container uses
+the existing persistent volume and listens at `127.0.0.1:55432`. Do not recreate the
+container or remove its volume to fix a connection error.
+
+`npm run dev` now checks database access and the published catalog before starting
+Next.js. If the database is unavailable, it stops with recovery instructions
+instead of starting a server that returns HTTP 500. With no `DATABASE_URL`, the
+existing static content remains available. Migrations and seeding stay manual;
+see [DEPLOYMENT](docs/DEPLOYMENT.md).
+
 First, run the development server:
 
 On Windows PowerShell, use `npm.cmd run dev` from this folder. This avoids the
@@ -22,9 +40,11 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-The stylesheet currently loads Inter, Montserrat and Poppins from Google Fonts. This external connection is described in the website privacy notice.
+Inter, Montserrat, Poppins and Space Grotesk are hosted locally in public/fonts with their OFL licenses. No automatic Google Fonts connection is required.
 
 ## Institutional release preparation
+
+The current local commerce implementation is documented in [IMPLEMENTATION_REPORT](docs/IMPLEMENTATION_REPORT.md), [ADMIN_GUIDE](docs/ADMIN_GUIDE.md), [PAYMENT_SETUP](docs/PAYMENT_SETUP.md) and [PENDING_MATRIX](docs/PENDING_MATRIX.md). Production and live charges remain blocked pending the listed validations and explicit owner approval. The institutional release report below describes the earlier release scope.
 
 Public website notices are in `src/data/siteLegalDocuments.js`. App proposals and audit findings remain in `src/data/legalDocuments.js` and `docs/auditoria`; public routes must not import those drafts.
 

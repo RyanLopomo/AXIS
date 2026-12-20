@@ -9,7 +9,7 @@ export const institutionalData = {
   contactAddress: "Rua Graça Aranha, sem número, Colônia, Jundiaí/SP, CEP 13219-040",
   contactAddressComplete: true,
   privacyEmail: "engineeraxisltda@gmail.com",
-  commercialWhatsAppNumber: "5513991087633",
+  commercialWhatsAppNumber: "5511969034443",
   plannedSupportChannels: ["website", "app"],
   officialWebsite: "https://www.engineraxis.com.br",
   legalPaths: {

@@ -1,57 +1,69 @@
-﻿// Importa o React para permitir JSX.
-import React from "react";
-
-// Importa o ícone de seta.
-import { ArrowUpRight } from "lucide-react";
-
-import { translations } from "../data/translations";
+﻿import React from "react";
+import { ArrowRight, ArrowUpRight, BadgeCheck } from "lucide-react";
+import { useCompany, useSiteCopy } from "../context/public-site";
 import { useSitePreferences } from "../context/site-preferences";
+import { getRedesignCopy, localizePhotos, rotatingPhotos } from "../data/redesignCopy";
+import { RotatingPhoto } from "../components/redesign/RotatingPhoto";
+import { SplitWords } from "../components/redesign/SplitWords";
 
-// Cria a seção Serviços.
+// Serviços: lista grande à esquerda e foto vertical à direita (troca sozinha).
+// Cada serviço abre o WhatsApp já com o nome do serviço na mensagem.
+// Abaixo da lista, a chamada de orçamento gratuito leva ao contato.
 export function Services() {
   const { language } = useSitePreferences();
-  const content = translations[language].services;
+  const content = useSiteCopy()[language].services;
+  const copy = getRedesignCopy(language).services;
+  const whatsappNumber = useCompany().commercialWhatsAppNumber;
 
-  // Retorna a seção de serviços.
   return (
-    // Define a seção com espaçamento vertical.
-    <section id="servicos" className="relative bg-transparent py-28">
-      {/* Centraliza o conteúdo. */}
-      <div className="mx-auto max-w-7xl px-6">
-        {/* Agrupa o cabeçalho. */}
-        <div data-animate className="mb-14 max-w-3xl">
-          {/* Mostra o rótulo. */}
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.24em] text-cyan-400">
-            {content.eyebrow}
-          </p>
-
-          {/* Mostra o título. */}
-          <h2 className="text-4xl font-semibold leading-tight tracking-[-0.05em] text-white md:text-6xl">
-            {content.title}
+    <section id="servicos" className="rd-split" aria-labelledby="services-title">
+      <div className="rd-container rd-split-grid">
+        <div className="rd-split-copy">
+          <p className="rd-eyebrow ed-rule" data-index="03" data-reveal="up">{content.eyebrow}</p>
+          <h2 id="services-title" className="rd-title" data-reveal="words" aria-label={content.title}>
+            <SplitWords text={content.title} />
           </h2>
+          <ol className="rd-service-list" data-stagger>
+            {content.items.map((service, index) => (
+              <li key={service.title}>
+                <a
+                  href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(copy.message + service.title)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${service.title}: ${copy.cta}`}
+                  className="rd-service-link"
+                >
+                  <span className="rd-service-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                  <div>
+                    <h3>{service.title}</h3>
+                    <p>{service.text}</p>
+                  </div>
+                  <ArrowUpRight className="rd-service-arrow" size={22} aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ol>
+          <a href="#contato" className="rd-free-quote rd-glow-card rd-press" data-reveal="up">
+            <BadgeCheck size={22} aria-hidden="true" />
+            <span>
+              <strong>{copy.freeQuote}</strong>
+              <span>{copy.freeQuoteText}</span>
+            </span>
+            <span className="rd-free-quote-link">
+              {copy.freeQuoteLink} <ArrowRight size={16} aria-hidden="true" className="rd-more-arrow" />
+            </span>
+          </a>
         </div>
-
-        {/* Cria o grid dos serviços. */}
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {/* Renderiza cada serviço. */}
-          {content.items.map((service) => (
-            // Cria o card de serviço.
-            <article data-animate key={service.title} className="rounded-[2rem] border border-white/10 bg-white/[0.035] p-7 transition duration-300 hover:-translate-y-2 hover:border-cyan-300/40 hover:bg-cyan-300/[0.04]">
-              {/* Mostra o ícone do card. */}
-              <div className="mb-12 flex h-12 w-12 items-center justify-center rounded-2xl border border-cyan-300/25 bg-cyan-300/10 text-cyan-300">
-                <ArrowUpRight />
-              </div>
-
-              {/* Mostra o título do serviço. */}
-              <h3 className="text-xl font-semibold tracking-[-0.03em] text-white">{service.title}</h3>
-
-              {/* Mostra a descrição do serviço. */}
-              <p className="mt-5 text-sm leading-7 text-white/58">{service.text}</p>
-            </article>
-          ))}
+        {/* Trilho da foto: termina no meio da lista, então a foto para centralizada ao lado dela. */}
+        <div className="rd-photo-track">
+          <RotatingPhoto
+            images={localizePhotos(rotatingPhotos.services, language)}
+            className="rd-photo-tall"
+            sizes="(max-width: 899px) 90vw, 40vw"
+            delay={900}
+          />
         </div>
       </div>
     </section>
   );
 }
-

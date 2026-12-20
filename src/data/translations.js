@@ -76,23 +76,23 @@ export const translations = {
     },
     services: {
       eyebrow: "Serviços",
-      title: "Soluções para transformar presença em resultado.",
+      title: "O que criamos para a sua empresa.",
       items: [
         {
-          title: "Landing Pages Premium",
-          text: "Páginas modernas, rápidas e pensadas para conversão, posicionamento e presença digital.",
+          title: "Site para atrair clientes",
+          text: "Explica o que você faz em poucos segundos e leva o visitante a chamar no WhatsApp, pedir orçamento ou comprar. Rápido no celular e preparado para aparecer no Google.",
         },
         {
-          title: "Sistemas Web",
-          text: "Plataformas sob medida para gestão, operação, atendimento, vendas e automação.",
+          title: "Sistema para organizar a empresa",
+          text: "Estoque, pedidos, clientes e relatórios em um só lugar, no lugar das planilhas. Abre pela internet, e cada pessoa da equipe tem o seu acesso.",
         },
         {
-          title: "Aplicativos",
-          text: "Aplicativos sob medida, com visual profissional e plataformas definidas conforme o escopo de cada projeto.",
+          title: "Aplicativo sob medida",
+          text: "Para a sua equipe ou o seu cliente resolver tudo pelo celular ou pelo computador, só com as funções que vão ser usadas.",
         },
         {
-          title: "Inteligência Artificial",
-          text: "Soluções com IA para produtividade, atendimento, análise, automação e escala.",
+          title: "Inteligência artificial para ganhar tempo",
+          text: "Responde dúvidas frequentes, organiza documentos e resume informações que hoje tomam horas do seu dia.",
         },
       ],
     },
@@ -208,23 +208,23 @@ export const translations = {
     },
     services: {
       eyebrow: "Services",
-      title: "Solutions that turn presence into results.",
+      title: "What we build for your business.",
       items: [
         {
-          title: "Premium Landing Pages",
-          text: "Modern, fast pages designed for conversion, positioning, and digital presence.",
+          title: "A website that attracts customers",
+          text: "It explains what you do in seconds and leads visitors to message you, ask for a quote, or buy. Fast on mobile and prepared to show up on Google.",
         },
         {
-          title: "Web Systems",
-          text: "Custom platforms for management, operations, support, sales, and automation.",
+          title: "A system to organize your business",
+          text: "Stock, orders, customers, and reports in one place instead of spreadsheets. It opens online, and each team member has their own access.",
         },
         {
-          title: "Apps",
-          text: "Custom apps with professional visuals and platforms selected for each project’s agreed scope.",
+          title: "A custom app",
+          text: "So your team or your customers can get things done from a phone or computer, with only the features they will use.",
         },
         {
-          title: "Artificial Intelligence",
-          text: "AI solutions for productivity, support, analysis, automation, and scale.",
+          title: "Artificial intelligence that saves time",
+          text: "It answers common questions, organizes documents, and summarizes information that takes hours of your day.",
         },
       ],
     },

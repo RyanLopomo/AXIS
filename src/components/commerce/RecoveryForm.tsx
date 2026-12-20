@@ -1,0 +1,9 @@
+'use client';
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+export function RecoveryForm(){
+  const [message,setMessage]=useState('');const [busy,setBusy]=useState(false);const [orders,setOrders]=useState<{id:string}[]>([]);const [recoveryToken,setRecoveryToken]=useState('');
+  useEffect(()=>{const raw=new URLSearchParams(window.location.hash.slice(1)).get('token')||'';if(raw){window.history.replaceState(null,'','/recuperar');const timer=setTimeout(()=>setRecoveryToken(raw),0);return()=>clearTimeout(timer);}},[]);
+  async function submit(body:object){setBusy(true);setMessage('');try{const response=await fetch('/api/recovery',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(10000)});const data=await response.json();if(!response.ok)throw new Error(data.error);setMessage(data.message||'Acesso recuperado.');setOrders(data.orders||[]);setRecoveryToken('');}catch(error){setMessage(error instanceof Error?error.message:'Falha ao recuperar.');}finally{setBusy(false);}}
+  return <>{recoveryToken?<><p>Confirme para utilizar seu link de recuperação. O link funciona uma única vez.</p><button className="commerce-button" disabled={busy} onClick={()=>void submit({token:recoveryToken})}>Recuperar minhas compras</button></>:<form onSubmit={event=>{event.preventDefault();void submit({email:new FormData(event.currentTarget).get('email')});}}><p>Informe o e-mail utilizado no pagamento. O link expira em 20 minutos.</p><label>E-mail da compra<input type="email" name="email" autoComplete="email" maxLength={254} required disabled={busy}/></label><button className="commerce-button" disabled={busy}>{busy?'Consultando…':'Enviar link de recuperação'}</button></form>}{message&&<p role="status">{message}</p>}{orders.map(order=><p key={order.id}><Link prefetch={false} href={'/compra/'+order.id}>Consultar compra {order.id}</Link></p>)}</>;
+}

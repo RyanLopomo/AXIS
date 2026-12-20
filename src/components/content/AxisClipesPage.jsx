@@ -1,23 +1,28 @@
 "use client";
 
+import { useProductCopy, useManagedScreenshots, ManagedProductAction } from "../../context/public-site";
+
 import Image from "next/image";
-import { ArrowDown, ArrowUpRight, BrainCircuit, Captions, Check, Clapperboard, Download, FileVideo, FolderOpen, Globe2, Laptop, Play, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowUpRight, BrainCircuit, Check, Clapperboard, Download, FileVideo, FolderOpen, Globe2, Laptop, Play, ShieldCheck, Sparkles } from "lucide-react";
 import { useSitePreferences } from "../../context/site-preferences";
 import { axisClipesResources } from "../../data/axisClipesResources";
-import { axisClipesPageCopy as copy } from "../../data/axisClipesPageCopy";
 import { institutionalData } from "../../config/institutionalData";
 import { InstitutionalContactDetails } from "./InstitutionalContactDetails";
+import { SoftwareScreenshotGallery } from "../SoftwareScreenshotGallery";
+import { softwareScreenshots } from "../../data/softwareScreenshots";
 
 const stepIcons = [FileVideo, BrainCircuit, Clapperboard, Download];
 
 export function AxisClipesPage() {
   const { language, theme } = useSitePreferences();
-  const text = copy[language] || copy["pt-BR"];
+  const screenshots = useManagedScreenshots("axisclipes", softwareScreenshots.axisclipes);
+  const managedCopy = useProductCopy("axisclipes");
+  const text = managedCopy[language] || managedCopy["pt-BR"];
   const image = theme === "dark" ? "/Dark/01_dark.png" : "/Bright/01_bright.png";
 
   return (
     <div className="mx-auto max-w-7xl px-5 pb-20 sm:px-8">
-      <section className="grid min-h-[70svh] items-center gap-12 py-12 lg:grid-cols-[0.9fr_1.1fr] lg:py-20">
+      <ManagedProductAction slug="axisclipes" /><section className="grid min-h-[70svh] items-center gap-12 py-12 lg:grid-cols-[0.9fr_1.1fr] lg:py-20">
         <div>
           <span className="inline-flex items-center gap-2 rounded-full border border-cyan-300/30 bg-cyan-300/[0.08] px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-cyan-200"><Sparkles size={14} /> {text.badge}</span>
           <p className="mt-7 text-sm font-semibold uppercase tracking-[0.28em] text-cyan-400">AXIS</p>
@@ -28,10 +33,10 @@ export function AxisClipesPage() {
           <p className="mt-5 max-w-xl text-sm leading-6 text-[var(--axis-muted)]">{text.status}</p>
           <p className="mt-3 max-w-xl text-sm leading-6 text-[var(--axis-muted)]">{text.launchModel}</p>
         </div>
-        <div className="relative overflow-hidden rounded-[1.5rem] border border-cyan-300/20 bg-[#061426] p-2 shadow-[0_30px_100px_rgba(0,0,0,0.28)] sm:rounded-[2rem] sm:p-3">
+        {softwareScreenshots.axisclipes.length ? <SoftwareScreenshotGallery images={screenshots} projectName="AXIS CLIPES" language={language} transitionName="axis-clipes-cover" priority /> : <div className="relative overflow-hidden rounded-[1.5rem] border border-cyan-300/20 bg-[#061426] p-2 shadow-[0_30px_100px_rgba(0,0,0,0.28)] sm:rounded-[2rem] sm:p-3">
           <Image src={image} alt={text.imageAlt} width={1800} height={1000} priority sizes="(max-width: 1024px) 100vw, 55vw" style={{ viewTransitionName: "axis-clipes-cover" }} className="h-auto w-full rounded-xl object-contain sm:rounded-2xl" />
           <span className="absolute bottom-5 right-5 rounded-full border border-white/20 bg-[#020916]/85 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur">{text.badge}</span>
-        </div>
+        </div>}
       </section>
 
       <section className="py-12 sm:py-16" aria-labelledby="how-title">

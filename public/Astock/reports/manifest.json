@@ -1,0 +1,1540 @@
+{
+  "date": "2026-11-09",
+  "product": "Astock 1.3.0",
+  "destination": "https://www.engineraxis.com.br",
+  "native": true,
+  "captureMethod": "Tauri debug com protocolo local e SQLite separado; navegação Playwright sobre CDP WebView2; Page.captureScreenshot fromSurface:false",
+  "uiChanged": false,
+  "mainPagesIdentified": 10,
+  "fullPagesCaptured": 9,
+  "settingsCapturedAsDetails": true,
+  "uniqueScreenshots": 58,
+  "pngFiles": 58,
+  "webpFiles": 58,
+  "mainResolution": {
+    "width": 1200,
+    "height": 900,
+    "ratio": "4:3"
+  },
+  "webp": {
+    "strategy": "Smallest of lossless and quality 92",
+    "dimensionsPreserved": true
+  },
+  "coherence": {
+    "skuCount": 10,
+    "units": 592,
+    "lotUnits": 520,
+    "unidentifiedUnits": 72,
+    "integrity": "ok",
+    "backupCreated": true
+  },
+  "palette": {
+    "primary": "#FF5500",
+    "sidebar": "#FFFFFF",
+    "background": "#F8F9FA",
+    "surface": "#FFFFFF",
+    "text-primary": "#1E293B",
+    "text-secondary": "#64748B",
+    "border": "#E2E8F0"
+  },
+  "productionDatabaseUnchanged": true,
+  "duplicates": [],
+  "failedModules": [],
+  "unavailable": [
+    {
+      "name": "Configurações gerais, captura integral",
+      "status": "não capturado",
+      "reason": "Exibe caminho interno do Windows. Preferências e backup foram capturados por recortes nativos que excluem essa informação."
+    },
+    {
+      "name": "Histórico de backups",
+      "status": "não disponível",
+      "reason": "Não existe esta tela. O histórico capturado é de leituras da Fase 0."
+    },
+    {
+      "name": "Google Drive",
+      "status": "não disponível",
+      "reason": "Módulo ausente nesta versão."
+    },
+    {
+      "name": "Encerramento programado / backup ao encerrar",
+      "status": "não disponível",
+      "reason": "Módulo ausente nesta versão."
+    },
+    {
+      "name": "Atualizações",
+      "status": "não disponível",
+      "reason": "Updater e tela correspondente ausentes."
+    },
+    {
+      "name": "Licenciamento",
+      "status": "não disponível",
+      "reason": "Não existe tela de licenciamento."
+    },
+    {
+      "name": "Alerta de estoque baixo",
+      "status": "não disponível",
+      "reason": "Não há limiar ou regra de estoque mínimo no modelo; não foi inventado indicador."
+    },
+    {
+      "name": "Detalhes de produto como página independente",
+      "status": "não disponível",
+      "reason": "Os dados são apresentados no formulário real de edição, capturado."
+    }
+  ],
+  "totalImageBytes": 6609796,
+  "pngBytes": 4728654,
+  "webBytes": 1881142,
+  "images": [
+    {
+      "file": "original/01-dashboard.png",
+      "origin": "Dashboard",
+      "feature": "Indicadores reais do banco demonstrativo",
+      "use": "Hero da página Astock e demonstração do dashboard",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": false,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "original/01-dashboard.png",
+        "bytes": 101702,
+        "sha256": "d823c39eab7be83e3a62be90ca7ec5a2eebbfb7b5f15de1f924eb11b509d7908"
+      },
+      "web": {
+        "file": "web/01-dashboard.webp",
+        "bytes": 39812,
+        "encoding": "lossless",
+        "sha256": "f786137e4639c751c063aad43f31c8d10f4e76f79c9e29020de2928f5db1cadb"
+      },
+      "pixelHash": "d3f3d732a9da0b0c2b77030459ae90e7b3c69f33a43ccf2cb29081b1b6833bee"
+    },
+    {
+      "file": "original/02-dashboard-validades.png",
+      "origin": "Dashboard",
+      "feature": "Alertas de validade e recebimentos recentes",
+      "use": "Seção de funcionalidades",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": false,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "original/02-dashboard-validades.png",
+        "bytes": 102875,
+        "sha256": "e74a6bff5982515989f144220acd8e0311652b4940559cd575033cbc5b3e2bde"
+      },
+      "web": {
+        "file": "web/02-dashboard-validades.webp",
+        "bytes": 37224,
+        "encoding": "lossless",
+        "sha256": "382531686e5af431756eb032644748be75faafc6ca2e6be615a711e767c0f943"
+      },
+      "pixelHash": "eb72eda8e1de0b5e3adca4d1dd50a685b9d4cc76731f0119fde636fbf495d1f0"
+    },
+    {
+      "file": "original/03-produtos.png",
+      "origin": "Produtos",
+      "feature": "Catálogo preenchido, custo, preço e saldos",
+      "use": "Galeria e controle de estoque",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": false,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "original/03-produtos.png",
+        "bytes": 90219,
+        "sha256": "cc65dc161e8454464c445d35d5262b54762c6657f768436e2e27a46703101e89"
+      },
+      "web": {
+        "file": "web/03-produtos.webp",
+        "bytes": 29626,
+        "encoding": "lossless",
+        "sha256": "a85ff88fd1256055462a81d8521234e3546b32b69e5bd9b76d73566a32ee46c4"
+      },
+      "pixelHash": "270c7a80b4fecbd17f6eb16636d545c80490f2fdc384641541d43378ce3c5173"
+    },
+    {
+      "file": "original/04-produtos-filtro.png",
+      "origin": "Produtos",
+      "feature": "Filtro por categoria",
+      "use": "Funcionalidades de catálogo",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": false,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "original/04-produtos-filtro.png",
+        "bytes": 84263,
+        "sha256": "e4d925496fd03c7ab17554e47a52a5de5bd3c8c30510a817864ea958ac864ca5"
+      },
+      "web": {
+        "file": "web/04-produtos-filtro.webp",
+        "bytes": 30466,
+        "encoding": "lossless",
+        "sha256": "a378cdc871f8c7551d8a14bcfe808353edbd857593a31764f756247c000e4f85"
+      },
+      "pixelHash": "8bb59119a98ce4999b7fc51701f2d09f6226c167407f3ca3c7fa3b4935597d59"
+    },
+    {
+      "file": "original/05-cadastro-produto.png",
+      "origin": "Produtos",
+      "feature": "Formulário real de cadastro",
+      "use": "Galeria de cadastro",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": false,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "original/05-cadastro-produto.png",
+        "bytes": 75723,
+        "sha256": "7f22bdebf87697c17d75e3d9349771eb1b5205ac28aee8943e9eb153b59fd50f"
+      },
+      "web": {
+        "file": "web/05-cadastro-produto.webp",
+        "bytes": 30720,
+        "encoding": "lossless",
+        "sha256": "32c5afbd8f371c92f08b4f4880045cc1b42b5d293dfc9a7ecb9a66f293248c3d"
+      },
+      "pixelHash": "ffa4ea09bfe08e6e89993b50ef6e0b2886fccc14bdb5e1c8d871b5991d793a76"
+    },
+    {
+      "file": "details/06-cadastro-codigos.png",
+      "origin": "Produtos",
+      "feature": "Códigos compartilhados, FEFO e estados do cadastro",
+      "use": "Detalhes de produto",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": true,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "details/06-cadastro-codigos.png",
+        "bytes": 77202,
+        "sha256": "65d12ec89dc9e9dad987a3d5da3a5d018d9e7136995ba6dcd6c14913bf7ca5f3"
+      },
+      "web": {
+        "file": "web/06-cadastro-codigos.webp",
+        "bytes": 32342,
+        "encoding": "lossless",
+        "sha256": "6f80e9da0d2bc952fa94ad57ed1fdd904beb5637cab9ed07c84f452c7fb19b63"
+      },
+      "pixelHash": "000234921e09234b851051644dc32531c3fcbb333ba238fd280b89161a11bf11"
+    },
+    {
+      "file": "original/07-edicao-produto.png",
+      "origin": "Produtos",
+      "feature": "Edição de um produto demonstrativo existente",
+      "use": "Detalhes de catálogo",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": false,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "original/07-edicao-produto.png",
+        "bytes": 85831,
+        "sha256": "40b3e13bf35db7a804b34d188dbb61c545c16016d06fd76308e1d9eaf4c6ab82"
+      },
+      "web": {
+        "file": "web/07-edicao-produto.webp",
+        "bytes": 34434,
+        "encoding": "lossless",
+        "sha256": "594fcb63755a5b41eac313110424a0c973e9a1cfbc9b82d2ab61214eca51c303"
+      },
+      "pixelHash": "b86fd32beea3109df23f4292997f43fc6469dd60dc2dd96ce2d038a4f0648924"
+    },
+    {
+      "file": "details/08-variante.png",
+      "origin": "Produtos",
+      "feature": "Cadastro de variante sem alterar o saldo",
+      "use": "Galeria de variantes",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": true,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "details/08-variante.png",
+        "bytes": 83261,
+        "sha256": "5dc3d4330b7eb478f17d113679ac861ebc99062f5ca6992cbef025bf41ff9149"
+      },
+      "web": {
+        "file": "web/08-variante.webp",
+        "bytes": 33522,
+        "encoding": "lossless",
+        "sha256": "782a6c8634c8e657d661fd5e3245b4e6f6331af70eb3f6a87cd935c08530ca46"
+      },
+      "pixelHash": "27ea5aff4878d853a54f343cf977e200495fb70411e54625891cba47230106df"
+    },
+    {
+      "file": "details/09-saida-estoque.png",
+      "origin": "Produtos",
+      "feature": "Saída de estoque com motivo e opções de validade",
+      "use": "Funcionalidades de movimentação",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": true,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "details/09-saida-estoque.png",
+        "bytes": 82566,
+        "sha256": "d44b032a94cda775a6b5e2c45a8b3a59af99a3c084f450d1bc3bea055ecb40e0"
+      },
+      "web": {
+        "file": "web/09-saida-estoque.webp",
+        "bytes": 31802,
+        "encoding": "lossless",
+        "sha256": "286c842372c9b04046cc9a0cd48995a32a6cf2b312f00cb0c3fc755627ea0042"
+      },
+      "pixelHash": "0e98981e56af1c2185da91bced916dcea2e7d36d42731542b501fc63399fb534"
+    },
+    {
+      "file": "details/10-saida-fefo.png",
+      "origin": "Produtos",
+      "feature": "Sugestão FEFO obtida do núcleo Rust, sem efetivar a baixa",
+      "use": "Demonstração de rastreabilidade",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": true,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "details/10-saida-fefo.png",
+        "bytes": 87043,
+        "sha256": "b6365c0a0218b442c056092e2b22b59bb97d806aed43c4e9d6f4402aad72b089"
+      },
+      "web": {
+        "file": "web/10-saida-fefo.webp",
+        "bytes": 35520,
+        "encoding": "lossless",
+        "sha256": "1d95667645700e8cca79dac4c34269f213b31da8774d6f54bfb4631c0b83c9a0"
+      },
+      "pixelHash": "fea6a7872814398c072d51a95a121620cf586fe7bd09752a26f0a2dd25f7125c"
+    },
+    {
+      "file": "details/11-descarte-seguro.png",
+      "origin": "Produtos",
+      "feature": "Confirmação de descarte de formulário",
+      "use": "Segurança operacional",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": true,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "details/11-descarte-seguro.png",
+        "bytes": 88456,
+        "sha256": "2bf8b64edc9e0284fbc4d6641dada7d6ffd8b835e9eccf3943f25a18bf4aead4"
+      },
+      "web": {
+        "file": "web/11-descarte-seguro.webp",
+        "bytes": 33958,
+        "encoding": "lossless",
+        "sha256": "5e1b65e1c117ebb6769c23f127e9eafb711481412b8b1116e60a14d9594e755b"
+      },
+      "pixelHash": "5400152b0f8abb1f005ac8624c394deb4cfa4509ea1523fb926dcd33a090fd82"
+    },
+    {
+      "file": "details/12-ajuste-estoque.png",
+      "origin": "Produtos",
+      "feature": "Ajuste com lote, referência e motivo",
+      "use": "Galeria operacional",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": true,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "details/12-ajuste-estoque.png",
+        "bytes": 84825,
+        "sha256": "bae8992667b1ede0157490572d8c32114dffbfe50b945a3e2177ff1a38a93d41"
+      },
+      "web": {
+        "file": "web/12-ajuste-estoque.webp",
+        "bytes": 33224,
+        "encoding": "lossless",
+        "sha256": "52d9d4f190d687747b09f30352561961ae54284f5e98bbac9d7399adc05ad282"
+      },
+      "pixelHash": "dc5d54675f847338483159a5b8f04c125b138b3e12f6b3ce7fb633d93c66e803"
+    },
+    {
+      "file": "original/13-fornecedores.png",
+      "origin": "Fornecedores",
+      "feature": "Fornecedores fictícios, sem documentos reais",
+      "use": "Seção de fornecedores",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": false,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "original/13-fornecedores.png",
+        "bytes": 66400,
+        "sha256": "c352706937e5aa001e2210cb570fcdac19431f652f0c8870b0d953c2213ddee7"
+      },
+      "web": {
+        "file": "web/13-fornecedores.webp",
+        "bytes": 26596,
+        "encoding": "lossless",
+        "sha256": "5a03117f0e1647f53674f1c0e32e165c69783d9af56d663751f7c1e3089a45f9"
+      },
+      "pixelHash": "6595dc0c0108c20ca7feb73b07b0ebb778e7ee71ed2a54214d03343085dd7faf"
+    },
+    {
+      "file": "details/14-cadastro-fornecedor.png",
+      "origin": "Fornecedores",
+      "feature": "Formulário de fornecedor",
+      "use": "Galeria de cadastros",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": true,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "details/14-cadastro-fornecedor.png",
+        "bytes": 69110,
+        "sha256": "50feea06f2959b5a0701b702d26334f57d273107ff7d611b33acb3dba30774de"
+      },
+      "web": {
+        "file": "web/14-cadastro-fornecedor.webp",
+        "bytes": 28620,
+        "encoding": "lossless",
+        "sha256": "d43ff76023c345593fa70ed1e8283729ffb33fb6bfc686f781100ce5cd2534cf"
+      },
+      "pixelHash": "8194a8e448d66a06cbb77a3f57b85ea76de2a9a086b83df9ac5247838cadcc80"
+    },
+    {
+      "file": "details/15-edicao-fornecedor.png",
+      "origin": "Fornecedores",
+      "feature": "Edição de fornecedor fictício",
+      "use": "Detalhes de fornecedor",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": true,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "details/15-edicao-fornecedor.png",
+        "bytes": 72960,
+        "sha256": "18aefab2f1922f2968ac30af0df8d967dfc6cb79cb8974430b4215dc664f413f"
+      },
+      "web": {
+        "file": "web/15-edicao-fornecedor.webp",
+        "bytes": 29686,
+        "encoding": "lossless",
+        "sha256": "ebf9eee1c14ce3c03ca966ecef89ed6417d3768e316db32503003f4cd818196e"
+      },
+      "pixelHash": "b25e3c1def6ef9be68bb6baf1c939825eedf983fe9e6a40a7e5422ef20c86a42"
+    },
+    {
+      "file": "original/16-recebimentos.png",
+      "origin": "Recebimentos",
+      "feature": "Recebimentos confirmados e rascunhos persistidos",
+      "use": "Demonstração de recebimento",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": false,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "original/16-recebimentos.png",
+        "bytes": 87855,
+        "sha256": "5ea74c42143cc29e7857fb76f72727808b475b4dd975e4fb4f353b4d01e8ed1f"
+      },
+      "web": {
+        "file": "web/16-recebimentos.webp",
+        "bytes": 30468,
+        "encoding": "lossless",
+        "sha256": "192e930319f635758b01004c9c5533d8440137c4d94235124d0612dca88c04ac"
+      },
+      "pixelHash": "d7306a91ab45cc300e06e686c0ce5e509e86cf3ab1758107b0f324e94063ae81"
+    },
+    {
+      "file": "details/17-novo-recebimento.png",
+      "origin": "Recebimentos",
+      "feature": "Novo rascunho manual",
+      "use": "Galeria de recebimento",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": true,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "details/17-novo-recebimento.png",
+        "bytes": 87581,
+        "sha256": "87687b6a2c40752887ea833711c06fb05cd0402e67d5a3f64530cfd5d5c5c215"
+      },
+      "web": {
+        "file": "web/17-novo-recebimento.webp",
+        "bytes": 37408,
+        "encoding": "lossless",
+        "sha256": "bb92a6f30b2dfc07eb75d359e4d22346f92d48d78c13592026b86cdd9c495ace"
+      },
+      "pixelHash": "a155561b9e89ef2050a3bc1aa359d495219ad401bf9bc1e2d923a508ecdfb071"
+    },
+    {
+      "file": "original/18-conferencia-mercadorias.png",
+      "origin": "Recebimentos",
+      "feature": "Itens associados e conversão de caixas para unidades",
+      "use": "Demonstração de recebimento",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": false,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "original/18-conferencia-mercadorias.png",
+        "bytes": 87923,
+        "sha256": "8ff891bf108a878c7cd3c5ada7885cd72e205dc8b7d198faf1af662ae47a559d"
+      },
+      "web": {
+        "file": "web/18-conferencia-mercadorias.webp",
+        "bytes": 36964,
+        "encoding": "lossless",
+        "sha256": "e1e4d91cc2ec4389d8944c9d48efa6fe132b4c30493510dde6cad0e491f66f83"
+      },
+      "pixelHash": "743330f1ff88bcffb9e0960aab9e09ad7ce6b208cbe648c976fc532dd191b316"
+    },
+    {
+      "file": "details/19-associacao-item.png",
+      "origin": "Recebimentos",
+      "feature": "Associação real de SKU, quantidade e custo",
+      "use": "Detalhes de conferência",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": true,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "details/19-associacao-item.png",
+        "bytes": 91271,
+        "sha256": "48f766a6e9d1db6b331a9f5f1c19c2ab28ab3edd76abfd3da57069325a835169"
+      },
+      "web": {
+        "file": "web/19-associacao-item.webp",
+        "bytes": 40308,
+        "encoding": "lossless",
+        "sha256": "a46c90cd67ab8e496f939f1d9dafb1203212cab6bb67f0eaedb8b59ea85ce856"
+      },
+      "pixelHash": "a7822bfebd0839ad71a5b1e199ad764bc4775c50802d608ec7d1eaa80fe7dab5"
+    },
+    {
+      "file": "details/20-conferencia-lotes.png",
+      "origin": "Recebimentos",
+      "feature": "Distribuição por lotes e preservação de valores",
+      "use": "Detalhes de recebimento",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": true,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "details/20-conferencia-lotes.png",
+        "bytes": 91248,
+        "sha256": "2d463396b390bde5f76862065c3001e94ea4b1aaf2d1fd0a79b8cad37a67303e"
+      },
+      "web": {
+        "file": "web/20-conferencia-lotes.webp",
+        "bytes": 40304,
+        "encoding": "lossless",
+        "sha256": "47f530f892bfb69b211dc81c2359f2a80cf09194b6460d9faf2b7c5ecc9fe06b"
+      },
+      "pixelHash": "a467c3442be7ffa4e7bd4c5da09be6c235e54b6489e112b85f47f301aedf34f6"
+    },
+    {
+      "file": "details/21-cadastro-rapido.png",
+      "origin": "Recebimentos",
+      "feature": "Cadastro rápido com editor original preservado",
+      "use": "Eficiência operacional",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": true,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "details/21-cadastro-rapido.png",
+        "bytes": 77345,
+        "sha256": "8fedd8b6527d4d65e70b6a2cae73ab3029074ba04b26f494c80f96e18fc93e7a"
+      },
+      "web": {
+        "file": "web/21-cadastro-rapido.webp",
+        "bytes": 32934,
+        "encoding": "lossless",
+        "sha256": "8fdfe735f10105c1ae0ff3ecd4519e76923cf99f1ce75482dd87ca4eba973743"
+      },
+      "pixelHash": "197330eb27d55d0f2d77d12db234bd321921b74894bf7430a2f40f47c471bb30"
+    },
+    {
+      "file": "details/22-confirmacao-recebimento.png",
+      "origin": "Recebimentos",
+      "feature": "Confirmação explícita antes de alterar estoque",
+      "use": "Segurança de recebimento",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": true,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "details/22-confirmacao-recebimento.png",
+        "bytes": 97068,
+        "sha256": "1162ff49a6720bb939e9d569df5a9e25f2bdcad2c31575d3adce13de3b26767c"
+      },
+      "web": {
+        "file": "web/22-confirmacao-recebimento.webp",
+        "bytes": 43826,
+        "encoding": "lossless",
+        "sha256": "5f8ba48b48a0658468bfe478122aa77e19f71d186263e921b2870e32b8bee0f8"
+      },
+      "pixelHash": "2d44b0cbe606f55d9238f3b5b313a9423595ebc62013a222cde6deb59f8021d8"
+    },
+    {
+      "file": "details/23-cancelamento-rascunho.png",
+      "origin": "Recebimentos",
+      "feature": "Confirmação destrutiva, sem executar cancelamento",
+      "use": "Segurança operacional",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": true,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "details/23-cancelamento-rascunho.png",
+        "bytes": 90059,
+        "sha256": "2edea622120910a68f48037bcb59c312fce201cc69a4e31729299841da3bbd7e"
+      },
+      "web": {
+        "file": "web/23-cancelamento-rascunho.webp",
+        "bytes": 39572,
+        "encoding": "lossless",
+        "sha256": "4a9efcd680be4dc55cf336c7dca9e065d217cb3e3477a162a089030d591d69bc"
+      },
+      "pixelHash": "8dd473d68f516e6da707fe6e022296e0f1de2edfca0b45c7c1ff79efa2cf07e3"
+    },
+    {
+      "file": "original/24-recebimento-confirmado.png",
+      "origin": "Recebimentos",
+      "feature": "Origem e itens de entrada já confirmada",
+      "use": "Galeria de recebimentos",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": false,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "original/24-recebimento-confirmado.png",
+        "bytes": 96284,
+        "sha256": "acc758d4e8e8733f5eeb743bd94cd35d49656e3fff0c300bf0b3b78cdc86b804"
+      },
+      "web": {
+        "file": "web/24-recebimento-confirmado.webp",
+        "bytes": 38828,
+        "encoding": "lossless",
+        "sha256": "fe2dc70580f7c5b710bbde9ffd82d0c340e9c0b406adf1416acecccf8a750000"
+      },
+      "pixelHash": "724e791ff0572fa37593ad126bcdf1aa725f67d6b4e7dccdb41f63bb5bfb8da3"
+    },
+    {
+      "file": "original/25-importacao-xml.png",
+      "origin": "Importar XML",
+      "feature": "Entrada para NF-e de compra, processamento local",
+      "use": "Seção de importação XML",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": false,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "original/25-importacao-xml.png",
+        "bytes": 61448,
+        "sha256": "f30c0115d743d00132ef1eb13d09998f5eaeb2815ae1be6a796a8bd6aed6d211"
+      },
+      "web": {
+        "file": "web/25-importacao-xml.webp",
+        "bytes": 25082,
+        "encoding": "lossless",
+        "sha256": "08c85cb103910f7902ded8aa8266b380a7dd947bbcfe528556b46970e0b7b435"
+      },
+      "pixelHash": "d3777eb743659b2cfbda73fcc2882d11d24bf8401a879925402ac1fe3829fdb9"
+    },
+    {
+      "file": "original/26-xml-conferencia.png",
+      "origin": "Importar XML",
+      "feature": "NF-e sintética, associação e confirmação pendente",
+      "use": "Demonstração de XML",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": false,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "original/26-xml-conferencia.png",
+        "bytes": 77428,
+        "sha256": "d625156bc88ba36ee7ed7b61af060a3d1718f559d40e01d6dffa60a8631b4ba3"
+      },
+      "web": {
+        "file": "web/26-xml-conferencia.webp",
+        "bytes": 31918,
+        "encoding": "lossless",
+        "sha256": "5d3d4d010c0974204ae5db0771bc6bacf2673b780d4efbe0346e294276e62f68"
+      },
+      "pixelHash": "14d79ba88e1b1a72212ed12b4799f8b80fe56dc9e5606cabce7785fe0a914dcb"
+    },
+    {
+      "file": "original/27-lotes-validades.png",
+      "origin": "Lotes e Validades",
+      "feature": "Lotes, origem, saldos e alertas",
+      "use": "Galeria e seção de validade",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": false,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "original/27-lotes-validades.png",
+        "bytes": 98698,
+        "sha256": "cfc616347b65c2e953f5ae0b3109e93c82078997c71ed672e912d2b493540a18"
+      },
+      "web": {
+        "file": "web/27-lotes-validades.webp",
+        "bytes": 36602,
+        "encoding": "lossless",
+        "sha256": "44ad87727fc7fc7735975654faf8fb3fd43857dea8f1107035da8bc9978b066c"
+      },
+      "pixelHash": "07bcf50c77179f9a6382ad0f63ac0a4860fb49d1c77b0cf58c556b7eb9dd2d1a"
+    },
+    {
+      "file": "original/28-lotes-vencidos.png",
+      "origin": "Lotes e Validades",
+      "feature": "Filtro de vencidos calculado pela data local",
+      "use": "Demonstração de alertas",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": false,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "original/28-lotes-vencidos.png",
+        "bytes": 82139,
+        "sha256": "651f9ee23a03769ee2595c02369d06f8ffa02f5192bb96afe20e75f4b43caf7e"
+      },
+      "web": {
+        "file": "web/28-lotes-vencidos.webp",
+        "bytes": 35280,
+        "encoding": "lossless",
+        "sha256": "ab1096f8d878cbc35f9d7acbdba50745037acff7b6dd47b32fa30b287e83f030"
+      },
+      "pixelHash": "daa306001f4db863982dd693deb1670c645d824414b4bb7aa27145a23f6e1832"
+    },
+    {
+      "file": "original/29-validade-proxima.png",
+      "origin": "Lotes e Validades",
+      "feature": "Lotes próximos do vencimento",
+      "use": "Funcionalidades de validade",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": false,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "original/29-validade-proxima.png",
+        "bytes": 83148,
+        "sha256": "b42f47a02c4fa7edbe9acda8288f7d6aff933ac20f506a5ee60a08e3291008e6"
+      },
+      "web": {
+        "file": "web/29-validade-proxima.webp",
+        "bytes": 35694,
+        "encoding": "lossless",
+        "sha256": "14166b65fffce36cac3ab930cf489a946b9633fb8a2fa72b01cb55db112dd6ac"
+      },
+      "pixelHash": "d2e34a79ec50807c3bb6ed1d6ee1fa20effa06e1eb0ab0fb72090098b8bd2658"
+    },
+    {
+      "file": "details/30-regularizacao-lote.png",
+      "origin": "Lotes e Validades",
+      "feature": "Identificação de saldo sem lote",
+      "use": "Rastreabilidade",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": true,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "details/30-regularizacao-lote.png",
+        "bytes": 94299,
+        "sha256": "9c9de9c1b45eedce5914408bfc820f0ff6734664fd3db78bbf9cf0d0f0376d90"
+      },
+      "web": {
+        "file": "web/30-regularizacao-lote.webp",
+        "bytes": 38880,
+        "encoding": "lossless",
+        "sha256": "d9f0d21c62667cb60ccce044069865631ad574b6237ceefd7cde1c03a9dfdc46"
+      },
+      "pixelHash": "2dc348a66263d84ef3fae9a46c6d932d938a99700b417c1aeee8a2a4dac3abfc"
+    },
+    {
+      "file": "original/31-movimentacoes.png",
+      "origin": "Movimentações",
+      "feature": "Histórico imutável de entradas e saídas demonstrativas",
+      "use": "Controle e auditoria",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": false,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "original/31-movimentacoes.png",
+        "bytes": 92647,
+        "sha256": "d0bcd7df8a2210f08bd10483975d4a88e583cea2ceb5b8a81ac54ca641ac102f"
+      },
+      "web": {
+        "file": "web/31-movimentacoes.webp",
+        "bytes": 31870,
+        "encoding": "lossless",
+        "sha256": "8db54fa1708960cdfcf8ce6407f38c30e216c9597cd3205c20a5c4b459798043"
+      },
+      "pixelHash": "058bfe9ca259444198f4b51eefb3f77d7f74f1c113d37b614ef003e21bb7893f"
+    },
+    {
+      "file": "original/32-movimentos-filtrados.png",
+      "origin": "Movimentações",
+      "feature": "Histórico filtrado por SKU",
+      "use": "Detalhes de rastreabilidade",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": false,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "original/32-movimentos-filtrados.png",
+        "bytes": 83329,
+        "sha256": "d46f69355bbcb72414713fd0f01f62a593afd052e6985b33f69cb114cf63a531"
+      },
+      "web": {
+        "file": "web/32-movimentos-filtrados.webp",
+        "bytes": 30668,
+        "encoding": "lossless",
+        "sha256": "65a9259cc29803b423ed55b806217b78b499c5625058ba3462de4d64e6ccbb23"
+      },
+      "pixelHash": "cd5b45661c1c8abc4194f88216b973a651111358ac5191201d005733ac13b6eb"
+    },
+    {
+      "file": "original/33-relatorios.png",
+      "origin": "Relatórios",
+      "feature": "Posição de estoque com valores calculados",
+      "use": "Galeria e relatório de estoque",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": false,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "original/33-relatorios.png",
+        "bytes": 78142,
+        "sha256": "55b0bee24ee5715c83479d305c77cbfac59b1d80fb0491e55410147cb19b0723"
+      },
+      "web": {
+        "file": "web/33-relatorios.webp",
+        "bytes": 29060,
+        "encoding": "lossless",
+        "sha256": "ce3873ba5f0c4194326a4a49e364720fdc9de008d9b3ab41007dbd64a394433e"
+      },
+      "pixelHash": "678259c1612438df493c8949d1fa3d6fee49ac8af83b2ed9566178168a046482"
+    },
+    {
+      "file": "details/34-configuracoes-alertas.png",
+      "origin": "Configurações",
+      "feature": "Preferências locais de validade; recorte para excluir caminho privado",
+      "use": "Configurações",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": true,
+      "synthetic": true,
+      "width": 446,
+      "height": 390,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "details/34-configuracoes-alertas.png",
+        "bytes": 11071,
+        "sha256": "4a9923436c007377aee36d91c8d51eaf0dc601ccffbfd401a3ff99602907ac28"
+      },
+      "web": {
+        "file": "web/34-configuracoes-alertas.webp",
+        "bytes": 6838,
+        "encoding": "lossless",
+        "sha256": "a99cf98d44d8e85c49ff7d428c9b73c4f04b87988b60d50e21bbb4df03aec8ec"
+      },
+      "pixelHash": "449010e7e7d98d6e6001b50a6d177838a4aad8a1cb40747b03df85b3bd2b8268"
+    },
+    {
+      "file": "details/35-backup-consistente.png",
+      "origin": "Configurações",
+      "feature": "Comando real de backup local consistente; recorte exclui o caminho do banco",
+      "use": "Demonstração de segurança e backup",
+      "method": "Tauri nativo: WebView2 via CDP",
+      "status": "capturado",
+      "detail": true,
+      "synthetic": true,
+      "width": 396,
+      "height": 123,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "details/35-backup-consistente.png",
+        "bytes": 5010,
+        "sha256": "7fd636fb05f2f2981d1a2a93c6d0a6e6ea0783fcfe51b48377fad6b2b9504a29"
+      },
+      "web": {
+        "file": "web/35-backup-consistente.webp",
+        "bytes": 3606,
+        "encoding": "lossless",
+        "sha256": "1178c62993cce34398d34c0c614580e23735299ea87d79b87b7bbcebddb168ea"
+      },
+      "pixelHash": "88a3e7915ebc81aa5e7d5d8c5ed7dccde5216085c38f2636adad8502bc37f603"
+    },
+    {
+      "file": "details/36-diagnostico-leitor.png",
+      "origin": "Configurações / Fase 0",
+      "feature": "Leitura e gravação no diagnóstico existente",
+      "use": "Galeria técnica",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": true,
+      "synthetic": true,
+      "width": 429,
+      "height": 456,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "details/36-diagnostico-leitor.png",
+        "bytes": 17446,
+        "sha256": "2d847d8b6c1f9352cef8d60bde3e77fab12e386840fd32a6e97e55f656b3f677"
+      },
+      "web": {
+        "file": "web/36-diagnostico-leitor.webp",
+        "bytes": 11628,
+        "encoding": "lossless",
+        "sha256": "d14e9b0c95abae5b39b3d711c35b9a2913d716d03cb82f656bc834226c3e32be"
+      },
+      "pixelHash": "de37c0676ffa553e9e060f311d188c42b7c00eb2fefad3b396c110f4221df856"
+    },
+    {
+      "file": "details/37-historico-leituras.png",
+      "origin": "Configurações / Fase 0",
+      "feature": "Histórico real das leituras demonstrativas; não é histórico de backups",
+      "use": "Detalhes do scanner",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": true,
+      "synthetic": true,
+      "width": 797,
+      "height": 308,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "details/37-historico-leituras.png",
+        "bytes": 13547,
+        "sha256": "2f7ddec58efad9f9ed355fa430bd40063070d54568aaebc6ccfd96c906f70170"
+      },
+      "web": {
+        "file": "web/37-historico-leituras.webp",
+        "bytes": 5862,
+        "encoding": "lossless",
+        "sha256": "00b92d764037f760c06ec65316a076992e655aafc7b0297a8a172f27add627fa"
+      },
+      "pixelHash": "426c21b150154d357e95513e8d0b5ed8db97df65d05bbeb9cdeb71dd9f7f8933"
+    },
+    {
+      "file": "original/38-inventario-historico.png",
+      "origin": "Inventário",
+      "feature": "Sessão concluída, sem alteração dos saldos",
+      "use": "Demonstração de inventário",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": false,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "original/38-inventario-historico.png",
+        "bytes": 88200,
+        "sha256": "710c7632d772be600292b52fb8c624ba5c04b476cdbbfc5191cbb4a5df464106"
+      },
+      "web": {
+        "file": "web/38-inventario-historico.webp",
+        "bytes": 31148,
+        "encoding": "lossless",
+        "sha256": "2e97d77ec619afc800336e93760f7833e40cdeaa94db5be8d66aa07d74432c9d"
+      },
+      "pixelHash": "9be9797f82d776a0bdf42306928486a5f0d08ec05e87923f78bfe2455b04ed10"
+    },
+    {
+      "file": "details/39-novo-inventario.png",
+      "origin": "Inventário",
+      "feature": "Escopo e proteção de estoque durante a contagem",
+      "use": "Galeria de inventário",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": true,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "details/39-novo-inventario.png",
+        "bytes": 81413,
+        "sha256": "cd92cbb2c1dcd8f26088468c41596e64d735257c05fe741896f341abfc0fd17d"
+      },
+      "web": {
+        "file": "web/39-novo-inventario.webp",
+        "bytes": 35064,
+        "encoding": "lossless",
+        "sha256": "b05428c0cc7d7398f6f9eb6292bc912252b655d4fad99cceee986d6e033e1ff3"
+      },
+      "pixelHash": "efe8759fd69de0607064bb10f631feb512f5adcc3c0cb7d287aa39e3f1834acf"
+    },
+    {
+      "file": "original/40-inventario-concluido.png",
+      "origin": "Inventário",
+      "feature": "Contagens anteriores preservadas",
+      "use": "Histórico de inventário",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": false,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "original/40-inventario-concluido.png",
+        "bytes": 79950,
+        "sha256": "3e09283200e211fe5c60813f6915bfd77b3caeba4538b2d93872b506c3171e77"
+      },
+      "web": {
+        "file": "web/40-inventario-concluido.webp",
+        "bytes": 32636,
+        "encoding": "lossless",
+        "sha256": "48dedee062223f8895e5d9910425e2e70847c8030fe71ad7bd2fba6b082634eb"
+      },
+      "pixelHash": "711557d67248d19ca60d138af97391c79eefeedf2b4386ca610427d9aca3cf5f"
+    },
+    {
+      "file": "original/41-inventario-contagem.png",
+      "origin": "Inventário",
+      "feature": "Contagem por código e divergências ainda não aplicadas",
+      "use": "Demonstração de inventário",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": false,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "original/41-inventario-contagem.png",
+        "bytes": 84196,
+        "sha256": "5771525c3dd2da596c80b7211afda5204ee41f04c92d17231dc274fc7702c47e"
+      },
+      "web": {
+        "file": "web/41-inventario-contagem.webp",
+        "bytes": 37080,
+        "encoding": "lossless",
+        "sha256": "a14a1b75119026a8aec846b9270fdaa6cb2a7a44fd5cf6d71327bbe1649c97a5"
+      },
+      "pixelHash": "53a9e46248824307cf54206453f9b7428b3965cdee4c127c981cfbe69fa1f530"
+    },
+    {
+      "file": "original/42-inventario-scanner.png",
+      "origin": "Inventário",
+      "feature": "Leitor em foco, código demonstrativo e quantidade",
+      "use": "Demonstração do scanner",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": false,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "original/42-inventario-scanner.png",
+        "bytes": 83947,
+        "sha256": "384e499bfb2fc9781ef60bbc3c02151845f81514be74c2cc862947adeae951d2"
+      },
+      "web": {
+        "file": "web/42-inventario-scanner.webp",
+        "bytes": 36988,
+        "encoding": "lossless",
+        "sha256": "51fb5a02e484192e8292eb965870c1498a8b5062a9758cc5a166a37fc69f9ff5"
+      },
+      "pixelHash": "f5e3fbc2af3bf36e4288dbf9a450d6bc9c1e55ecad80e860d2f7a9e4475f1527"
+    },
+    {
+      "file": "details/43-escolha-lote.png",
+      "origin": "Inventário",
+      "feature": "Escolha explícita de lote na contagem",
+      "use": "Precisão de inventário",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": true,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "details/43-escolha-lote.png",
+        "bytes": 84578,
+        "sha256": "e7b56944b0b73b5d2cecc0579927607df779c94cf6ef32b474fb84fe85a2e4d3"
+      },
+      "web": {
+        "file": "web/43-escolha-lote.webp",
+        "bytes": 39740,
+        "encoding": "lossless",
+        "sha256": "2dbee16a1b0ea9cfef43ddb4e3bebe2db40c0a83ab5d5b439093373a96432b1d"
+      },
+      "pixelHash": "4d7a69583b50fb7cea7ec34727597b42c5a23d50ad271b7a0c43544c6c03360b"
+    },
+    {
+      "file": "details/44-codigo-compartilhado.png",
+      "origin": "Inventário",
+      "feature": "Código compartilhado exige seleção explícita da variante",
+      "use": "Segurança do scanner",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": true,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "details/44-codigo-compartilhado.png",
+        "bytes": 84544,
+        "sha256": "369e7423409deba8f2b75435a15b87cce7339df465d03140c217fa8872018bbf"
+      },
+      "web": {
+        "file": "web/44-codigo-compartilhado.webp",
+        "bytes": 40118,
+        "encoding": "lossless",
+        "sha256": "1c6308b8a1ca62119529bc5935752dad39266046cea2c6753da42b108fbff40b"
+      },
+      "pixelHash": "753d6c6caa4f0aa8e2c158dd1d03baf5367256ea1d9088e292d461ee70e9ee52"
+    },
+    {
+      "file": "original/45-inventario-divergencias.png",
+      "origin": "Inventário",
+      "feature": "Divergência negativa sinalizada com número e texto",
+      "use": "Demonstração de divergências",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": false,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "original/45-inventario-divergencias.png",
+        "bytes": 89041,
+        "sha256": "1b149c61bbe15b6ea0994b38d801bb09fc613974017098048f8d06355d793d3d"
+      },
+      "web": {
+        "file": "web/45-inventario-divergencias.webp",
+        "bytes": 39900,
+        "encoding": "lossless",
+        "sha256": "04a69525935d63bdb419cbeaa14ff551f1603e13c9d6758f41fff11c5313e575"
+      },
+      "pixelHash": "f42a09fe6aa4d1dabf67ab18fb09694cffc614fb85aa8307c60f73369d273aa3"
+    },
+    {
+      "file": "details/46-correcao-contagem.png",
+      "origin": "Inventário",
+      "feature": "Correção física com histórico",
+      "use": "Galeria de contagem",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": true,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "details/46-correcao-contagem.png",
+        "bytes": 87107,
+        "sha256": "82bf3be6906baa7131676e167dccdef8445047a815929a1db8afc89aabea3869"
+      },
+      "web": {
+        "file": "web/46-correcao-contagem.webp",
+        "bytes": 40762,
+        "encoding": "lossless",
+        "sha256": "cd292f05853eba4b64734d76729ebbb9b6c3b9e1bdb6c7b364e66edcb16d9f3d"
+      },
+      "pixelHash": "34aaec52bd03ccc84943b28147bc23e4e65338a86072d86b5f17f55358790b8a"
+    },
+    {
+      "file": "details/47-finalizar-inventario.png",
+      "origin": "Inventário",
+      "feature": "Conferência explícita antes dos ajustes; sem aplicá-los",
+      "use": "Segurança operacional",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": true,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "details/47-finalizar-inventario.png",
+        "bytes": 92306,
+        "sha256": "a53c8199551a05b067d25031e4435ab73c1c080ca0802fbe12c615328d9df74f"
+      },
+      "web": {
+        "file": "web/47-finalizar-inventario.webp",
+        "bytes": 30926,
+        "encoding": "lossless",
+        "sha256": "db35bce805ea35b0f58353b386599804cc959a2a5e8270dba3ec0314b425b367"
+      },
+      "pixelHash": "9402e59ca3557a2ea94ad73a3dca25114af12de2900ebe391c73e7826a004d5d"
+    },
+    {
+      "file": "details/48-cancelar-inventario.png",
+      "origin": "Inventário",
+      "feature": "Cancelamento exige confirmação, sem executá-lo",
+      "use": "Segurança operacional",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": true,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "details/48-cancelar-inventario.png",
+        "bytes": 92993,
+        "sha256": "123ae0aa7180418a7f803d0091af9dbbf1c1b32562deecbc8cb56a179f2849fc"
+      },
+      "web": {
+        "file": "web/48-cancelar-inventario.webp",
+        "bytes": 31324,
+        "encoding": "lossless",
+        "sha256": "f23a54b8403eb69850c65670457fe17e2d999f1ab672ea57d786c82e54aeabaf"
+      },
+      "pixelHash": "57b581dc2767312554939bfdbdb7d4575f0275a5e9f07258e45071f028f61581"
+    },
+    {
+      "file": "original/49-eventos-inventario.png",
+      "origin": "Inventário",
+      "feature": "Eventos persistidos de correção e leitura",
+      "use": "Histórico do scanner",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": false,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "original/49-eventos-inventario.png",
+        "bytes": 84777,
+        "sha256": "7a395faf955beb5f1120472b493e42da4c01e6c0f90128a54300c317704de359"
+      },
+      "web": {
+        "file": "web/49-eventos-inventario.webp",
+        "bytes": 25084,
+        "encoding": "lossless",
+        "sha256": "55ad9249eb343829517091a8c4f4355d7465a79be25d1fbcfffbe685309ef605"
+      },
+      "pixelHash": "590983218e40b6d2f2757c3b564b45d92d9fefea0ffa1ebc177f6c8effbce11a"
+    },
+    {
+      "file": "details/50-produtos-continuacao.png",
+      "origin": "Produtos",
+      "feature": "Continuação da tabela e paginação, sem esticar a janela",
+      "use": "Galeria de produtos",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": true,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "details/50-produtos-continuacao.png",
+        "bytes": 92196,
+        "sha256": "8171c397272df30188b9daa125575f189bf47d9c40f88aee968f2d1f21fe5b3d"
+      },
+      "web": {
+        "file": "web/50-produtos-continuacao.webp",
+        "bytes": 22136,
+        "encoding": "lossless",
+        "sha256": "613173ce2830ab956332ee38d877038aed53f29d1c1c20437122e4f979835242"
+      },
+      "pixelHash": "ab0eaa7ee9fc1daf71b7f9ab082239aa3246ad89db9ca23507aa111841cc7594"
+    },
+    {
+      "file": "details/51-relatorio-continuacao.png",
+      "origin": "Relatórios",
+      "feature": "Continuação da posição de estoque",
+      "use": "Galeria de relatórios",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": true,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "details/51-relatorio-continuacao.png",
+        "bytes": 81016,
+        "sha256": "71c1854e31ed51049aae069d1f4ce20573419dbf6808ca8b6feb007baee1f0aa"
+      },
+      "web": {
+        "file": "web/51-relatorio-continuacao.webp",
+        "bytes": 25210,
+        "encoding": "lossless",
+        "sha256": "7464e010e7e79e680f0832485acae1629e3fab1d6470fca9e0da1385920ffa8d"
+      },
+      "pixelHash": "c57608ff9cf3aedb775b39bc3cf59b7c0b0313e90658bdd6295813f59a5f6ea3"
+    },
+    {
+      "file": "details/52-lotes-continuacao.png",
+      "origin": "Lotes e Validades",
+      "feature": "Continuação da lista de lotes e origem",
+      "use": "Detalhes de lotes",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": true,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "details/52-lotes-continuacao.png",
+        "bytes": 113701,
+        "sha256": "e20be8794ec48b82c93647820916a20605ba7ab2059497bd4a05a8095e4a2264"
+      },
+      "web": {
+        "file": "web/52-lotes-continuacao.webp",
+        "bytes": 28242,
+        "encoding": "lossless",
+        "sha256": "ce7b28f6db3f0a38c682ac4471c2aedd01a97fb0142467d4318a79ed85f6a05f"
+      },
+      "pixelHash": "35c32af46b24acd7912ff8a1b1bd18790bf3aa78a6b66b9ed76a4261168c23fe"
+    },
+    {
+      "file": "details/53-adicionar-item.png",
+      "origin": "Recebimentos",
+      "feature": "Inclusão de item no rascunho, ainda não salva",
+      "use": "Detalhes de recebimento",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": true,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "details/53-adicionar-item.png",
+        "bytes": 89708,
+        "sha256": "98fa3c6d7def53784d1ec195b076c7c5c2338e37ce3e00e2f8bfc33deea2e951"
+      },
+      "web": {
+        "file": "web/53-adicionar-item.webp",
+        "bytes": 39556,
+        "encoding": "lossless",
+        "sha256": "ebdd1e61ff23c8cab9ed24c78f7549eed22d9a5b210fd40775c0bde0023ed6b4"
+      },
+      "pixelHash": "30164cb8a936b8f6aaeb2fc6cfce9ab4fabd78dcc395bd5a3e8735e2b9c178ec"
+    },
+    {
+      "file": "details/54-distribuicao-lote.png",
+      "origin": "Recebimentos",
+      "feature": "Lote em edição e distribuição de unidades; não aplicado",
+      "use": "Demonstração de rastreabilidade",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": true,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "details/54-distribuicao-lote.png",
+        "bytes": 88202,
+        "sha256": "e143eb130ec0676ec9a2264088f8dc4503e42120f03086cd1a37d92447b672da"
+      },
+      "web": {
+        "file": "web/54-distribuicao-lote.webp",
+        "bytes": 40102,
+        "encoding": "lossless",
+        "sha256": "bebf6d6b38df6cb8743e761d446121793579e05c0c127adfe3961c62e7329b30"
+      },
+      "pixelHash": "5bda56f2dc7090332931503c1347b2ec1528d1e10138ecbb91d2d85c3a42f152"
+    },
+    {
+      "file": "details/55-confirmacao-regularizacao.png",
+      "origin": "Lotes e Validades",
+      "feature": "Revisão de transferência entre saldos; sem confirmar a operação",
+      "use": "Segurança de regularização",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": true,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "details/55-confirmacao-regularizacao.png",
+        "bytes": 98924,
+        "sha256": "ea851059984ab344b09e397a4af5b60fdd00f00ba79299687f602bdcf6f6af53"
+      },
+      "web": {
+        "file": "web/55-confirmacao-regularizacao.webp",
+        "bytes": 41812,
+        "encoding": "lossless",
+        "sha256": "1815e603cca9f1ccc5452d51d07ac5ae4aab782370301c216049c37137d3b9fc"
+      },
+      "pixelHash": "06892adf15905d82ed143a40abe3a0287321cde3a6b3bf687631d7bc8f2456ed"
+    },
+    {
+      "file": "original/56-leitura-confirmada.png",
+      "origin": "Inventário",
+      "feature": "Feedback real de contagem gravada via Enter; scanner físico não utilizado",
+      "use": "Demonstração do leitor",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": false,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "original/56-leitura-confirmada.png",
+        "bytes": 88258,
+        "sha256": "651f97a1559d5581d8c4f0b5c9a38d0b9f4a462650fa5ffbf6ce5382d753363a"
+      },
+      "web": {
+        "file": "web/56-leitura-confirmada.webp",
+        "bytes": 39752,
+        "encoding": "lossless",
+        "sha256": "18a6408f0b9c2dc8b92baef95060e29c35757bb2aa2a916cb8a4d5a78fe82af1"
+      },
+      "pixelHash": "27458ae8019dc2b637784464d8d68c8db45e18f1995086ab910720ff3d2ceddc"
+    },
+    {
+      "file": "details/57-decisao-nao-contados.png",
+      "origin": "Inventário",
+      "feature": "Decisão obrigatória para saldos não contados",
+      "use": "Segurança de inventário",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": true,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "details/57-decisao-nao-contados.png",
+        "bytes": 92743,
+        "sha256": "7082992f566e218d3a68312db1bbe03fbf690b46238e3600ec9af7a908eb259c"
+      },
+      "web": {
+        "file": "web/57-decisao-nao-contados.webp",
+        "bytes": 36636,
+        "encoding": "lossless",
+        "sha256": "37f4a5a230811e52049bfbd08995ff5055cc345b0dbca0b7dacf770296d5e8ad"
+      },
+      "pixelHash": "3df1635b1c7df266c0c335825917c1cbcb13fe420c22739c4976055964696b3c"
+    },
+    {
+      "file": "details/58-alerta-decisao-zero.png",
+      "origin": "Inventário",
+      "feature": "Alerta explícito da opção de zerar não contados; sem aplicar",
+      "use": "Segurança operacional",
+      "method": "Tauri nativo: WebView2 via CDP, debug e frontend compilado",
+      "status": "capturado",
+      "detail": true,
+      "synthetic": true,
+      "width": 1200,
+      "height": 900,
+      "format": "PNG + WebP",
+      "png": {
+        "file": "details/58-alerta-decisao-zero.png",
+        "bytes": 93432,
+        "sha256": "ccc333b81836699ae74a3d3493f16d5775f493d94e33fea8d1dd4deaecdfd815"
+      },
+      "web": {
+        "file": "web/58-alerta-decisao-zero.webp",
+        "bytes": 35774,
+        "encoding": "lossless",
+        "sha256": "8b9f31aadcc26d20e3a303490f3142d48d65b0cd60b0c01f33a0aaac83d65d9f"
+      },
+      "pixelHash": "88929130418130748598c21df5cbfc70e14ddaadba06d17f1dce4be774a21fc5"
+    }
+  ]
+}

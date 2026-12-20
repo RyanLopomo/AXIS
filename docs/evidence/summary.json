@@ -1,0 +1,901 @@
+{
+  "date": "2026-12-04",
+  "timezone": "America/Sao_Paulo",
+  "productionStatus": "BLOCKED",
+  "environment": {
+    "os": "Windows",
+    "node": "v24.16.0",
+    "next": "16.5.0",
+    "database": "PostgreSQL 16, isolated persistent loopback container"
+  },
+  "tests": {
+    "scope": "Final complete run per suite, not the sum of all development reruns.",
+    "totals": {
+      "executed": 175,
+      "passed": 175,
+      "failed": 0,
+      "skipped": 0
+    },
+    "suites": [
+      {
+        "name": "Backend e integração PostgreSQL",
+        "executed": 65,
+        "passed": 65,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "name": "Regressão pública",
+        "executed": 48,
+        "passed": 48,
+        "failed": 0,
+        "flaky": 0,
+        "skipped": 0,
+        "durationMs": 118369.96800000001
+      },
+      {
+        "name": "Administração e caos",
+        "executed": 12,
+        "passed": 12,
+        "failed": 0,
+        "flaky": 0,
+        "skipped": 0,
+        "durationMs": 49848.007
+      },
+      {
+        "name": "Compatibilidade",
+        "executed": 48,
+        "passed": 48,
+        "failed": 0,
+        "flaky": 0,
+        "skipped": 0,
+        "durationMs": 185822.276
+      },
+      {
+        "name": "Toque emulado",
+        "executed": 2,
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      }
+    ]
+  },
+  "quality": {
+    "build": "PASS",
+    "typecheck": "PASS",
+    "lint": {
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 1,
+      "note": "Legacy unused scroll-carousel.jsx image warning remains."
+    },
+    "gitDiffCheck": "PASS"
+  },
+  "security": {
+    "dependenciesBefore": {
+      "info": 0,
+      "low": 0,
+      "moderate": 8,
+      "high": 4,
+      "critical": 2,
+      "total": 14
+    },
+    "dependenciesAfter": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "codeFindings": {
+      "critical": 0,
+      "high": 5,
+      "medium": 7,
+      "fixed": 12,
+      "knownUnfixedHighOrCriticalInReviewedCode": 0
+    },
+    "historyScan": {
+      "status": "PASS",
+      "scope": "Focused pattern scan; not equivalent to a full Gitleaks or ASVS assessment.",
+      "historyBlobs": 972,
+      "worktreeFiles": 2288,
+      "skippedBinaryOrLarge": 1833,
+      "findings": []
+    },
+    "finalWorktreeScan": {
+      "status": "PASS",
+      "scope": "Focused pattern scan; not equivalent to a full Gitleaks or ASVS assessment.",
+      "historyBlobs": 0,
+      "worktreeFiles": 2317,
+      "skippedBinaryOrLarge": 1303,
+      "findings": []
+    },
+    "clientBundleScan": {
+      "status": "PASS",
+      "files": 26,
+      "configuredValuesChecked": 3,
+      "findings": []
+    }
+  },
+  "performance": {
+    "method": "Serial Lighthouse mobile defaults, Chrome, production build over loopback. Single sample per route; TBT is not INP.",
+    "baseline": {
+      "scores": {
+        "performance": 60,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcp": 6578.124425,
+      "cls": 0.00004276982533133035,
+      "tbt": 562.2299250000005
+    },
+    "routes": [
+      {
+        "route": "/",
+        "scores": {
+          "performance": 99,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcp": 1395.49425,
+        "observedLcp": 723,
+        "cls": 0,
+        "tbt": 132.49999999999977,
+        "indexable": true,
+        "laboratoryTargetStatus": "PASS",
+        "comparisonStatus": "PASS",
+        "failures": []
+      },
+      {
+        "route": "/astock",
+        "scores": {
+          "performance": 90,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcp": 1247.9178000000002,
+        "observedLcp": 757,
+        "cls": 0,
+        "tbt": 411.5000000000001,
+        "indexable": true,
+        "laboratoryTargetStatus": "PASS",
+        "comparisonStatus": "PASS",
+        "failures": []
+      },
+      {
+        "route": "/axisclipes",
+        "scores": {
+          "performance": 95,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcp": 1127.48705,
+        "observedLcp": 598,
+        "cls": 0.000004073951270070859,
+        "tbt": 246,
+        "indexable": true,
+        "laboratoryTargetStatus": "PASS",
+        "comparisonStatus": "PASS",
+        "failures": []
+      },
+      {
+        "route": "/termos",
+        "scores": {
+          "performance": 91,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcp": 999.64235,
+        "observedLcp": 314,
+        "cls": 0,
+        "tbt": 370.9999999999999,
+        "indexable": true,
+        "laboratoryTargetStatus": "PASS",
+        "comparisonStatus": "PASS",
+        "failures": []
+      },
+      {
+        "route": "/privacidade",
+        "scores": {
+          "performance": 97,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcp": 985.3859,
+        "observedLcp": 265,
+        "cls": 0.01807395244544724,
+        "tbt": 189,
+        "indexable": true,
+        "laboratoryTargetStatus": "PASS",
+        "comparisonStatus": "PASS",
+        "failures": []
+      },
+      {
+        "route": "/admin",
+        "scores": {
+          "performance": 93,
+          "accessibility": 100,
+          "best-practices": 96,
+          "seo": 60
+        },
+        "lcp": 2533.71105,
+        "observedLcp": 1323,
+        "cls": 0,
+        "tbt": 222.42965000000004,
+        "indexable": false,
+        "laboratoryTargetStatus": "NOT APPLICABLE",
+        "comparisonStatus": "FAIL",
+        "failures": [
+          "LCP >2500ms"
+        ]
+      },
+      {
+        "route": "/recuperar",
+        "scores": {
+          "performance": 95,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 60
+        },
+        "lcp": 751.2767,
+        "observedLcp": 254,
+        "cls": 0.0006130794976418437,
+        "tbt": 258,
+        "indexable": false,
+        "laboratoryTargetStatus": "PASS",
+        "comparisonStatus": "PASS",
+        "failures": []
+      },
+      {
+        "route": "/produtos/astock",
+        "scores": {
+          "performance": 97,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcp": 2065.8795,
+        "observedLcp": 714,
+        "cls": 0,
+        "tbt": 177.5,
+        "indexable": true,
+        "laboratoryTargetStatus": "PASS",
+        "comparisonStatus": "PASS",
+        "failures": []
+      },
+      {
+        "route": "/produtos/axisclipes",
+        "scores": {
+          "performance": 95,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcp": 2396.177375,
+        "observedLcp": 576,
+        "cls": 0,
+        "tbt": 196.5,
+        "indexable": true,
+        "laboratoryTargetStatus": "PASS",
+        "comparisonStatus": "PASS",
+        "failures": []
+      },
+      {
+        "route": "/produtos/crison-im-veis",
+        "scores": {
+          "performance": 92,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcp": 2071.3194999999996,
+        "observedLcp": 401,
+        "cls": 0.02646799381551711,
+        "tbt": 331.9999999999999,
+        "indexable": true,
+        "laboratoryTargetStatus": "PASS",
+        "comparisonStatus": "PASS",
+        "failures": []
+      },
+      {
+        "route": "/produtos/pizza-fire",
+        "scores": {
+          "performance": 93,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcp": 2000.816375,
+        "observedLcp": 329,
+        "cls": 0.01773099002690279,
+        "tbt": 284,
+        "indexable": true,
+        "laboratoryTargetStatus": "PASS",
+        "comparisonStatus": "PASS",
+        "failures": []
+      },
+      {
+        "route": "/compra/00000000-0000-4000-a000-000000000000",
+        "scores": {
+          "performance": 88,
+          "accessibility": 100,
+          "best-practices": 96,
+          "seo": 60
+        },
+        "lcp": 838.41675,
+        "observedLcp": 389,
+        "cls": 0.01517373027673649,
+        "tbt": 488.5,
+        "indexable": false,
+        "laboratoryTargetStatus": "FAIL",
+        "comparisonStatus": "FAIL",
+        "failures": [
+          "Performance <90"
+        ]
+      }
+    ],
+    "authenticatedAdmin": {
+      "status": "PASS",
+      "scope": "Synthetic authenticated dashboard and eight administrative screens; local laboratory, one sample per screen, no production capacity claim.",
+      "screens": [
+        {
+          "screen": "dashboard",
+          "readyMs": 434.46280000000024,
+          "httpStatus": 200
+        },
+        {
+          "screen": "products",
+          "readyMs": 88.69590000000017,
+          "httpStatus": 200
+        },
+        {
+          "screen": "media",
+          "readyMs": 70.72829999999976,
+          "httpStatus": 200
+        },
+        {
+          "screen": "content",
+          "readyMs": 150.6804000000002,
+          "httpStatus": 200
+        },
+        {
+          "screen": "contacts",
+          "readyMs": 800.2830999999996,
+          "httpStatus": 200
+        },
+        {
+          "screen": "payments",
+          "readyMs": 56.539600000000064,
+          "httpStatus": 200
+        },
+        {
+          "screen": "orders",
+          "readyMs": 68.17709999999988,
+          "httpStatus": 200
+        },
+        {
+          "screen": "audit",
+          "readyMs": 86.51339999999982,
+          "httpStatus": 200
+        }
+      ],
+      "lighthouse": {
+        "scores": {
+          "performance": 95,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 60
+        },
+        "lcp": 2485.47055,
+        "cls": 0,
+        "tbt": 186.84315000000004
+      }
+    },
+    "fieldINP": "NOT TESTED",
+    "productionColdStarts": "NOT TESTED",
+    "purchaseFollowUp": {
+      "initialSampleStatus": "FAIL",
+      "initialPerformance": 88,
+      "productionCodeChangedBetweenSamples": false,
+      "validRepetitions": [
+        {
+          "sample": 2,
+          "performance": 91,
+          "lcp": 616.46515,
+          "tbt": 373
+        },
+        {
+          "sample": 3,
+          "performance": 94,
+          "lcp": 758.27835,
+          "tbt": 275
+        },
+        {
+          "sample": 4,
+          "performance": 95,
+          "lcp": 730.6674,
+          "tbt": 260
+        }
+      ],
+      "excludedDiagnosticSample": {
+        "sample": 1,
+        "performance": 98,
+        "reason": "Concurrent typecheck/lint; excluded from serial repetitions regardless of its higher score."
+      },
+      "medianPerformance": 94,
+      "cause": "NOT ESTABLISHED; variation observed, not an implemented performance fix."
+    }
+  },
+  "persistence": {
+    "status": "PASS",
+    "restartPersistence": {
+      "status": "PASS",
+      "tables": [
+        {
+          "environment": "development",
+          "table": "products",
+          "count": 4
+        },
+        {
+          "environment": "development",
+          "table": "site_settings",
+          "count": 3
+        },
+        {
+          "environment": "development",
+          "table": "administrators",
+          "count": 0
+        },
+        {
+          "environment": "development",
+          "table": "sessions",
+          "count": 0
+        },
+        {
+          "environment": "development",
+          "table": "orders",
+          "count": 0
+        },
+        {
+          "environment": "development",
+          "table": "audit_logs",
+          "count": 0
+        },
+        {
+          "environment": "synthetic",
+          "table": "products",
+          "count": 5
+        },
+        {
+          "environment": "synthetic",
+          "table": "site_settings",
+          "count": 3
+        },
+        {
+          "environment": "synthetic",
+          "table": "administrators",
+          "count": 1
+        },
+        {
+          "environment": "synthetic",
+          "table": "sessions",
+          "count": 11
+        },
+        {
+          "environment": "synthetic",
+          "table": "orders",
+          "count": 0
+        },
+        {
+          "environment": "synthetic",
+          "table": "audit_logs",
+          "count": 9
+        }
+      ],
+      "applicationReconnected": true,
+      "recoveryAttempts": 1
+    },
+    "controlledLoad": {
+      "requests": 24,
+      "concurrency": 4,
+      "approved": 24,
+      "failed": 0,
+      "p50Ms": 29.59900000000016,
+      "p95Ms": 66.44950000000063,
+      "dataset": "Synthetic empty-sales dashboard; not a production capacity claim."
+    }
+  },
+  "compatibility": {
+    "host": "Windows",
+    "widths": [
+      320,
+      375,
+      390,
+      768,
+      1024,
+      1366,
+      1920,
+      2560
+    ],
+    "projects": {
+      "Chrome": {
+        "cases": 8,
+        "passed": 8,
+        "versions": [
+          "157.0.8103.79; Windows host; viewport emulation"
+        ]
+      },
+      "Edge": {
+        "cases": 8,
+        "passed": 8,
+        "versions": [
+          "158.0.4370.45; Windows host; viewport emulation"
+        ]
+      },
+      "Firefox": {
+        "cases": 8,
+        "passed": 8,
+        "versions": [
+          "157.0; Windows host; viewport emulation"
+        ]
+      },
+      "WebKit": {
+        "cases": 8,
+        "passed": 8,
+        "versions": [
+          "27.2; Windows host; viewport emulation"
+        ]
+      },
+      "Android emulado": {
+        "cases": 8,
+        "passed": 8,
+        "versions": [
+          "157.0.8103.79; Windows host; viewport emulation"
+        ]
+      },
+      "iOS emulado": {
+        "cases": 8,
+        "passed": 8,
+        "versions": [
+          "27.2; Windows host; viewport emulation"
+        ]
+      }
+    },
+    "physicalAndroid": "NOT TESTED",
+    "physicalIOS": "NOT TESTED",
+    "safariMacOS": "NOT TESTED",
+    "linuxMacOS": "NOT TESTED",
+    "physicalScreenReader": "NOT TESTED",
+    "touch": {
+      "status": "PASS",
+      "executed": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "Android emulado",
+          "status": "PASS",
+          "version": "157.0.8103.79",
+          "scope": "Emulated tap on theme switch, email focus and recovery submission with bounded unavailable-service feedback; no physical device claim."
+        },
+        {
+          "name": "iOS emulado",
+          "status": "PASS",
+          "version": "27.2",
+          "scope": "Emulated tap on theme switch, email focus and recovery submission with bounded unavailable-service feedback; no physical device claim."
+        }
+      ]
+    }
+  },
+  "pending": {
+    "cataloguedValidations": 24,
+    "counts": {
+      "BLOCKED": 13,
+      "NOT TESTED": 10,
+      "FAIL": 1
+    },
+    "items": [
+      {
+        "id": "P01",
+        "validation": "Compra Stripe sandbox real",
+        "status": "BLOCKED",
+        "dependency": "Conta, credenciais e webhook de teste"
+      },
+      {
+        "id": "P02",
+        "validation": "Compra Mercado Pago sandbox real",
+        "status": "BLOCKED",
+        "dependency": "Aplicação, comprador/vendedor e credenciais de teste"
+      },
+      {
+        "id": "P03",
+        "validation": "Assíncronos, disputas e reembolsos sandbox",
+        "status": "BLOCKED",
+        "dependency": "Executar nos dois provedores após P01/P02"
+      },
+      {
+        "id": "P04",
+        "validation": "Upload e leitura R2 reais",
+        "status": "BLOCKED",
+        "dependency": "Bucket privado e credencial restrita"
+      },
+      {
+        "id": "P05",
+        "validation": "Link R2 expirado e revogação",
+        "status": "BLOCKED",
+        "dependency": "Testar resposta do armazenamento após 60s"
+      },
+      {
+        "id": "P06",
+        "validation": "Instalador real e checksum fim a fim",
+        "status": "BLOCKED",
+        "dependency": "Artefato oficial aprovado e bucket"
+      },
+      {
+        "id": "P07",
+        "validation": "Contrato de licenciamento Astock/Clipes",
+        "status": "BLOCKED",
+        "dependency": "Interface existente, ambiente e testes de integração"
+      },
+      {
+        "id": "P08",
+        "validation": "Emissão, revogação e ativações de licença",
+        "status": "BLOCKED",
+        "dependency": "P07; nenhuma licença operacional declarada"
+      },
+      {
+        "id": "P09",
+        "validation": "Entrega e recuperação por e-mail reais",
+        "status": "BLOCKED",
+        "dependency": "Remetente/domínio validado e credencial transacional"
+      },
+      {
+        "id": "P10",
+        "validation": "PostgreSQL de Preview e produção",
+        "status": "BLOCKED",
+        "dependency": "Configurar serviços separados sem contratação automática"
+      },
+      {
+        "id": "P11",
+        "validation": "Persistência após deploy Vercel",
+        "status": "BLOCKED",
+        "dependency": "Preview isolado com P10"
+      },
+      {
+        "id": "P12",
+        "validation": "Configuração real do domínio, TLS e headers",
+        "status": "NOT TESTED",
+        "dependency": "Inspeção do Preview/produção autorizada"
+      },
+      {
+        "id": "P13",
+        "validation": "Termos, privacidade, ofertas e reembolso comerciais",
+        "status": "BLOCKED",
+        "dependency": "Revisão do responsável antes de ativar comércio"
+      },
+      {
+        "id": "P14",
+        "validation": "Política de retenção e solicitações LGPD",
+        "status": "BLOCKED",
+        "dependency": "Definir prazos e processo; preservar histórico obrigatório"
+      },
+      {
+        "id": "P15",
+        "validation": "Rotação de AXIS_SECRET e recuperação de desastre",
+        "status": "NOT TESTED",
+        "dependency": "Ensaiar recifragem, autorizações e restauração em ambiente isolado"
+      },
+      {
+        "id": "P16",
+        "validation": "Auditoria completa ASVS nível 2",
+        "status": "NOT TESTED",
+        "dependency": "Checklist requisito por requisito e avaliação independente"
+      },
+      {
+        "id": "P17",
+        "validation": "INP e p75 de usuários reais",
+        "status": "NOT TESTED",
+        "dependency": "Dados de campo; laboratório não substitui campo"
+      },
+      {
+        "id": "P18",
+        "validation": "Leitor de tela físico",
+        "status": "NOT TESTED",
+        "dependency": "NVDA/VoiceOver com operador e plataforma disponível"
+      },
+      {
+        "id": "P19",
+        "validation": "Android físico",
+        "status": "NOT TESTED",
+        "dependency": "Emulação não equivale ao dispositivo"
+      },
+      {
+        "id": "P20",
+        "validation": "iPhone/iPad físicos",
+        "status": "NOT TESTED",
+        "dependency": "Emulação WebKit não equivale ao iOS físico"
+      },
+      {
+        "id": "P21",
+        "validation": "Safari real no macOS",
+        "status": "NOT TESTED",
+        "dependency": "WebKit Windows não equivale a Safari"
+      },
+      {
+        "id": "P22",
+        "validation": "macOS e Linux reais",
+        "status": "NOT TESTED",
+        "dependency": "Execução atual no Windows"
+      },
+      {
+        "id": "P23",
+        "validation": "CI remoto GitHub",
+        "status": "NOT TESTED",
+        "dependency": "Workflow criado localmente; não houve push nem execução remota"
+      },
+      {
+        "id": "P24",
+        "validation": "Estabilidade da performance da compra e medição no Preview",
+        "status": "FAIL",
+        "dependency": "A amostra inicial da compra ficou em 88; repetições e limites estão em PERFORMANCE_REPORT. Cold starts, dados e tráfego representativos da Vercel não foram testados"
+      }
+    ]
+  },
+  "additionalServicesPurchased": 0,
+  "ruleHashes": {
+    "AGENTS.md": "8eb5e4030d2011edcd10847a60e850a35d62fa568097a14ec729956b07691c19",
+    "AXIS_Codex_Integracao_Vibe_Coding_Toolkit.md": "5166d2c6efc1e2079f8b2f95b4ccc5dc3837bedd35b7e42d9c4b171ee5df6a8b",
+    "AXIS_STANDARDS_PLAYBOOK.md": "ce66a29265ecd21222b3320cbf15b4d290b895090d8e6118e70b2663b47d1862"
+  },
+  "followUp20261205": {
+    "date": "2026-12-05",
+    "scope": "Administrative CLI diagnostic and terminal safety fix",
+    "backend": {
+      "executed": 65,
+      "passed": 65,
+      "failed": 0,
+      "skipped": 0
+    },
+    "cli": {
+      "date": "2026-12-05",
+      "status": "PASS",
+      "target": "Isolated synthetic PostgreSQL schema with real TTY bootstrap",
+      "shortPasswordFeedback": "PASS",
+      "commonPasswordFeedback": "PASS",
+      "overlongPasswordFeedback": "PASS",
+      "threeAttemptsBounded": "PASS",
+      "passwordNotEchoed": "PASS",
+      "redirectedStdoutRejected": "PASS",
+      "redirectedFileBytes": 0,
+      "bootstrapPasswordAndTotp": "PASS",
+      "passwordHashVerification": "PASS",
+      "mfaLoginAndSession": "PASS",
+      "passwordHistoryAndBootstrapAudit": "PASS",
+      "mainDevelopmentAdministratorsBefore": 0,
+      "mainDevelopmentAdministratorsAfter": 0
+    },
+    "independentReview": "PASS; redirected stdout finding corrected, no other pending finding in reviewed changes",
+    "currentCodeFindingTotals": {
+      "high": 5,
+      "medium": 8,
+      "fixed": 13
+    },
+    "ownerAccountStatus": "Awaiting private owner input in interactive terminal"
+  },
+  "passwordOnly20261205": {
+    "date": "2026-12-05",
+    "timezone": "America/Sao_Paulo",
+    "requestedByOwner": true,
+    "authentication": "email-and-password",
+    "authenticatorRemovedFrom": [
+      "bootstrap",
+      "login",
+      "reauthentication",
+      "offline-recovery",
+      "runtime-dependencies"
+    ],
+    "migration": {
+      "name": "005_password_only_admin.sql",
+      "status": "PASS",
+      "retiredKeysCleared": true,
+      "priorSessionsRevoked": true,
+      "passwordsAndOrdersPreserved": true,
+      "backupValidated": true
+    },
+    "tests": {
+      "backend": {
+        "executed": 72,
+        "passed": 72,
+        "failed": 0
+      },
+      "browser": {
+        "passed": 12,
+        "failed": 0
+      },
+      "compatibility": {
+        "passed": 6,
+        "failed": 0,
+        "scope": "Six projects at390px; seven routes and keyboard focus, mobile emulated"
+      },
+      "executed": 90
+    },
+    "cli": {
+      "created": {
+        "status": "PASS",
+        "passwordConfirmation": "PASS",
+        "noAuthenticatorRequired": "PASS",
+        "retiredSecretCleared": "PASS",
+        "passwordHash": "PASS",
+        "login": "PASS",
+        "reauthentication": "PASS",
+        "oldSessionsRevoked": "NOT APPLICABLE",
+        "mainAdministratorsBefore": 0,
+        "mainAdministratorsAfter": 0
+      },
+      "recovered": {
+        "status": "PASS",
+        "passwordConfirmation": "PASS",
+        "noAuthenticatorRequired": "PASS",
+        "retiredSecretCleared": "PASS",
+        "passwordHash": "PASS",
+        "login": "PASS",
+        "reauthentication": "PASS",
+        "oldSessionsRevoked": "PASS",
+        "mainAdministratorsBefore": 0,
+        "mainAdministratorsAfter": 0
+      }
+    },
+    "login": {
+      "status": "PASS",
+      "site": "http://127.0.0.1:3417/admin",
+      "fields": 2,
+      "authenticatorCodeInputs": 0,
+      "passwordCursor": "text",
+      "unauthenticatedAPI": 401
+    },
+    "build": "PASS",
+    "typecheck": "PASS",
+    "lint": {
+      "errors": 0,
+      "legacyWarnings": 1
+    },
+    "dependencies": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "clientBundleScan": {
+      "status": "PASS",
+      "files": 26,
+      "configuredValuesChecked": 3,
+      "findings": []
+    },
+    "worktreeScan": {
+      "status": "PASS",
+      "scope": "Focused pattern scan; not equivalent to a full Gitleaks or ASVS assessment.",
+      "historyBlobs": 0,
+      "worktreeFiles": 2318,
+      "skippedBinaryOrLarge": 1303,
+      "findings": []
+    },
+    "independentReview": "PASS; no remaining concrete findings in reviewed change",
+    "currentCodeFindingsTreated": {
+      "high": 5,
+      "medium": 9,
+      "total": 14
+    },
+    "ownerAccountCreated": false,
+    "productionStatus": "BLOCKED; external validation matrix unchanged"
+  }
+}

@@ -17,6 +17,7 @@ export function ScrollStarEffect() {
 
   // Executa o efeito quando o componente entra na tela.
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     // Cria a função que será chamada durante o scroll.
     function handleScroll() {
       // Pega a posição atual do scroll vertical.
