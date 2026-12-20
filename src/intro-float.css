@@ -1,0 +1,148 @@
+/* ==========================================================================
+   EDITAR AQUI: ABERTURA (logo AXIS + expansão ao rolar)
+   Componente: src/components/redesign/IntroExpand.jsx (valores da expansão no topo).
+   ========================================================================== */
+
+/* Trilho: o espaçador é o quanto se rola enquanto a moldura cresce
+   (precisa ser um elemento: o sticky não conta padding). */
+.ax-intro {
+  position: relative;
+}
+
+.ax-intro-spacer {
+  height: calc(var(--intro-distance, 1.1) * 100svh);
+}
+
+/* Palco: fica preso no topo da tela durante a expansão. */
+.ax-intro-stage {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Abertura: tela cheia atrás da moldura. */
+.ax-intro-splash {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 0;
+  display: grid;
+  place-items: center;
+  height: 100svh;
+  padding: 6rem 1.5rem 0;
+  color: var(--axis-fg);
+  background:
+    radial-gradient(ellipse 42% 48% at 50% 44%, color-mix(in srgb, var(--rd-accent) 16%, transparent), transparent 70%),
+    radial-gradient(color-mix(in srgb, var(--axis-fg) 9%, transparent) 1px, transparent 1.6px) 0 0 / 44px 44px,
+    var(--axis-bg);
+  transform-origin: 50% 50%;
+  will-change: opacity, transform, filter;
+}
+
+.ax-intro-splash-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.ax-intro-logo {
+  width: 9rem;
+  height: 9rem;
+  margin-bottom: 2rem;
+  object-fit: contain;
+}
+
+.ax-intro-brand {
+  margin: 0;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: clamp(4rem, 10vw, 7.5rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.ax-intro-phrase {
+  position: relative;
+  width: min(94vw, 46rem);
+  height: 2.5rem;
+  margin-top: 1.5rem;
+  color: color-mix(in srgb, var(--axis-fg) 62%, transparent);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.ax-intro-phrase-line {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.ax-intro-caret {
+  margin-left: 0.25rem;
+  color: var(--rd-accent);
+}
+
+@media (min-width: 640px) {
+  .ax-intro-logo {
+    width: 12rem;
+    height: 12rem;
+  }
+
+  .ax-intro-phrase {
+    font-size: 1.15rem;
+  }
+}
+
+/* Moldura: recorta o Hero (o recorte é calculado no componente). */
+.ax-intro-frame {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+  background: var(--axis-bg);
+  will-change: clip-path, opacity;
+}
+
+.ax-intro-media {
+  will-change: transform;
+}
+
+/* Reduzir movimento: sem abertura animada; o Hero aparece primeiro, como antes. */
+@media (prefers-reduced-motion: reduce) {
+  .ax-intro-splash,
+  .ax-intro-spacer {
+    display: none;
+  }
+
+  .ax-intro-stage {
+    position: relative;
+    overflow: visible;
+  }
+}
+
+/* ==========================================================================
+   EDITAR AQUI: SCROLL FLOAT (títulos e imagens)
+   Componente: src/components/redesign/ScrollFloat.jsx (valores no topo).
+   ========================================================================== */
+
+/* Letras do título: cada uma anima sozinha. */
+.rd-char {
+  display: inline-block;
+}
+
+/* Com o Scroll Float ativo, a entrada antiga por palavra fica desligada no título
+   (as letras é que animam), para os dois efeitos não somarem. */
+.rd-motion [data-float] .rd-word,
+.rd-motion [data-float]:not(.is-in) .rd-word {
+  opacity: 1;
+  filter: none;
+  transform: none;
+  transition: none;
+}
