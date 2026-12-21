@@ -51,29 +51,23 @@ test("ASTOCK reuses the original Liquid Glass style with contextual destinations
   await expect(page.locator("#portfolio a").first()).toHaveCSS("cursor", "none");
 });
 
-test("native cursor follows real pointer hits on background, text, navbar, images, buttons, canvas, fields and modal", async ({ page }) => {
+test("native cursor follows real pointer hits on background, text, navbar, images, buttons, canvas and fields", async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 900 });
   await page.goto("/astock");
   await expect(page.locator(".axis-custom-cursor")).toHaveCount(0);
   await expect(page.locator("html")).toHaveCSS("cursor", "auto");
   await expect(page.locator("body")).toHaveCSS("cursor", "auto");
   await expect(page.locator(".astock-route")).toHaveCSS("cursor", "auto");
-  await page.mouse.move(4, 140);
-  expect(await page.evaluate(() => getComputedStyle(document.elementFromPoint(4, 140)!).cursor)).toBe("auto");
-  expect((await cursorUnderPointer(page, page.locator("#astock-title"))).cursor).toBe("text");
+  expect((await cursorUnderPointer(page, page.locator("#ps-title span").last())).cursor).toBe("text");
   expect((await cursorUnderPointer(page, page.locator('header a[aria-label="AXIS Home"]'))).cursor).toBe("pointer");
-  const image = page.locator(".astock-monitor .software-gallery-stage img");
+  const image = page.locator(".ps-preview-image");
+  await image.scrollIntoViewIfNeeded();
   await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0);
   expect((await cursorUnderPointer(page, image)).cursor).toBe("auto");
-  expect((await cursorUnderPointer(page, page.locator(".astock-monitor .software-gallery-caption button").first())).cursor).toBe("pointer");
-  const expand = page.getByRole("button", { name: "Ampliar imagens: ASTOCK", exact: true });
-  expect((await cursorUnderPointer(page, expand)).cursor).toBe("pointer");
-  await expand.click();
-  const modal = page.getByRole("dialog");
-  expect((await cursorUnderPointer(page, modal.locator("img"))).cursor).toBe("auto");
-  expect((await cursorUnderPointer(page, modal.getByRole("button", { name: "Fechar galeria" }))).cursor).toBe("pointer");
-  await page.keyboard.press("Escape");
-  await expect(expand).toBeFocused();
+  expect((await cursorUnderPointer(page, page.getByRole("tab").nth(1))).cursor).toBe("pointer");
+  const next = page.getByRole("button", { name: "Próxima tela", exact: true });
+  await next.scrollIntoViewIfNeeded();
+  expect((await cursorUnderPointer(page, next)).cursor).toBe("pointer");
   // Test-only elements verify native contextual cursors without adding product UI.
   await page.locator(".astock-route").evaluate(root => {
     const canvas = document.createElement("canvas"); canvas.id = "cursor-test-canvas"; canvas.width = 120; canvas.height = 60;
@@ -86,7 +80,7 @@ test("native cursor follows real pointer hits on background, text, navbar, image
 });
 
 for (const width of [320, 390, 768, 1024, 1366, 1920]) {
-  test(`navbar and monitor remain separated at ${width}px in both themes`, async ({ page }) => {
+  test(`navbar, cover and preview remain separated at ${width}px in both themes`, async ({ page }) => {
     await page.setViewportSize({ width, height: width === 1920 ? 1080 : 1000 });
     await page.goto("/astock");
     const glass = page.locator("header .axis-nav-glass").first();
@@ -94,19 +88,19 @@ for (const width of [320, 390, 768, 1024, 1366, 1920]) {
       if (theme === "light") await toggleProductTheme(page);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
       const nav = await glass.boundingBox();
-      const title = await page.locator("#astock-title").boundingBox();
+      const title = await page.locator("#ps-title").boundingBox();
       expect(title!.y).toBeGreaterThan(nav!.y + nav!.height);
-      const stage = await page.locator(".astock-monitor .software-gallery-stage").boundingBox();
-      const controls = await page.locator(".astock-monitor figcaption").first().boundingBox();
-      expect(controls!.y - (stage!.y + stage!.height)).toBeGreaterThanOrEqual(20);
-      const image = page.locator(".astock-monitor .software-gallery-stage img");
-      await expect(image).toHaveCSS("object-fit", "contain");
-      expect(stage!.x).toBeGreaterThanOrEqual(0);
-      expect(stage!.x + stage!.width).toBeLessThanOrEqual(width);
+      const actions = await page.locator(".ps-hero-buttons").boundingBox();
+      expect(actions!.x).toBeGreaterThanOrEqual(0);
+      expect(actions!.x + actions!.width).toBeLessThanOrEqual(width);
+      const panel = await page.locator(".ps-preview-panel").boundingBox();
+      expect(panel!.x).toBeGreaterThanOrEqual(0);
+      expect(panel!.x + panel!.width).toBeLessThanOrEqual(width);
+      await expect(page.locator(".ps-preview-image")).toHaveCSS("object-fit", "contain");
       if ([390, 1920].includes(width)) await page.screenshot({ path: path.join(artifactDirectory, `astock-${width}-${theme}.png`) });
     }
     await useEnglishInProduct(page);
-    await expect(page.getByRole("button", { name: "Download in preparation" })).toBeDisabled();
+    await expect(page.locator("#visao-geral").getByRole("link", { name: "Download in preparation", exact: true })).toBeVisible();
   });
 }
 
@@ -125,24 +119,4 @@ test("existing mobile menu opens, translates, changes theme and navigates on the
   await expect(page).toHaveURL(/\/astock#funcionalidades$/);
   await expect(page.locator("#funcionalidades")).toBeFocused();
   await context.close();
-});
-
-test("optional movement stays subtle and resets over controls, when paused and with reduced motion", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.setViewportSize({ width: 1366, height: 1000 });
-  await page.goto("/astock");
-  await page.getByRole("button", { name: "Ativar movimento", exact: true }).click();
-  const image = page.locator(".astock-monitor .software-gallery-stage img");
-  await image.hover({ position: { x: 40, y: 50 } });
-  const rotations = await page.locator(".astock-monitor").evaluate(element => ({ x: parseFloat((element as HTMLElement).style.getPropertyValue("--monitor-x")), y: parseFloat((element as HTMLElement).style.getPropertyValue("--monitor-y")) }));
-  expect(Math.abs(rotations.x)).toBeLessThanOrEqual(.7);
-  expect(Math.abs(rotations.y)).toBeLessThanOrEqual(1.1);
-  expect(Math.abs(rotations.x) + Math.abs(rotations.y)).toBeGreaterThan(0);
-  await page.getByRole("button", { name: "Ampliar imagens: ASTOCK", exact: true }).hover();
-  await expect.poll(() => page.locator(".astock-monitor").evaluate(element => (element as HTMLElement).style.getPropertyValue("--monitor-y"))).toBe("0deg");
-  await page.getByRole("button", { name: "Pausar movimento", exact: true }).click();
-  await image.hover({ position: { x: 40, y: 50 } });
-  await expect.poll(() => page.locator(".astock-monitor").evaluate(element => (element as HTMLElement).style.getPropertyValue("--monitor-y"))).toBe("0deg");
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(page.locator(".astock-monitor .software-gallery-stage")).toHaveCSS("transform", "none");
 });

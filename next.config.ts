@@ -3,6 +3,8 @@ import path from "path";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Só no modo de desenvolvimento: permite abrir o site pela rede local (ex.: celular no mesmo Wi-Fi).
+  allowedDevOrigins: ["192.168.*.*"],
   serverExternalPackages: ["mediabunny"],
   async headers() {
     return [{

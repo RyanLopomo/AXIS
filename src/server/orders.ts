@@ -7,6 +7,8 @@ import { createCheckout, inspectPayment, liveMode, paymentConfiguration, refundP
 import { canTransition, type OrderState } from './payment-state';
 import { signedObject, storageConfigured } from './storage';
 import type { PoolClient } from 'pg';
+import { currentCustomer } from './customers';
+import { confirmReservation, discountedAmount, lockBestDiscount, releaseDiscount, reserveDiscount, type DiscountSnapshot } from './discounts';
 
 const checkoutSchema=z.object({productId:z.uuid(),provider:z.enum(['stripe','mercadopago']),email:z.email().max(254).transform(v=>v.toLowerCase().trim()),idempotencyKey:z.uuid()}).strict();
 export function orderToken(id:string){return sign('order:'+id);}
@@ -19,6 +21,8 @@ export async function startCheckout(request:Request,input:unknown,checkout=creat
   const settings=await providerSettings();
   if(!settings[data.provider].enabled || !paymentConfiguration(data.provider).ready)throw new HttpError(503,'Este provedor não está disponível.');
   const requestHash=hash(JSON.stringify([data.productId,data.email]));
+  // Desconto do minijogo: só para o cliente conectado comprando com o e-mail da própria conta.
+  const account=await currentCustomer(request);
   const created=await transaction(async client=>{
     await query('SELECT pg_advisory_xact_lock(hashtext($1))',[data.idempotencyKey],client);
     let order=(await query('SELECT * FROM orders WHERE idempotency_key=$1 FOR UPDATE',[data.idempotencyKey],client)).rows[0];
@@ -29,11 +33,20 @@ export async function startCheckout(request:Request,input:unknown,checkout=creat
     if(!(await query('SELECT 1 FROM product_versions WHERE product_id=$1 AND available=true LIMIT 1',[product.id],client)).rowCount) throw new HttpError(409,'Entrega do produto ainda não disponível.');
     if(!order) {
       const customer=(await query('INSERT INTO customers(id,email) VALUES($1,$2) ON CONFLICT(email) DO UPDATE SET email=EXCLUDED.email RETURNING id',[randomUUID(),data.email],client)).rows[0];
-      const id=randomUUID();const amount=productData.salePrice??productData.price;
-      if(!Number.isSafeInteger(amount)||amount<=0)throw new HttpError(400,'Preço inválido.');
+      const id=randomUUID();const base=productData.salePrice??productData.price;
+      if(!Number.isSafeInteger(base)||base<=0)throw new HttpError(400,'Preço inválido.');
+      const best=account&&account.id===customer.id?await lockBestDiscount(client,account.id):null;
+      const applied=best?discountedAmount(base,best.percent):null;
+      const gameDiscount:DiscountSnapshot|null=best&&applied?{id:best.id,label:best.label,percent:best.percent,baseAmount:base,discountAmount:applied.off}:null;
+      const amount=applied?applied.amount:base;
       order=(await query('INSERT INTO orders(id,customer_id,idempotency_key,request_hash,access_hash,amount,currency) VALUES($1,$2,$3,$4,$5,$6,\'BRL\') RETURNING *',[id,customer.id,data.idempotencyKey,requestHash,hash(orderToken(id)),amount],client)).rows[0];
-      await query('INSERT INTO order_items(order_id,product_id,name,amount,snapshot) VALUES($1,$2,$3,$4,$5)',[id,product.id,productData.name,amount,JSON.stringify(productData)],client);
+      await query('INSERT INTO order_items(order_id,product_id,name,amount,snapshot) VALUES($1,$2,$3,$4,$5)',[id,product.id,productData.name,amount,JSON.stringify(gameDiscount?{...productData,gameDiscount}:productData)],client);
+      if(gameDiscount)await reserveDiscount(client,gameDiscount.id,id);
       await query("INSERT INTO order_history(id,order_id,status,reason) VALUES($1,$2,'pending','checkout.created')",[randomUUID(),id],client);
+    } else {
+      // Pedido retomado: o desconto gravado nele precisa continuar reservado para ele.
+      const snapshot=(await query('SELECT snapshot FROM order_items WHERE order_id=$1 LIMIT 1',[order.id],client)).rows[0]?.snapshot;
+      if(snapshot?.gameDiscount && !['approved','refunded','partially_refunded','disputed','chargeback'].includes(order.status))await confirmReservation(client,order.id,snapshot.gameDiscount);
     }
     if(['approved','refunded','partially_refunded','disputed','chargeback'].includes(order.status))throw new HttpError(409,'Pedido já possui pagamento confirmado.');
     const existing=(await query('SELECT * FROM payments WHERE order_id=$1 AND provider=$2',[order.id,data.provider],client)).rows[0];
@@ -101,7 +114,20 @@ export async function applyVerifiedPayment(verified:VerifiedPayment,eventId:stri
         const customer=(await query('SELECT email FROM customers WHERE id=$1',[order.customer_id],client)).rows[0];
         await query('INSERT INTO email_outbox(id,recipient,payload) VALUES($1,$2,$3)',[randomUUID(),customer.email,JSON.stringify({kind:'purchase',orderId:order.id})],client);
       }
+      // Pago: o desconto gravado no pedido precisa ficar com ele. Se já foi para outro pedido,
+      // o pagamento vale, mas fica registrado para revisão (possível uso duplo do desconto).
+      const discountId=(await query("SELECT snapshot->'gameDiscount'->>'id' AS id FROM order_items WHERE order_id=$1 AND snapshot ? 'gameDiscount' LIMIT 1",[order.id],client)).rows[0]?.id;
+      if(discountId) {
+        const bound=await query('UPDATE customer_discounts SET used_order_id=$1,used_at=COALESCE(used_at,now()) WHERE id=$2::uuid AND (used_order_id IS NULL OR used_order_id=$1) RETURNING id',[order.id,discountId],client);
+        if(!bound.rowCount) {
+          await query("UPDATE payment_events SET result='discount_conflict_requires_review' WHERE provider=$1 AND event_id=$2",[verified.provider,eventId],client);
+          await audit(null,'discount.conflict',order.id,{discountId,paymentId:payment.id},client);
+        }
+      }
     } else if(['refunded','disputed','chargeback'].includes(verified.status))await query('UPDATE entitlements SET revoked_at=now() WHERE order_id=$1',[order.id],client);
+    // Pedido cancelado ou expirado: o desconto volta para a conta. Uma recusa isolada não
+    // libera, porque o mesmo pedido pode ter outro pagamento em aberto.
+    if(['cancelled','expired'].includes(verified.status))await releaseDiscount(client,order.id);
     return {status:verified.status};
   };
   return existingClient?apply(existingClient):transaction(apply);

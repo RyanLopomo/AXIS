@@ -1,0 +1,749 @@
+/* ==========================================================================
+   EDITAR AQUI: PÁGINA DE VENDA DE PRODUTO (primeiro: ASTOCK em /astock)
+   Componente: src/components/content/ProductSalePage.jsx
+   ========================================================================== */
+
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/instrument-serif-0.woff2) format("woff2");
+}
+
+.ps-page {
+  --ps-accent: #22d3ee;
+  --ps-accent-ink: #020916;
+  --ps-fg: var(--axis-fg);
+  --ps-muted: color-mix(in srgb, var(--axis-fg) 52%, transparent);
+  --ps-card: color-mix(in srgb, var(--axis-fg) 6%, var(--axis-bg));
+  --ps-card-hover: color-mix(in srgb, var(--axis-fg) 10%, var(--axis-bg));
+  --ps-line: color-mix(in srgb, var(--axis-fg) 12%, transparent);
+  --ps-radius: 1.25rem;
+  --ps-serif: "Instrument Serif", "Times New Roman", Georgia, serif;
+  --ps-gap: clamp(6rem, 12vw, 10rem); /* espaço entre seções */
+  position: relative;
+  color: var(--ps-fg);
+  overflow-x: clip;
+}
+
+[data-theme="light"] .ps-page {
+  --ps-accent: #0e7490;
+  --ps-accent-ink: #ffffff;
+}
+
+.ps-wrap {
+  width: min(100% - 2.5rem, 84rem);
+  margin-inline: auto;
+}
+
+.ps-block {
+  margin-top: var(--ps-gap);
+}
+
+/* ---------- Botões ---------- */
+
+.ps-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.9rem;
+  padding: 0 1.15rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--axis-fg) 12%, transparent);
+  backdrop-filter: blur(14px);
+  color: var(--ps-fg);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.ps-button:hover {
+  background: color-mix(in srgb, var(--axis-fg) 20%, transparent);
+}
+
+.ps-button:focus-visible,
+.ps-round:focus-visible,
+.ps-tab:focus-visible,
+.ps-rail:focus-visible,
+.ps-faq-item summary:focus-visible {
+  outline: 2px solid var(--ps-accent);
+  outline-offset: 3px;
+}
+
+.ps-button-primary {
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+}
+
+.ps-button-primary:hover {
+  background: color-mix(in srgb, var(--ps-accent) 85%, white);
+}
+
+.ps-button-small {
+  min-height: 2.6rem;
+  font-size: 0.875rem;
+}
+
+.ps-price {
+  opacity: 0.65;
+  font-weight: 500;
+}
+
+.ps-round {
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ps-card);
+  color: var(--ps-fg);
+  cursor: pointer;
+}
+
+.ps-round:hover {
+  background: var(--ps-card-hover);
+}
+
+/* ---------- Títulos em dois tons ---------- */
+
+.ps-two-tone {
+  margin: 0;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.ps-two-tone .ps-line {
+  display: block;
+}
+
+.ps-two-tone .ps-line:last-child {
+  color: var(--ps-muted);
+}
+
+/* Aviso de login e resgate do prêmio (volta do Google). */
+.ps-notice {
+  position: fixed;
+  top: 6.5rem;
+  left: 50%;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: min(100% - 2rem, 36rem);
+  padding: 0.85rem 0.85rem 0.85rem 1.2rem;
+  border: 1px solid color-mix(in srgb, var(--ps-accent) 45%, transparent);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--axis-bg) 88%, var(--ps-accent));
+  box-shadow: 0 20px 50px rgb(0 0 0 / 0.35);
+  transform: translateX(-50%);
+}
+
+.ps-notice span { flex: 1; line-height: 1.45; }
+
+.ps-notice-close {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.ps-notice-close:focus-visible { outline: 2px solid var(--ps-accent); outline-offset: 2px; }
+
+/* Final elástico (ProductSaleEffects): fechamento e rodapé esticam e voltam. */
+.ps-elastic {
+  transform-origin: 50% 100%;
+}
+
+.ps-elastic.is-returning {
+  transition: transform 700ms var(--rd-ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1));
+}
+
+/* Letras do efeito de flutuar (ProductSaleEffects). */
+.ps-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.ps-char {
+  display: inline-block;
+}
+
+.ps-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.ps-muted {
+  color: var(--ps-muted);
+  line-height: 1.6;
+}
+
+/* ---------- Capa ---------- */
+
+.ps-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: min(78svh, 46rem);
+  padding: 8rem 0 3.5rem;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Camada da foto: desce mais devagar que a página ao rolar (ProductSaleEffects). */
+.ps-hero-photo-layer {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.ps-hero-photo {
+  object-fit: cover;
+}
+
+.ps-hero-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--axis-bg) 55%, transparent) 0%, transparent 35%),
+    linear-gradient(0deg, var(--axis-bg) 0%, color-mix(in srgb, var(--axis-bg) 60%, transparent) 40%, transparent 75%);
+}
+
+.ps-hero-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.ps-hero-title {
+  margin: 0;
+  font-size: clamp(2.8rem, 5.6vw, 5.25rem);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.ps-hero-title span {
+  display: block;
+}
+
+.ps-hero-title span:first-child {
+  color: var(--ps-muted);
+}
+
+.ps-hero-actions {
+  display: grid;
+  justify-items: end;
+  gap: 0.9rem;
+}
+
+.ps-hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.ps-hero-note {
+  margin: 0;
+  max-width: 26rem;
+  color: var(--ps-muted);
+  font-size: 0.9rem;
+  text-align: right;
+}
+
+/* ---------- Prévia ---------- */
+
+.ps-preview {
+  margin-top: 1rem;
+}
+
+.ps-preview-panel {
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(1rem, 2.5vw, 2rem);
+  border-radius: calc(var(--ps-radius) + 0.5rem);
+  background: var(--ps-card);
+}
+
+.ps-preview-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.ps-tab {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ps-muted);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ps-tab:hover {
+  color: var(--ps-fg);
+}
+
+.ps-tab[aria-selected="true"] {
+  background: var(--ps-fg);
+  color: var(--axis-bg);
+}
+
+.ps-preview-window {
+  width: min(100%, 64rem);
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: 0.9rem;
+  background: #fff;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+}
+
+.ps-window-bar {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.65rem 0.85rem;
+  background: #e8eaee;
+}
+
+.ps-window-bar i {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: #c4c8cf;
+}
+
+.ps-preview-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* A captura nunca é cortada. */
+  object-fit: contain;
+  animation: ps-fade 0.45s ease;
+}
+
+@keyframes ps-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.ps-preview-note {
+  margin: 0;
+  color: var(--ps-muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+/* ---------- Frase de destaque (acende com a rolagem) ---------- */
+
+.ps-statement {
+  max-width: 52rem;
+  margin: 0;
+  font-size: clamp(1.75rem, 3.4vw, 2.9rem);
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+.ps-statement span {
+  opacity: clamp(0.22, calc(var(--p, 0) * var(--n) * 1.15 - var(--i)), 1);
+  transition: opacity 0.2s linear;
+}
+
+/* ---------- Título à esquerda, conteúdo à direita ---------- */
+
+.ps-split {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.ps-split-head {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 1.25rem;
+}
+
+@media (min-width: 900px) {
+  .ps-split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+    gap: 3rem;
+  }
+
+  .ps-split-head {
+    position: sticky;
+    top: 7rem;
+  }
+}
+
+/* ---------- Cartões ---------- */
+
+.ps-cards {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .ps-cards-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ps-cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.ps-card {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  min-height: 13rem;
+  padding: 1.4rem;
+  border-radius: var(--ps-radius);
+  background: var(--ps-card);
+  transition: background 0.2s ease;
+}
+
+.ps-card:hover {
+  background: var(--ps-card-hover);
+}
+
+.ps-card h3,
+.ps-media-card h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.ps-card p,
+.ps-media-card p {
+  margin: 0;
+  color: var(--ps-muted);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.ps-card-icon {
+  margin-bottom: auto;
+  padding-bottom: 2.5rem;
+  box-sizing: content-box;
+  color: var(--ps-accent);
+}
+
+.ps-step-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: auto;
+  padding-bottom: 2.5rem;
+  color: var(--ps-muted);
+}
+
+.ps-step-number {
+  font-family: var(--ps-serif);
+  font-size: 2rem;
+  color: var(--ps-accent);
+}
+
+.ps-media-cards {
+  gap: 2.5rem 1rem;
+}
+
+@media (min-width: 640px) and (max-width: 1099px) {
+  .ps-media-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.ps-media-card {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.ps-media-frame {
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 0.6rem;
+  border-radius: var(--ps-radius);
+  background: var(--ps-card);
+}
+
+.ps-media-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+  transition: transform 0.6s ease;
+}
+
+.ps-media-card:hover .ps-media-frame img {
+  transform: scale(1.03);
+}
+
+/* ---------- Carrossel de telas ---------- */
+
+.ps-rail-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.ps-rail-controls {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+.ps-rail-controls .ps-round {
+  width: 3.6rem;
+  height: 3.6rem;
+}
+
+.ps-rail {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding: 0 max(1.25rem, (100% - 84rem) / 2) 1rem;
+  scroll-padding-inline: max(1.25rem, (100% - 84rem) / 2);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.ps-rail::-webkit-scrollbar {
+  display: none;
+}
+
+/* Cada tela é um cartão grande e arredondado (formato da referência). */
+.ps-rail-item {
+  position: relative;
+  flex: 0 0 min(88vw, 54rem);
+  margin: 0;
+  overflow: hidden;
+  border-radius: clamp(1.25rem, 2.2vw, 2rem);
+  background: #fff;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--axis-fg) 10%, transparent);
+  scroll-snap-align: start;
+}
+
+.ps-rail-media {
+  overflow: hidden;
+}
+
+.ps-rail-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Nome da tela em uma etiqueta de vidro sobre o cartão. */
+.ps-rail-item figcaption {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, #0b0d12 72%, transparent);
+  color: #f5f5f5;
+  font-size: 0.875rem;
+  font-weight: 500;
+  backdrop-filter: blur(12px);
+}
+
+/* ---------- Download ---------- */
+
+.ps-download {
+  display: grid;
+  gap: 1.5rem;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  border-radius: var(--ps-radius);
+  background: var(--ps-card);
+}
+
+.ps-release {
+  display: grid;
+  gap: 1px;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 0.9rem;
+  background: var(--ps-line);
+}
+
+@media (min-width: 640px) {
+  .ps-release { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.ps-release div {
+  padding: 1rem 1.1rem;
+  background: var(--ps-card);
+}
+
+.ps-release dt {
+  color: var(--ps-muted);
+  font-size: 0.8rem;
+}
+
+.ps-release dd {
+  margin: 0.3rem 0 0;
+  font-weight: 600;
+}
+
+.ps-download-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ps-download-foot p {
+  flex: 1 1 18rem;
+  margin: 0;
+}
+
+/* ---------- Perguntas ---------- */
+
+.ps-faq {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.ps-faq-item {
+  border-radius: var(--ps-radius);
+  background: var(--ps-card);
+}
+
+.ps-faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.75rem;
+  padding: 1rem 1.4rem;
+  border-radius: var(--ps-radius);
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.ps-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.ps-faq-item summary svg {
+  flex: none;
+  transition: transform 0.25s ease;
+}
+
+.ps-faq-item[open] summary svg {
+  transform: rotate(45deg);
+}
+
+.ps-faq-item p {
+  margin: 0;
+  padding: 0 1.4rem 1.3rem;
+  color: var(--ps-muted);
+  line-height: 1.6;
+}
+
+/* ---------- Fechamento ---------- */
+
+.ps-closing {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  margin-bottom: var(--ps-gap);
+  text-align: center;
+}
+
+.ps-closing .ps-two-tone {
+  font-size: clamp(2.4rem, 5vw, 4rem);
+}
+
+.ps-closing .ps-muted {
+  max-width: 34rem;
+  margin: 0;
+}
+
+/* ---------- Barra de compra fixa ---------- */
+
+.ps-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 1.25rem;
+  z-index: 40;
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.35rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--axis-bg) 70%, transparent);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 1.5rem);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.ps-bar.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- Celular ---------- */
+
+@media (max-width: 639px) {
+  .ps-hero-actions,
+  .ps-hero-buttons {
+    justify-items: start;
+    justify-content: flex-start;
+  }
+
+  .ps-hero-note {
+    text-align: left;
+  }
+
+  .ps-rail-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  /* Abas da prévia em uma linha que rola de lado. */
+  .ps-preview-tabs {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .ps-tab {
+    flex: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ps-preview-image { animation: none; }
+  .ps-statement span { opacity: 1; transition: none; }
+  .ps-bar, .ps-media-frame img { transition: none; }
+}
