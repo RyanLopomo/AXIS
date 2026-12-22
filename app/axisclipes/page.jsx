@@ -3,6 +3,7 @@ import { publicState } from "../../src/server/catalog";
 import { notFound } from "next/navigation";
 import { AxisClipesPage } from "../../src/components/content/AxisClipesPage";
 import { SiteContentShell } from "../../src/components/layout/SiteContentShell";
+import { ProductExpand } from "../../src/components/redesign/ProductExpand";
 import { pageMetadata, absoluteSiteUrl } from "../../src/config/siteMetadata";
 
 const fallbackMetadata = pageMetadata({
@@ -17,5 +18,5 @@ export async function generateMetadata() { return managedProductMetadata("axiscl
 export default async function AxisClipesRoute() {
   const state = await publicState();
   if (state && !state.products.some(product => product.data.slug === "axisclipes")) notFound();
-  return <SiteContentShell><AxisClipesPage /></SiteContentShell>;
+  return <SiteContentShell><ProductExpand slug="axisclipes" /><AxisClipesPage /></SiteContentShell>;
 }

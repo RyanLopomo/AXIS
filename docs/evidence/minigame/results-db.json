@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-21T23:35:34.733Z",
+  "base": "http://127.0.0.1:3421",
+  "results": [
+    {
+      "name": "chromium: GET entrega cookie HttpOnly do jogador antes de jogar",
+      "ok": true,
+      "detail": "presente"
+    },
+    {
+      "name": "chromium: botão Jogada grátis aparece com o jogo ligado",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium: prêmios do banco na lista (sem \"Exemplo\")",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium: prêmio real revelado",
+      "ok": true,
+      "detail": "Você conseguiu! | 5% de desconto"
+    },
+    {
+      "name": "chromium: uma jogada, corpo vazio",
+      "ok": true,
+      "detail": "POSTs=1"
+    },
+    {
+      "name": "chromium: botão de resgate com Google",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium: botão continua visível com prêmio pendente",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium: ao reabrir, mostra o mesmo prêmio pendente",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium: segunda jogada no mesmo aparelho recusada",
+      "ok": true,
+      "detail": "status 409"
+    },
+    {
+      "name": "chromium: login Google redireciona para accounts.google.com com PKCE",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium: sem erros de console (fora o 409 provocado)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit: GET entrega cookie HttpOnly do jogador antes de jogar",
+      "ok": true,
+      "detail": "presente"
+    },
+    {
+      "name": "webkit: botão Jogada grátis aparece com o jogo ligado",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit: prêmios do banco na lista (sem \"Exemplo\")",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit: prêmio real revelado",
+      "ok": true,
+      "detail": "Você conseguiu! | 5% de desconto"
+    },
+    {
+      "name": "webkit: uma jogada, corpo vazio",
+      "ok": true,
+      "detail": "POSTs=1"
+    },
+    {
+      "name": "webkit: botão de resgate com Google",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit: botão continua visível com prêmio pendente",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit: ao reabrir, mostra o mesmo prêmio pendente",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit: segunda jogada no mesmo aparelho recusada",
+      "ok": true,
+      "detail": "status 409"
+    },
+    {
+      "name": "webkit: login Google redireciona para accounts.google.com com PKCE",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit: sem erros de console (fora o 409 provocado)",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

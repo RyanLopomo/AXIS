@@ -2,7 +2,8 @@
 
 import React, { useEffect, useId, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { Languages, Menu, Moon, Sun, X } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
+import { SquishSwitch } from "../components/ui/SquishSwitch";
 import { useSitePreferences } from "../context/site-preferences";
 import { useLiquidGlass } from "../components/useLiquidGlass";
 
@@ -142,8 +143,30 @@ export function DynamicNavigation({ items, logo, homePath = "", brandHref, track
 
   function selectLanguage(nextLanguage) {
     setLanguage(nextLanguage);
-    setIsOpen(false);
+    // Como antes, o menu do celular fecha ao trocar o idioma; espera o switch terminar de deslizar.
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.setTimeout(() => setIsOpen(false), reduce ? 0 : 380);
   }
+
+  // Switches "squish" de idioma (PT | EN) e tema (lua | sol). Ver components/ui/SquishSwitch.jsx.
+  const preferenceSwitches = (
+    <>
+      <SquishSwitch
+        checked={language === "en"}
+        onChange={(english) => selectLanguage(english ? "en" : "pt-BR")}
+        offContent="PT"
+        onContent="EN"
+        label={language === "en" ? "Language: English. Switch to Portuguese" : "Idioma: português. Mudar para inglês"}
+      />
+      <SquishSwitch
+        checked={!isDark}
+        onChange={toggleTheme}
+        offContent={<Moon size={14} aria-hidden="true" />}
+        onContent={<Sun size={14} aria-hidden="true" />}
+        label={language === "en" ? "Light mode" : "Modo claro"}
+      />
+    </>
+  );
 
   return (
     <>
@@ -174,33 +197,8 @@ export function DynamicNavigation({ items, logo, homePath = "", brandHref, track
             ))}
           </nav>
 
-          <div className="axis-navigation-desktop hidden items-center gap-2 md:flex">
-            <div className="flex items-center rounded-full border border-white/10 bg-white/[0.04] p-0.5">
-              <Languages size={15} className="mx-2 text-cyan-300" aria-hidden="true" />
-              {["pt-BR", "en"].map((option) => (
-                <button
-                  key={option}
-                  type="button"
-                  onClick={() => selectLanguage(option)}
-                  className={`min-h-11 min-w-11 rounded-full px-3 py-1.5 text-xs font-bold uppercase transition ${
-                    language === option ? "bg-cyan-300 text-[#02101c]" : "text-current/70 hover:text-current"
-                  }`}
-                  aria-pressed={language === option}
-                >
-                  {option === "pt-BR" ? "PT" : "EN"}
-                </button>
-              ))}
-            </div>
-
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] transition hover:border-cyan-300/45 hover:text-cyan-300"
-              aria-label={isDark ? "Ativar modo claro" : "Ativar modo escuro"}
-              aria-pressed={!isDark}
-            >
-              <span key={isDark ? "sun" : "moon"} className="rd-icon-swap">{isDark ? <Sun size={17} /> : <Moon size={17} />}</span>
-            </button>
+          <div className="axis-navigation-desktop hidden items-center gap-3 md:flex">
+            {preferenceSwitches}
           </div>
 
           <button
@@ -236,32 +234,8 @@ export function DynamicNavigation({ items, logo, homePath = "", brandHref, track
               ))}
             </nav>
 
-            <div className="mt-3 flex items-center justify-between gap-3 border-t border-white/10 pt-3">
-              <div className="flex rounded-full border border-white/10 bg-white/[0.04] p-1">
-                {["pt-BR", "en"].map((option) => (
-                  <button
-                    key={option}
-                    type="button"
-                    onClick={() => selectLanguage(option)}
-                    className={`min-h-11 min-w-11 rounded-full px-4 py-2 text-xs font-bold uppercase transition ${
-                      language === option ? "bg-cyan-300 text-[#02101c]" : "text-current/70"
-                    }`}
-                    aria-pressed={language === option}
-                  >
-                    {option === "pt-BR" ? "PT" : "EN"}
-                  </button>
-                ))}
-              </div>
-
-              <button
-                type="button"
-                onClick={toggleTheme}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.04]"
-                aria-label={isDark ? "Ativar modo claro" : "Ativar modo escuro"}
-                aria-pressed={!isDark}
-              >
-                <span key={isDark ? "sun" : "moon"} className="rd-icon-swap">{isDark ? <Sun size={18} /> : <Moon size={18} />}</span>
-              </button>
+            <div className="mt-3 flex items-center justify-end gap-4 border-t border-white/10 px-2 pt-4 pb-1">
+              {preferenceSwitches}
             </div>
           </div>
         )}

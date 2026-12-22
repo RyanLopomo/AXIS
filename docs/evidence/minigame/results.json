@@ -1,0 +1,277 @@
+[
+  {
+    "name": "chromium-desktop: sem rolagem horizontal",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium-desktop: uma requisição por jogada",
+    "ok": true,
+    "detail": "POSTs=1, corpo={}"
+  },
+  {
+    "name": "chromium-desktop: prêmio revelado",
+    "ok": true,
+    "detail": "5% de desconto | Você ganhou 5% de desconto."
+  },
+  {
+    "name": "chromium-desktop: sem erros de console",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium-desktop-reduced: sem rolagem horizontal",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium-desktop-reduced: uma requisição por jogada",
+    "ok": true,
+    "detail": "POSTs=1, corpo={}"
+  },
+  {
+    "name": "chromium-desktop-reduced: prêmio revelado",
+    "ok": true,
+    "detail": "5% de desconto | Você ganhou 5% de desconto."
+  },
+  {
+    "name": "chromium-desktop-reduced: sem erros de console",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium-mobile: sem rolagem horizontal",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium-mobile: uma requisição por jogada",
+    "ok": true,
+    "detail": "POSTs=1, corpo={}"
+  },
+  {
+    "name": "chromium-mobile: prêmio revelado",
+    "ok": true,
+    "detail": "5% de desconto | Você ganhou 5% de desconto."
+  },
+  {
+    "name": "chromium-mobile: sem erros de console",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium-mobile-reduced: sem rolagem horizontal",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium-mobile-reduced: uma requisição por jogada",
+    "ok": true,
+    "detail": "POSTs=1, corpo={}"
+  },
+  {
+    "name": "chromium-mobile-reduced: prêmio revelado",
+    "ok": true,
+    "detail": "10% de desconto | Você ganhou 10% de desconto."
+  },
+  {
+    "name": "chromium-mobile-reduced: sem erros de console",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium-tablet: sem rolagem horizontal",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium-tablet: uma requisição por jogada",
+    "ok": true,
+    "detail": "POSTs=1, corpo={}"
+  },
+  {
+    "name": "chromium-tablet: prêmio revelado",
+    "ok": true,
+    "detail": "15% de desconto | Você ganhou 15% de desconto."
+  },
+  {
+    "name": "chromium-tablet: sem erros de console",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium-tablet-reduced: sem rolagem horizontal",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium-tablet-reduced: uma requisição por jogada",
+    "ok": true,
+    "detail": "POSTs=1, corpo={}"
+  },
+  {
+    "name": "chromium-tablet-reduced: prêmio revelado",
+    "ok": true,
+    "detail": "5% de desconto | Você ganhou 5% de desconto."
+  },
+  {
+    "name": "chromium-tablet-reduced: sem erros de console",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit-desktop: sem rolagem horizontal",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit-desktop: uma requisição por jogada",
+    "ok": true,
+    "detail": "POSTs=1, corpo={}"
+  },
+  {
+    "name": "webkit-desktop: prêmio revelado",
+    "ok": true,
+    "detail": "5% de desconto | Você ganhou 5% de desconto."
+  },
+  {
+    "name": "webkit-desktop: sem erros de console",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit-desktop-reduced: sem rolagem horizontal",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit-desktop-reduced: uma requisição por jogada",
+    "ok": true,
+    "detail": "POSTs=1, corpo={}"
+  },
+  {
+    "name": "webkit-desktop-reduced: prêmio revelado",
+    "ok": true,
+    "detail": "10% de desconto | Você ganhou 10% de desconto."
+  },
+  {
+    "name": "webkit-desktop-reduced: sem erros de console",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit-mobile: sem rolagem horizontal",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit-mobile: uma requisição por jogada",
+    "ok": true,
+    "detail": "POSTs=1, corpo={}"
+  },
+  {
+    "name": "webkit-mobile: prêmio revelado",
+    "ok": true,
+    "detail": "5% de desconto | Você ganhou 5% de desconto."
+  },
+  {
+    "name": "webkit-mobile: sem erros de console",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit-mobile-reduced: sem rolagem horizontal",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit-mobile-reduced: uma requisição por jogada",
+    "ok": true,
+    "detail": "POSTs=1, corpo={}"
+  },
+  {
+    "name": "webkit-mobile-reduced: prêmio revelado",
+    "ok": true,
+    "detail": "10% de desconto | Você ganhou 10% de desconto."
+  },
+  {
+    "name": "webkit-mobile-reduced: sem erros de console",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit-tablet: sem rolagem horizontal",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit-tablet: uma requisição por jogada",
+    "ok": true,
+    "detail": "POSTs=1, corpo={}"
+  },
+  {
+    "name": "webkit-tablet: prêmio revelado",
+    "ok": true,
+    "detail": "5% de desconto | Você ganhou 5% de desconto."
+  },
+  {
+    "name": "webkit-tablet: sem erros de console",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit-tablet-reduced: sem rolagem horizontal",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit-tablet-reduced: uma requisição por jogada",
+    "ok": true,
+    "detail": "POSTs=1, corpo={}"
+  },
+  {
+    "name": "webkit-tablet-reduced: prêmio revelado",
+    "ok": true,
+    "detail": "10% de desconto | Você ganhou 10% de desconto."
+  },
+  {
+    "name": "webkit-tablet-reduced: sem erros de console",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "API: valores enviados pelo cliente são ignorados (30 jogadas adulteradas)",
+    "ok": true,
+    "detail": "percentuais: 5, 10, 15"
+  },
+  {
+    "name": "Produção: jogada de outra origem recusada",
+    "ok": true,
+    "detail": "status 403"
+  },
+  {
+    "name": "Produção sem banco: jogada indisponível (sem prêmio)",
+    "ok": true,
+    "detail": "status 403"
+  },
+  {
+    "name": "Produção: página de teste do minijogo não existe",
+    "ok": true,
+    "detail": "status 404"
+  },
+  {
+    "name": "Produção: imagens do jogo não baixam nas páginas",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Produção: código do jogo não baixa nas páginas",
+    "ok": true,
+    "detail": "25 scripts verificados"
+  },
+  {
+    "name": "Produção sem banco: botão Jogada grátis oculto",
+    "ok": true,
+    "detail": ""
+  }
+]

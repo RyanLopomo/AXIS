@@ -525,3 +525,99 @@ img {
 a {
   text-decoration: none;
 }
+
+
+/* ============================================================================
+   SWITCH "SQUISH" DA NAVBAR (src/components/ui/SquishSwitch.jsx)
+   Idioma (PT | EN) e tema (lua | sol). O trilho mostra as duas opções apagadas;
+   a bolinha ciano cobre a ativa. Área de toque de 44px pelo ::after.
+   ============================================================================ */
+.squish-switch {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.squish-switch::after {
+  content: "";
+  position: absolute;
+  inset: -4px -2px;
+}
+
+.squish-switch[data-held] { cursor: grabbing; }
+
+.squish-switch__track {
+  position: relative;
+  display: block;
+  width: var(--ss-w);
+  height: var(--ss-h);
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.28);
+}
+
+.squish-switch:hover .squish-switch__track { border-color: rgba(103, 232, 249, 0.45); }
+
+.squish-switch:focus-visible { outline: none; }
+.squish-switch:focus-visible .squish-switch__track {
+  outline: 2px solid #67e8f9;
+  outline-offset: 3px;
+}
+
+.squish-switch__side,
+.squish-switch__thumb {
+  position: absolute;
+  top: calc(var(--ss-inset) - 1px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--ss-thumb);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.squish-switch__side { opacity: 0.55; }
+
+.squish-switch__thumb {
+  left: 0;
+  width: var(--ss-thumb);
+  border-radius: 999px;
+  background: #67e8f9;
+  color: #02101c;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 1px 2px rgba(0, 0, 0, 0.2),
+    0 4px 10px -3px rgba(34, 211, 238, 0.6);
+  will-change: transform;
+}
+
+[data-theme="light"] .squish-switch__track {
+  border-color: rgba(6, 17, 31, 0.14);
+  background: rgba(6, 17, 31, 0.05);
+  box-shadow: inset 0 1px 3px rgba(6, 17, 31, 0.12);
+}
+
+[data-theme="light"] .squish-switch__thumb {
+  background: #0e7490;
+  color: #ffffff;
+  text-shadow: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 1px 2px rgba(6, 17, 31, 0.2),
+    0 4px 10px -3px rgba(14, 116, 144, 0.5);
+}
+
+[data-theme="light"] .squish-switch:focus-visible .squish-switch__track { outline-color: #0e7490; }

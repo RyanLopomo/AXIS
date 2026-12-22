@@ -38,7 +38,7 @@ before(async()=>{
 });
 after(async()=>{await database().end();await control.query(`DROP SCHEMA ${schema} CASCADE`);await control.end();});
 
-test('migrations are repeatable and preserve checksum verification',async()=>{assert.doesNotThrow(()=>execFileSync(process.execPath,['--import','tsx','scripts/database.ts','migrate'],{env:process.env,stdio:'pipe'}));assert.equal((await query('SELECT * FROM schema_migrations')).rowCount,5);});
+test('migrations are repeatable and preserve checksum verification',async()=>{assert.doesNotThrow(()=>execFileSync(process.execPath,['--import','tsx','scripts/database.ts','migrate'],{env:process.env,stdio:'pipe'}));assert.equal((await query('SELECT * FROM schema_migrations')).rowCount,7);});
 test('authentication migration retires old secrets and sessions while preserving passwords and orders',async()=>{
   const client=await control.connect();const legacy=schema+'_legacy';
   try{

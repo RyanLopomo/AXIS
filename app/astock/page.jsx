@@ -5,6 +5,7 @@ import { ProductSalePage } from "../../src/components/content/ProductSalePage";
 import "../../src/product-sale.css";
 import "../../src/claw-game.css";
 import { SiteContentShell } from "../../src/components/layout/SiteContentShell";
+import { ProductExpand } from "../../src/components/redesign/ProductExpand";
 import { pageMetadata, absoluteSiteUrl } from "../../src/config/siteMetadata";
 
 const fallbackMetadata = pageMetadata({
@@ -19,5 +20,5 @@ export async function generateMetadata() { return managedProductMetadata("astock
 export default async function AstockRoute() {
   const state = await publicState();
   if (state && !state.products.some(product => product.data.slug === "astock")) notFound();
-  return <SiteContentShell variant="product"><ProductSalePage /></SiteContentShell>;
+  return <SiteContentShell variant="product"><ProductExpand slug="astock" /><ProductSalePage /></SiteContentShell>;
 }

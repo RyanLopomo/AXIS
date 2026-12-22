@@ -7,10 +7,13 @@ export const runtime = 'nodejs';
 // Estado público do jogo: ligado, já jogou neste aparelho e prêmios possíveis (sem as chances).
 export async function GET(request: Request) {
   return endpoint(async () => {
-    const state = await gameState(request);
+    const { newPlayer, ...state } = await gameState(request);
     const customer = await currentCustomer(request);
     const discount = customer ? await activeDiscount(customer.id) : null;
-    return respond({ ...state, customer: customer ? { email: customer.email } : null, discount });
+    const response = respond({ ...state, customer: customer ? { email: customer.email } : null, discount });
+    // O token vai só no cookie HttpOnly, nunca no corpo.
+    if (newPlayer) response.headers.append('Set-Cookie', gameCookie(playerCookie, newPlayer, 60 * 60 * 24 * 365));
+    return response;
   });
 }
 

@@ -9,7 +9,7 @@ import { softwareScreenshots } from "../../data/softwareScreenshots";
 import { astockRelease, officialDownloadUrl } from "../../data/softwareReleases";
 import { astockOffice } from "../../data/astockMedia";
 import { ProductSaleEffects } from "./ProductSaleEffects";
-import { ClawGame } from "../game/ClawGame";
+import { LazyClawGame } from "../game/LazyClawGame";
 
 // ============================================================================
 // PÁGINA DE VENDA DE PRODUTO (formato inspirado em páginas de produto de loja:
@@ -450,7 +450,7 @@ export function ProductSalePage() {
         </a>
       </div>
 
-      <ClawGame open={gameOpen} onClose={() => setGameOpen(false)} onContinue={continueToCheckout} language={language} />
+      <LazyClawGame open={gameOpen} onClose={() => setGameOpen(false)} onContinue={continueToCheckout} language={language} />
     </div>
   );
 }

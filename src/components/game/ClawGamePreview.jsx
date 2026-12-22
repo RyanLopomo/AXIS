@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useSitePreferences } from "../../context/site-preferences";
-import { ClawGame } from "./ClawGame";
+import { LazyClawGame } from "./LazyClawGame";
 
 // Só para a página de teste /loja/minigame (desenvolvimento).
 export function ClawGamePreview() {
@@ -14,7 +14,7 @@ export function ClawGamePreview() {
       <button type="button" className="cg-button cg-button-primary" onClick={() => setOpen(true)} style={{ "--cg-accent": "#22d3ee", "--cg-accent-ink": "#04212a" }}>
         Comprar (teste)
       </button>
-      <ClawGame open={open} onClose={() => setOpen(false)} onContinue={() => setOpen(false)} language={language} />
+      <LazyClawGame open={open} onClose={() => setOpen(false)} onContinue={() => setOpen(false)} language={language} />
     </section>
   );
 }

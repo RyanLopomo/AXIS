@@ -3,6 +3,9 @@ import "../src/product-showcase.css";
 import { PublicSiteProvider } from "../src/context/public-site";
 import { publicState } from "../src/server/catalog";
 import "../src/commerce.css";
+import "../src/claw-game.css";
+import { GameLauncher } from "../src/components/game/GameLauncher";
+import { SmoothScroll } from "../src/components/SmoothScroll";
 import { absoluteSiteUrl } from "../src/config/siteMetadata";
 
 export const dynamic = "force-dynamic";
@@ -36,6 +39,8 @@ export default async function RootLayout({ children }) {
     <html lang="pt-BR">
       <body>
         <PublicSiteProvider state={state}>{children}</PublicSiteProvider>
+        <GameLauncher />
+        <SmoothScroll />
       </body>
     </html>
   );

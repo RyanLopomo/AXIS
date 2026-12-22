@@ -1,0 +1,119 @@
+/* ============================================================================
+   ABERTURA "SCROLL EXPAND" DAS PÁGINAS DE PRODUTO
+   (src/components/redesign/ProductExpand.jsx)
+   A moldura inicial abaixo repete os números de productExpandGeometry.js, para a
+   página já nascer no lugar certo antes do JavaScript: ao mudar lá, mude aqui.
+   ============================================================================ */
+
+.px-expand {
+  --px-w: 0.62; /* largura da moldura inicial (fração da tela) */
+  --px-h: 0.56; /* altura (fração da altura da tela) */
+  --px-cy: 0.58; /* centro vertical */
+  --px-r: 28px; /* arredondamento */
+  position: relative;
+}
+
+@media (max-width: 699px) {
+  .px-expand { --px-w: 0.86; }
+}
+
+/* Nas páginas com navbar fixa (ASTOCK), a abertura sobe por baixo dela até o topo. */
+.astock-route .px-expand { margin-top: calc(-1 * var(--astock-nav-clearance, 0px)); }
+
+/* overflow-x: hidden no <main> impediria o palco de ficar preso; clip corta igual. */
+main:has(> .px-expand) { overflow-x: clip; }
+
+.px-expand-spacer { height: calc(var(--px-distance, 0.9) * 100svh); }
+
+/* Palco: preso no topo enquanto a moldura cresce. */
+.px-expand-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 46% 40% at 50% 58%, rgb(34 211 238 / 0.14), transparent 72%),
+    var(--axis-bg);
+}
+
+.px-expand-title {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 0;
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  /* Centrado no espaço entre o topo e a moldura. */
+  height: calc((var(--px-cy) - var(--px-h) / 2) * 100svh);
+  align-content: end;
+  padding: 0 1.5rem clamp(0.9rem, 2.4svh, 1.6rem);
+  color: var(--axis-fg);
+  text-align: center;
+  will-change: opacity, transform, filter;
+}
+
+.px-expand-category {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #67e8f9;
+}
+
+.px-expand-name {
+  font-size: clamp(2.2rem, 6.4vw, 5.4rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+[data-theme="light"] .px-expand-category { color: #0e7490; }
+
+/* Moldura = recorte do tamanho da tela; o JS só muda clip-path e transform. */
+.px-expand-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  clip-path: inset(
+    calc((var(--px-cy) - var(--px-h) / 2) * 100svh)
+    calc((1 - var(--px-w)) * 50%)
+    calc((1 - var(--px-cy) - var(--px-h) / 2) * 100svh)
+    calc((1 - var(--px-w)) * 50%)
+    round var(--px-r)
+  );
+  will-change: clip-path;
+}
+
+/* Estado inicial aproximado (capturas largas) até o JS medir a imagem. */
+.px-expand-media {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 0;
+  transform: translateY(calc((var(--px-cy) - var(--px-h) / 2) * 100svh)) scale(var(--px-w));
+  will-change: transform;
+}
+
+.px-expand-media img {
+  object-fit: cover;
+  object-position: top;
+}
+
+.px-expand-hint {
+  position: absolute;
+  bottom: clamp(0.8rem, 3svh, 1.6rem);
+  left: 50%;
+  z-index: 2;
+  translate: -50% 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--axis-muted);
+}
+
+/* Reduzir movimento: sem abertura; a página começa direto no conteúdo. */
+@media (prefers-reduced-motion: reduce) {
+  .px-expand { display: none; }
+}

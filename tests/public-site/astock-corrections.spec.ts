@@ -110,9 +110,9 @@ test("existing mobile menu opens, translates, changes theme and navigates on the
   await page.goto("/astock");
   await page.getByRole("button", { name: "Abrir menu", exact: true }).tap();
   await expect(page.getByRole("navigation", { name: "Navegação mobile" }).getByRole("link")).toHaveCount(4);
-  await page.getByRole("button", { name: "Ativar modo claro", exact: true }).tap();
+  await page.getByRole("switch", { name: "Modo claro", exact: true }).tap();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  await page.getByRole("button", { name: "EN", exact: true }).tap();
+  await page.getByRole("switch", { name: /Mudar para inglês/ }).tap();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await page.getByRole("button", { name: "Abrir menu", exact: true }).tap();
   await page.getByRole("navigation", { name: "Navegação mobile" }).getByRole("link", { name: "Features", exact: true }).tap();
