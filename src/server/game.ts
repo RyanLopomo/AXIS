@@ -69,7 +69,9 @@ export function drawPrize<T extends { weight: number }>(prizes: T[], pick = rand
 }
 
 async function activePrizes(client?: Parameters<Parameters<typeof transaction>[0]>[0]) {
-  const settings = (await query('SELECT enabled FROM game_settings WHERE id', [], client)).rows[0];
+  // Na jogada (com transação), trava a configuração em modo compartilhado: o painel admin
+  // não consegue desativar ou excluir um prêmio entre o sorteio e a gravação da jogada.
+  const settings = (await query(`SELECT enabled FROM game_settings WHERE id${client ? ' FOR SHARE' : ''}`, [], client)).rows[0];
   const prizes = (await query<PrizeRow>(
     'SELECT id, label, discount_percent, weight, valid_days, color FROM game_prizes WHERE active AND weight > 0 ORDER BY discount_percent, label',
     [], client)).rows;

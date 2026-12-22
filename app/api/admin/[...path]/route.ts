@@ -7,6 +7,7 @@ import { paymentConfiguration, testProvider, pendingMercadoPayments, findStripeC
 import { reconcilePayment, requestRefund } from '../../../../src/server/orders';
 import { uploadMedia, storageConfigured, deleteMediaObject, verifyInstaller } from '../../../../src/server/storage';
 import { randomUUID } from 'node:crypto';
+import { gameAdminState, saveGameSettings, savePrize, deletePrize } from '../../../../src/server/game-admin';
 
 export const runtime='nodejs';
 type Context={params:Promise<{path:string[]}>};
@@ -17,6 +18,7 @@ export async function GET(request:Request,context:Context) {return endpoint(asyn
   if(path==='products')return respond((await query('SELECT * FROM products ORDER BY position,id')).rows);
   if(path==='settings')return respond((await query('SELECT * FROM site_settings ORDER BY key')).rows);
   if(path==='media')return respond({configured:storageConfigured(),items:(await query('SELECT id,name,mime,size,sha256,alt,created_at FROM media WHERE deleted_at IS NULL ORDER BY created_at DESC LIMIT 200')).rows});
+  if(path==='game')return respond(await gameAdminState());
   if(path==='audit')return respond((await query('SELECT action,resource,detail,created_at FROM audit_logs ORDER BY created_at DESC LIMIT 100')).rows);
   if(path==='revisions') {
     const resource=z.enum(['product','settings']).parse(url.searchParams.get('resource'));const id=z.string().max(100).parse(url.searchParams.get('id'));
@@ -62,7 +64,7 @@ export async function POST(request:Request,context:Context) {return endpoint(asy
   const path=(await context.params).path.join('/');
   if(path==='login') {const raw=await login(request,await jsonBody(request,4096));const response=respond({ok:true});response.headers.set('Set-Cookie',sessionCookie(raw));return response;}
   if(path==='reauth') {await reauthenticate(request,await jsonBody(request,4096));return respond({ok:true});}
-  const session=await authorize(request,true,['refund','versions','version-action','revoke-sessions'].includes(path));
+  const session=await authorize(request,true,['refund','versions','version-action','revoke-sessions','game-settings'].includes(path));
   if(path==='logout') {await query('UPDATE sessions SET revoked_at=now() WHERE token_hash=$1',[session.hash]);await audit(session.id,'auth.logout','session');const response=respond({ok:true});response.headers.set('Set-Cookie',sessionCookie('',0));return response;}
   if(path==='revoke-sessions') {await query('UPDATE sessions SET revoked_at=now() WHERE administrator_id=$1',[session.id]);await audit(session.id,'auth.sessions_revoked','sessions');return respond({ok:true});}
   if(path==='media') {
@@ -102,6 +104,10 @@ export async function POST(request:Request,context:Context) {return endpoint(asy
     await deleteMediaObject(media.object_key);await query('UPDATE media SET deleted_at=now() WHERE id=$1',[id],client);await audit(session.id,'media.deleted',id,{},client);
     });return respond({ok:true});
   }
+  // Minijogo: ligar/desligar exige senha confirmada nos últimos 5 minutos.
+  if(path==='game-settings')return respond(await saveGameSettings(session.id,input));
+  if(path==='game-prize')return respond(await savePrize(session.id,input));
+  if(path==='game-prize-delete')return respond(await deletePrize(session.id,input));
   if(path==='test-provider')return respond(await testProvider(z.enum(['stripe','mercadopago']).parse(input.provider)));
   if(path==='reconcile') {
     const id=z.uuid().parse(input.id);const payments=(await query('SELECT * FROM payments WHERE order_id=$1',[id])).rows;

@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-22T00:45:40.077Z",
+  "base": "http://127.0.0.1:3422",
+  "results": [
+    {
+      "name": "chromium: sem prêmios, botão Ligar desabilitado",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium: nome vazio mostra erro",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium: desconto 95% recusado",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium: prévia da chance 100% para o único prêmio",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium: prévia da chance 25% (1 de 4)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium: tabela com chances 75% e 25%",
+      "ok": true,
+      "detail": "Prêmio Desconto Peso Chance Validade Situação Sorteados Ações 10% de desconto 10% 3 75% 7 dias Ativo 0 Editar Excluir 15% de desconto 15% 1 25% 7 dias Ativo 0 E"
+    },
+    {
+      "name": "chromium: jogo ligado no painel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium: site público vê o jogo e os 2 prêmios",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium: não desativa o último prêmio com o jogo ligado",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium: senha inline e jogo desligado",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium: site público sem o jogo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium: prêmio excluído",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium: celular sem rolagem lateral",
+      "ok": true,
+      "detail": "excesso 0px"
+    },
+    {
+      "name": "chromium: sem erros de console (fora 401/409 esperados)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit: sem prêmios, botão Ligar desabilitado",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit: nome vazio mostra erro",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit: desconto 95% recusado",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit: prévia da chance 100% para o único prêmio",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit: prévia da chance 25% (1 de 4)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit: tabela com chances 75% e 25%",
+      "ok": true,
+      "detail": "Prêmio Desconto Peso Chance Validade Situação Sorteados Ações 10% de desconto 10% 3 75% 7 dias Ativo 0 Editar Excluir 15% de desconto 15% 1 25% 7 dias Ativo 0 E"
+    },
+    {
+      "name": "webkit: jogo ligado no painel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit: site público vê o jogo e os 2 prêmios",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit: não desativa o último prêmio com o jogo ligado",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit: senha inline e jogo desligado",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit: site público sem o jogo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit: prêmio excluído",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit: celular sem rolagem lateral",
+      "ok": true,
+      "detail": "excesso 0px"
+    },
+    {
+      "name": "webkit: sem erros de console (fora 401/409 esperados)",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

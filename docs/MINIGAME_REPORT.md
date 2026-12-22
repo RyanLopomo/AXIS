@@ -145,7 +145,29 @@ Pedido após teste no celular. `src/components/SmoothScroll.jsx`, montado em `ap
 | Celular físico (iOS/Android) | NOT TESTED nesta execução: depende do teste do proprietário |
 
 
+## Painel admin do minijogo (21/12/2026)
+
+Nova seção **Minijogo** no painel (`app/admin/GameAdmin.jsx`; servidor em `src/server/game-admin.ts`; rotas `GET game`, `POST game-settings`, `game-prize`, `game-prize-delete` em `app/api/admin/[...path]/route.ts`).
+
+- **Situação:** liga e desliga o jogo. Exige sessão, origem e CSRF, como toda mutação do painel, e **senha confirmada nos últimos 5 minutos**; o campo de senha aparece na própria tela. O jogo nunca fica ligado sem pelo menos um prêmio ativo com peso maior que zero. Mostra se o login Google está configurado e um aviso para confirmar exigências legais com o jurídico.
+- **Prêmios:** criar, editar, desativar e excluir (nome, % de desconto, peso, validade em dias, cor da cápsula). A tabela mostra a chance real (peso ÷ soma dos pesos ativos), e o formulário mostra a prévia da chance ao digitar. Prêmio já sorteado não pode ser excluído, só desativado. Quem já ganhou mantém o prêmio original (snapshot).
+- **Resultados (dados reais do banco):** jogadas, jogadas em 7 dias, prêmios guardados na conta, prêmios expirados sem resgate, descontos usados em compras pagas sem reembolso total e total concedido em centavos; jogadas por dia nos últimos 14 dias.
+- **Integridade:** trava única no banco para as alterações do painel. A jogada trava a configuração em modo compartilhado (`FOR SHARE`), então um prêmio não some entre o sorteio e a gravação. A versão de cada item usa `clock_timestamp()`: edição em outra aba responde 409, e o formulário oferece "Carregar a versão atual" ou "Manter meus valores". Toda alteração vai para a auditoria.
+- **Interface:** labels em todos os campos, foco levado ao formulário aberto, alvos de 44px, aviso de alterações não salvas, botões bloqueados durante o envio, estados vazio, erro e sucesso, sem rolagem lateral no celular.
+
+| Verificação | Resultado |
+| --- | --- |
+| Integração com banco real (`tests/commerce/game-admin.test.ts`): autorização, CSRF e origem; estado inicial; não liga sem prêmio; validação e campos extras; criar e ligar refletindo no site sem pesos; senha recente (428); versão antiga (409); último prêmio sorteável protegido; desativação concorrente; histórico preservado; exclusão e auditoria; estatísticas com dados reais (reembolso fora); exclusão disputando com 8 jogadas simultâneas; desligar some do site | PASS 14/14 |
+| Jogo + admin juntos (`game-db` + `game-admin`) | PASS 25/25 |
+| Navegador com build de produção e banco (Chromium e WebKit): login, validação, prévia da chance, tabela 75%/25%, ligar, site público, recusa do último prêmio, senha na tela ao desligar, exclusão, celular sem rolagem lateral (`results-admin.json`, `admin-minijogo-*.png`) | PASS 28/28 |
+| Revisão independente: 0 alto, 6 médios, 2 perguntas, todos tratados (trava compartilhada na jogada, erro 23503 virando 409, `clock_timestamp()`, conflito no formulário, foco, reembolso nas estatísticas, aviso jurídico neutro, testes com dados reais) | PASS |
+| Lint e typecheck | PASS |
+| Suíte de comércio completa com banco | PASS 105/106 (restauração de backup BLOCKED: exige Docker) |
+| Regressão pública (build de produção, sem banco) | Chromium 45/45 PASS. WebKit 44/45: `launch.spec.ts` acusou um erro de página uma vez, sem a mensagem completa no log. Não reproduziu: o arquivo passou 5 vezes seguidas no WebKit (60/60) e 15 aberturas das 3 páginas não tiveram erro. Registrado como intermitente, causa não identificada |
+
+## Pendências
+
 - Repetir os fluxos no banco de homologação com login Google e pagamento em modo de teste dos provedores.
-- Painel admin para prêmios, chances e validade.
+- ~~Painel admin para prêmios~~ (feito em 21/12/2026), chances e validade.
 - Conferir a licença do React Bits antes de publicar.
 - Testar o switch num celular de verdade (o toque foi testado só em emulação).
