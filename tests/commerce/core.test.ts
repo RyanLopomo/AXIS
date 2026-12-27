@@ -1,3 +1,4 @@
+import { DEFAULT_SEO_DESCRIPTION, DEFAULT_SEO_TITLE } from '../../src/config/siteMetadata';
 import { test, before, after, mock } from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID, randomBytes, scryptSync } from 'node:crypto';
@@ -38,7 +39,22 @@ before(async()=>{
 });
 after(async()=>{await database().end();await control.query(`DROP SCHEMA ${schema} CASCADE`);await control.end();});
 
-test('migrations are repeatable and preserve checksum verification',async()=>{assert.doesNotThrow(()=>execFileSync(process.execPath,['--import','tsx','scripts/database.ts','migrate'],{env:process.env,stdio:'pipe'}));assert.equal((await query('SELECT * FROM schema_migrations')).rowCount,8);});
+test('migrations are repeatable and preserve checksum verification',async()=>{assert.doesNotThrow(()=>execFileSync(process.execPath,['--import','tsx','scripts/database.ts','migrate'],{env:process.env,stdio:'pipe'}));assert.equal((await query('SELECT * FROM schema_migrations')).rowCount,9);});
+test('SEO migration updates untouched defaults and keeps edited texts',async()=>{
+  const client=await control.connect();const legacy=schema+'_seo';const sql=readFileSync('db/migrations/009_seo_defaults.sql','utf8');
+  try{
+    await client.query('BEGIN');await client.query('CREATE SCHEMA '+legacy);await client.query('SET LOCAL search_path TO '+legacy);
+    await client.query('CREATE TABLE products(slug text UNIQUE,data jsonb,published_data jsonb,revision integer DEFAULT 1,updated_at timestamptz)');
+    await client.query('CREATE TABLE site_settings(key text,draft jsonb,published jsonb,revision integer DEFAULT 1,updated_at timestamptz)');
+    await client.query("INSERT INTO products(slug,data,published_data) VALUES('crison-im-veis','{\"slug\":\"crison-im-veis\",\"name\":\"X\"}',NULL)");
+    await client.query("INSERT INTO site_settings(key,draft,published) VALUES('content',$1,$2)",[JSON.stringify({seoTitle:'Editado',seoDescription:''}),JSON.stringify({seoTitle:'AXIS',seoDescription:'Experiências digitais premium para marcas modernas.'})]);
+    await client.query(sql);await client.query(sql);
+    const product=(await client.query('SELECT * FROM products')).rows[0];
+    assert.equal(product.slug,'crison-imoveis');assert.deepEqual(product.data,{slug:'crison-imoveis',name:'X'});assert.equal(product.published_data,null);assert.equal(product.revision,2);
+    const content=(await client.query('SELECT * FROM site_settings')).rows[0];
+    assert.deepEqual(content.draft,{seoTitle:'Editado',seoDescription:''});assert.deepEqual(content.published,{seoTitle:DEFAULT_SEO_TITLE,seoDescription:DEFAULT_SEO_DESCRIPTION});
+  }finally{await client.query('ROLLBACK');client.release();}
+});
 test('authentication migration retires old secrets and sessions while preserving passwords and orders',async()=>{
   const client=await control.connect();const legacy=schema+'_legacy';
   try{

@@ -621,3 +621,8 @@ a {
 }
 
 [data-theme="light"] .squish-switch:focus-visible .squish-switch__track { outline-color: #0e7490; }
+
+/* A assinatura gigante do rodapé só tem estilo na página inicial (editorial.css). */
+main:not(.ed-home) .ed-wordmark {
+  display: none;
+}

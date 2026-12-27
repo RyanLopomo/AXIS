@@ -18,7 +18,7 @@ export function Footer() {
       {/* Assinatura editorial: a marca em escala de capa, de ponta a ponta. */}
       <p className="ed-wordmark" aria-hidden="true">AXIS</p>
       {/* Centraliza e distribui o conteúdo. */}
-      <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-6 text-sm text-white/45 md:flex-row md:items-center">
+      <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-6 text-sm text-white/60 md:flex-row md:items-center">
         {/* Agrupa logo e copyright. */}
         <div className="flex items-center gap-3">
           <span className="text-lg font-black tracking-[0.22em] text-white">AXIS</span>

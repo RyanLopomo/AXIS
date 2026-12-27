@@ -91,7 +91,7 @@ export const sampleTestimonials = [
 export const redesignCopy = {
   "pt-BR": {
     hero: {
-      eyebrow: "Design • Presença • Segurança",
+      eyebrow: "Sites, sistemas e aplicativos em Jundiaí e região",
       lines: ["Ganhe", "tempo."],
       // A segunda linha alterna entre estas palavras; a primeira é a de repouso.
       words: ["tempo.", "dinheiro.", "sucesso.", "clientes."],
@@ -107,7 +107,7 @@ export const redesignCopy = {
       eyebrow: "Sobre a AXIS",
       title: "O que é a AXIS?",
       paragraphs: [
-        "A AXIS é uma empresa de tecnologia. Criamos sites, sistemas e aplicativos para negócios que estão crescendo e já não dão conta de tudo no improviso.",
+        "A AXIS é uma empresa de tecnologia de Jundiaí, SP. Criamos sites, sistemas e aplicativos para negócios que estão crescendo e já não dão conta de tudo no improviso.",
         "Tudo começa com uma conversa sobre a sua rotina. Depois você recebe uma proposta dizendo o que será feito, em quanto tempo e por quanto. Só começamos quando você aprovar, e você acompanha cada etapa até a entrega.",
       ],
       imageAlt: "Mesa de trabalho com notebook em escritório",
@@ -193,7 +193,7 @@ export const redesignCopy = {
   },
   en: {
     hero: {
-      eyebrow: "Design • Presence • Security",
+      eyebrow: "Websites, systems, and apps in Jundiaí, Brazil",
       lines: ["Save", "time."],
       words: ["time.", "money.", "success.", "clients."],
       spoken: "Gain time, money, success and clients.",
@@ -207,7 +207,7 @@ export const redesignCopy = {
       eyebrow: "About AXIS",
       title: "What is AXIS?",
       paragraphs: [
-        "AXIS is a technology company. We build websites, systems, and apps for growing businesses that can no longer get by on improvised tools.",
+        "AXIS is a technology company based in Jundiaí, Brazil. We build websites, systems, and apps for growing businesses that can no longer get by on improvised tools.",
         "Everything starts with a conversation about how you work. Then you get a proposal saying what will be done, how long it takes, and how much it costs. We only start once you approve, and you follow each step until delivery.",
       ],
       imageAlt: "Desk with a laptop in an office",

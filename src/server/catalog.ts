@@ -26,8 +26,9 @@ export async function providerSettings() {
 }
 export async function managedProductMetadata(slug:string,fallback:Metadata):Promise<Metadata>{
   const state=await publicState();const data=state?.products.find(row=>row.data.slug===slug)?.data;if(!data)return fallback;
-  return {...fallback,title:data.seoTitle&&data.seoTitle!==data.name?data.seoTitle:fallback.title,
-    description:data.seoDescription&&data.seoDescription!==data.description['pt-BR']?data.seoDescription:fallback.description,
+  const title=data.seoTitle&&data.seoTitle!==data.name?data.seoTitle:fallback.title;
+  const description=data.seoDescription&&data.seoDescription!==data.description['pt-BR']?data.seoDescription:fallback.description;
+  return {...fallback,title,description,openGraph:{...fallback.openGraph,title,description},twitter:{...fallback.twitter,title,description},
     ...(data.icon?{icons:{icon:data.icon}}:{})};
 }
 export async function saveProduct(adminId:string,input:unknown,id?:string,revision?:number,publish=false) {

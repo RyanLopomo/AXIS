@@ -56,16 +56,17 @@ export function Hero() {
     <section id="inicio" className="rd-hero ed-hero" aria-labelledby="hero-title">
       <div className="rd-container ed-hero-grid">
         <div className="rd-hero-content ed-hero-head">
-          <p className="rd-eyebrow ed-rule">{copy.eyebrow}</p>
-          <h1 id="hero-title" className="rd-hero-title">
-            <span className="ed-sr">{`${copy.spoken} ${copy.tail}`}</span>
+          {/* O título da página diz o serviço e a cidade; a manchete animada é uma frase de apoio. */}
+          <h1 id="hero-title" className="rd-eyebrow ed-rule">{copy.eyebrow}</h1>
+          <p className="rd-hero-title">
+            <span className="ed-sr">{`${copy.spoken} ${copy.tail} `}</span>
             {copy.lines.map((line, index) => (
               <span key={line} className={index === lastLine ? "ed-indent" : undefined} aria-hidden="true">
                 {index === lastLine ? <RotatingWord words={copy.words} /> : line}
               </span>
             ))}
             <span className="rd-hero-tail" aria-hidden="true">{copy.tail}</span>
-          </h1>
+          </p>
         </div>
 
         <div className="rd-hero-content ed-hero-foot">

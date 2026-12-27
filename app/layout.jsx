@@ -6,19 +6,16 @@ import "../src/commerce.css";
 import "../src/claw-game.css";
 import { GameLauncher } from "../src/components/game/GameLauncher";
 import { SmoothScroll } from "../src/components/SmoothScroll";
-import { absoluteSiteUrl } from "../src/config/siteMetadata";
+import { absoluteSiteUrl, DEFAULT_SEO_DESCRIPTION, DEFAULT_SEO_TITLE } from "../src/config/siteMetadata";
 
 export const dynamic = "force-dynamic";
 
-// Texto padrão de busca e compartilhamento. Título e descrição publicados no
-// painel administrativo continuam tendo prioridade.
-const DEFAULT_TITLE = "AXIS | Sites, sistemas e aplicativos sob medida";
-const DEFAULT_DESCRIPTION = "A AXIS desenvolve sites, sistemas, aplicativos e soluções com inteligência artificial para empresas em crescimento, com proposta de escopo, prazo e valor definidos.";
+// Título e descrição publicados no painel administrativo têm prioridade sobre o padrão.
 
 export async function generateMetadata() {
   const state = await publicState();
-  const title = state?.settings.content?.seoTitle || DEFAULT_TITLE;
-  const description = state?.settings.content?.seoDescription || DEFAULT_DESCRIPTION;
+  const title = state?.settings.content?.seoTitle || DEFAULT_SEO_TITLE;
+  const description = state?.settings.content?.seoDescription || DEFAULT_SEO_DESCRIPTION;
   const siteUrl = absoluteSiteUrl("/");
   return {
     ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),

@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 const destination='../.cache/axis-commerce-recovery-20261204';mkdirSync(destination,{recursive:true});
-const routes=process.argv.includes('--home')?['/']:['/','/astock','/axisclipes','/termos','/privacidade','/admin','/recuperar','/produtos/astock','/produtos/axisclipes','/produtos/crison-im-veis','/produtos/pizza-fire','/compra/00000000-0000-4000-a000-000000000000'];
+const routes=process.argv.includes('--home')?['/']:['/','/astock','/axisclipes','/termos','/privacidade','/admin','/recuperar','/produtos/astock','/produtos/axisclipes','/produtos/crison-imoveis','/produtos/pizza-fire','/compra/00000000-0000-4000-a000-000000000000'];
 const results=[];
 for(const [index,route]of routes.entries()){
   const file=`${destination}/lighthouse-route-${index}.json`;

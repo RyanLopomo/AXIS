@@ -98,21 +98,18 @@ function formatPrice(cents, language) {
 }
 
 // Letras separadas para o efeito de flutuar; a palavra inteira não quebra no meio.
-// Leitores de tela leem só o texto oculto, sem soletrar.
+// Leitores de tela leem o aria-label do título, sem soletrar.
 function FloatLine({ text }) {
   return (
-    <span className="ps-line">
-      <span className="ps-sr">{text}</span>
-      <span aria-hidden="true">
-        {text.split(" ").map((word, w) => (
-          <React.Fragment key={`${word}-${w}`}>
-            {w > 0 && " "}
-            <span className="ps-word">
-              {[...word].map((char, c) => <span key={c} className="ps-char">{char}</span>)}
-            </span>
-          </React.Fragment>
-        ))}
-      </span>
+    <span className="ps-line" aria-hidden="true">
+      {text.split(" ").map((word, w) => (
+        <React.Fragment key={`${word}-${w}`}>
+          {w > 0 && " "}
+          <span className="ps-word">
+            {[...word].map((char, c) => <span key={c} className="ps-char">{char}</span>)}
+          </span>
+        </React.Fragment>
+      ))}
     </span>
   );
 }
@@ -120,7 +117,7 @@ function FloatLine({ text }) {
 // Título em dois tons: primeira linha em destaque, segunda apagada.
 function TwoTone({ lines, as: Tag = "h2", id }) {
   return (
-    <Tag id={id} className="ps-two-tone">
+    <Tag id={id} className="ps-two-tone" aria-label={lines.join(" ")}>
       <FloatLine text={lines[0]} /> <FloatLine text={lines[1]} />
     </Tag>
   );

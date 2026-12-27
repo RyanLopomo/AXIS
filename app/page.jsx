@@ -2,6 +2,7 @@ import App from "../src/App";
 import { absoluteSiteUrl } from "../src/config/siteMetadata";
 import { institutionalData } from "../src/config/institutionalData";
 import { translations } from "../src/data/translations";
+import { JsonLd } from "../src/components/JsonLd";
 
 // Endereço canônico só na home: as outras páginas definem o próprio.
 export function generateMetadata() {
@@ -18,6 +19,7 @@ function structuredData() {
     "@type": "ProfessionalService",
     "@id": url ? `${url}#organization` : undefined,
     name: "AXIS",
+    alternateName: institutionalData.organizationName,
     url,
     logo: absoluteSiteUrl("/axis-icon.png"),
     image: absoluteSiteUrl("/opengraph-image.png"),
@@ -25,7 +27,7 @@ function structuredData() {
     email: institutionalData.privacyEmail,
     telephone: `+${institutionalData.commercialWhatsAppNumber}`,
     address: { "@type": "PostalAddress", addressLocality: "Jundiaí", addressRegion: "SP", addressCountry: "BR" },
-    areaServed: { "@type": "Country", name: "Brasil" },
+    areaServed: [{ "@type": "City", name: "Jundiaí" }, { "@type": "Country", name: "Brasil" }],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Serviços",
@@ -49,11 +51,7 @@ function structuredData() {
 export default function Home() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        // Escapa "<" para impedir fechamento do <script> (recomendação do guia JSON-LD do Next).
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData()).replace(/</g, "\\u003c") }}
-      />
+      <JsonLd data={structuredData()} />
       <App />
     </>
   );

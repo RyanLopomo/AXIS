@@ -214,7 +214,7 @@ function Splash() {
         transition={{ duration: 1, ease: "easeOut" }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element -- logo pequena e fixa, igual ao site no ar */}
-        <img src="/logo-axis.png" alt="" className="ax-intro-logo" width="144" height="144" />
+        <img src="/logo-axis-intro.webp" alt="" className="ax-intro-logo" width="307" height="384" />
       </motion.div>
       <motion.p
         className="ax-intro-brand"

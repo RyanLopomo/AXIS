@@ -8,6 +8,7 @@ import { setAdminGoogle } from '../src/server/admin-google';
 import { portfolioItems } from '../src/data/portfolio';
 import { translations } from '../src/data/translations';
 import { institutionalData } from '../src/config/institutionalData';
+import { DEFAULT_SEO_DESCRIPTION, DEFAULT_SEO_TITLE } from '../src/config/siteMetadata';
 import { astockPageCopy } from '../src/data/astockPageCopy';
 import { axisClipesPageCopy } from '../src/data/axisClipesPageCopy';
 import { defaultProviders, productSchema } from '../src/server/contracts';
@@ -61,7 +62,7 @@ async function migrate() {
 async function seed() {
   await transaction(async client=>{
     for(const [index,item] of portfolioItems.entries()) {
-      const slug=item.href.startsWith('/')?item.href.slice(1):item.title.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+      const slug=item.href.startsWith('/')?item.href.slice(1):item.title.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-');
       const data=productSchema.parse({name:item.title,slug,description:item.description,fullDescription:item.fullDescription,
         category:item.category,image:item.image,logo:'',icon:'',href:item.href,features:[],gallery:[],videos:[],
         requirements:'',recommendedRequirements:'',platforms:[],version:'',changelog:'',demoUrl:'',documentationUrl:'',
@@ -71,7 +72,7 @@ async function seed() {
       await query('INSERT INTO products(id,slug,data,published_data,position) VALUES($1,$2,$3,$3,$4) ON CONFLICT(slug) DO NOTHING',[randomUUID(),slug,JSON.stringify(data),item.href==='/astock'?0:index+1],client);
     }
     const settings={contacts:{commercialWhatsAppNumber:institutionalData.commercialWhatsAppNumber,whatsappMessage:'',phone:'',commercialEmail:institutionalData.privacyEmail,supportEmail:institutionalData.privacyEmail,privacyEmail:institutionalData.privacyEmail,socials:[]},
-      content:{translations,productPages:{astock:astockPageCopy,axisclipes:axisClipesPageCopy},banner:'',bannerUrl:'',bannerImage:'',bannerAlt:'',bannerVideo:'',faqs:[],supportNotice:'',seoTitle:'AXIS',seoDescription:'Experiências digitais premium para marcas modernas.'},payments:defaultProviders};
+      content:{translations,productPages:{astock:astockPageCopy,axisclipes:axisClipesPageCopy},banner:'',bannerUrl:'',bannerImage:'',bannerAlt:'',bannerVideo:'',faqs:[],supportNotice:'',seoTitle:DEFAULT_SEO_TITLE,seoDescription:DEFAULT_SEO_DESCRIPTION},payments:defaultProviders};
     for(const [key,value] of Object.entries(settings)) await query('INSERT INTO site_settings(key,draft,published) VALUES($1,$2,$2) ON CONFLICT(key) DO NOTHING',[key,JSON.stringify(value)],client);
   }); console.log('Existing portfolio and content imported without overwrite.');
 }
