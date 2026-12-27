@@ -7,27 +7,23 @@ import { useCompany } from "../context/public-site";
 import { useSitePreferences } from "../context/site-preferences";
 import { getRedesignCopy, redesignImages } from "../data/redesignCopy";
 import { SplitWords } from "../components/redesign/SplitWords";
+import { SectionVideo } from "../components/redesign/SectionVideo";
 
-// Fechamento: colagem de 3 imagens sobre fundo desfocado, com chamada final.
+// Fechamento: vídeo com projetos reais, com chamada final.
 export function Closing() {
   const { language } = useSitePreferences();
   const copy = getRedesignCopy(language).closing;
   const company = useCompany();
   const whatsappHref = `https://wa.me/${company.commercialWhatsAppNumber}${company.whatsappMessage ? `?text=${encodeURIComponent(company.whatsappMessage)}` : ""}`;
-  const images = redesignImages.collage.slice(0, 3);
 
   return (
     <section className="rd-closing" aria-labelledby="closing-title">
       <Image src={redesignImages.heroLight} alt="" fill sizes="100vw" className="rd-closing-bg" />
       <div className="rd-closing-shade" aria-hidden="true" />
       <div className="rd-container rd-closing-grid">
-        <div className="rd-closing-collage" aria-hidden="true">
-          {images.map((image, index) => (
-            <figure key={image.src} className={`rd-closing-item rd-closing-item-${index + 1}`} data-reveal="image" style={{ "--rd-delay": index * 140 }}>
-              <Image src={image.src} alt="" fill sizes="(max-width: 899px) 40vw, 22vw" />
-            </figure>
-          ))}
-        </div>
+        <figure className="rd-photo rd-photo-video rd-closing-video" data-reveal="image">
+          <SectionVideo name="final" />
+        </figure>
         <div className="rd-closing-copy">
           <h2 id="closing-title" className="rd-title rd-on-photo" data-reveal="words" aria-label={copy.title}>
             <SplitWords text={copy.title} />

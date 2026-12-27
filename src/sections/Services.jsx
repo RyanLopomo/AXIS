@@ -2,11 +2,11 @@
 import { ArrowRight, ArrowUpRight, BadgeCheck } from "lucide-react";
 import { useCompany, useSiteCopy } from "../context/public-site";
 import { useSitePreferences } from "../context/site-preferences";
-import { getRedesignCopy, localizePhotos, rotatingPhotos } from "../data/redesignCopy";
-import { RotatingPhoto } from "../components/redesign/RotatingPhoto";
+import { getRedesignCopy } from "../data/redesignCopy";
+import { SectionVideo } from "../components/redesign/SectionVideo";
 import { SplitWords } from "../components/redesign/SplitWords";
 
-// Serviços: lista grande à esquerda e foto vertical à direita (troca sozinha).
+// Serviços: lista grande à esquerda e vídeo vertical à direita.
 // Cada serviço abre o WhatsApp já com o nome do serviço na mensagem.
 // Abaixo da lista, a chamada de orçamento gratuito leva ao contato.
 export function Services() {
@@ -56,12 +56,9 @@ export function Services() {
         </div>
         {/* Trilho da foto: termina no meio da lista, então a foto para centralizada ao lado dela. */}
         <div className="rd-photo-track">
-          <RotatingPhoto
-            images={localizePhotos(rotatingPhotos.services, language)}
-            className="rd-photo-tall"
-            sizes="(max-width: 899px) 90vw, 40vw"
-            delay={900}
-          />
+          <figure className="rd-photo rd-photo-tall rd-photo-video" data-reveal="image">
+            <SectionVideo name="servicos" />
+          </figure>
         </div>
       </div>
     </section>

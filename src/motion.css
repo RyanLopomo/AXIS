@@ -140,14 +140,6 @@ button:hover > .rd-more-arrow {
   to { opacity: 1; filter: blur(0); transform: none; }
 }
 
-.rd-rotating img {
-  filter: blur(14px);
-}
-
-.rd-rotating img.is-current {
-  filter: blur(0);
-}
-
 /* ---------- Revelações por rolagem ---------- */
 
 /* Conteúdo carregando por desfoque. */

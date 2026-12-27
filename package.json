@@ -6,6 +6,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint app src tests scripts proxy.ts",
+    "video:sections": "node --import tsx scripts/section-videos.ts",
     "typecheck": "tsc --noEmit",
     "test:public": "playwright test",
     "db:migrate": "node --env-file-if-exists=.env.local --import tsx scripts/database.ts migrate",

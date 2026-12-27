@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useSitePreferences } from "../context/site-preferences";
 import { getRedesignCopy, redesignImages } from "../data/redesignCopy";
+import { SectionVideo } from "../components/redesign/SectionVideo";
 
 // Hero editorial: manchete serifada em escala de capa, com a última linha em
 // itálico e recuada. Abaixo, texto e chamadas à esquerda. A foto, com legenda,
@@ -86,6 +87,7 @@ export function Hero() {
       <figure className="ed-figure ed-hero-figure">
         <div className="ed-figure-frame">
           <Image src={figure} alt="" fill priority sizes="(max-width: 899px) 92vw, 74vw" />
+          <SectionVideo name="inicio" localized={false} decorative />
         </div>
         <figcaption>{copy.caption}</figcaption>
       </figure>

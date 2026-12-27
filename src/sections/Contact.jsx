@@ -1,6 +1,5 @@
 // Importa o React e os hooks para controlar as etapas e os campos do formulário.
 import React, { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 
 // Importa os ícones usados na seção.
 import { ArrowLeft, ArrowRight, Check, Gift, Mail, MessageCircle } from "lucide-react";
@@ -9,6 +8,7 @@ import { useSiteCopy, useCompany } from "../context/public-site";
 import { useSitePreferences } from "../context/site-preferences";
 import { getRedesignCopy, leadFunnel } from "../data/redesignCopy";
 import { SplitWords } from "../components/redesign/SplitWords";
+import { SectionVideo } from "../components/redesign/SectionVideo";
 import { burstConfetti } from "../components/redesign/confetti";
 import { useDeleteGhost } from "../components/redesign/useDeleteGhost";
 
@@ -145,9 +145,9 @@ export function Contact() {
     <section id="contato" className="rd-section" aria-labelledby="contact-title">
       <div className="rd-container rd-contact">
         <div className="rd-contact-art-column">
-          {/* Imagem ilustrativa (IA): mão segurando o celular com o site da AXIS na tela. */}
-          <div className="rd-contact-art" aria-hidden="true" data-reveal="image">
-            <Image src="/photos/contact-phone.webp" alt="" fill sizes="(max-width: 899px) 80vw, 26rem" />
+          {/* Vídeo explicativo: como preencher este formulário e enviar pelo WhatsApp. */}
+          <div className="rd-contact-art" data-reveal="image">
+            <SectionVideo name="contato" />
           </div>
 
           <div className="rd-direct">

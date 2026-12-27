@@ -30,7 +30,7 @@ const TEXT = {
 
 // EDITAR AQUI: imagens (molduras).
 const IMAGE = {
-  selector: ".ed-home section:not(#inicio) :is(.rd-photo, .rd-contact-art, .rd-closing-item)",
+  selector: ".ed-home section:not(#inicio) :is(.rd-photo, .rd-contact-art)",
   yPercent: 28, // de onde a moldura sai (28 = 28% da altura dela abaixo)
   stretch: 1.4, // esticada vertical no início
   squeeze: 0.88, // aperto horizontal no início

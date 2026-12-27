@@ -262,17 +262,6 @@
   filter: brightness(1.12) saturate(1.1);
 }
 
-.rd-rotating img {
-  opacity: 0;
-  transform: scale(1.04);
-  transition: opacity 1.2s ease, transform 6s ease, filter 0.6s ease;
-}
-
-.rd-rotating img.is-current {
-  opacity: 1;
-  transform: scale(1);
-}
-
 .rd-photo-tall {
   width: 100%;
   aspect-ratio: 4 / 5;
@@ -782,12 +771,6 @@
   font-size: clamp(1.9rem, 3.2vw, 2.9rem);
 }
 
-@media (max-width: 899px) {
-  #servicos .rd-photo-tall,
-  #servicos .rd-photo-track {
-    display: none;
-  }
-}
 .rd-service-list {
   margin: 1.1rem 0 0;
   padding: 0;
@@ -1501,27 +1484,10 @@ textarea.rd-field-control {
   }
 }
 
-.rd-closing-collage {
-  position: relative;
+.rd-closing-video {
+  width: 100%;
   aspect-ratio: 5 / 4;
 }
-
-.rd-closing-item {
-  position: absolute;
-  margin: 0;
-  overflow: hidden;
-  border-radius: 1rem;
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
-}
-
-.rd-closing-item img {
-  object-fit: cover;
-  object-position: top;
-}
-
-.rd-closing-item-1 { left: 0; top: 22%; width: 40%; aspect-ratio: 3 / 4; z-index: 1; }
-.rd-closing-item-2 { left: 26%; top: 6%; width: 48%; aspect-ratio: 4 / 5; z-index: 2; }
-.rd-closing-item-3 { right: 0; top: 0; width: 38%; aspect-ratio: 4 / 5; z-index: 1; }
 
 @media (prefers-reduced-motion: reduce) {
   .rd-button {

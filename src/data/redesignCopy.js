@@ -8,42 +8,7 @@
 export const redesignImages = {
   heroDark: "/photos/hero-dark.webp",
   heroLight: "/photos/hero-light.webp",
-  about: "/photos/about.webp",
-  proposal: "/photos/proposal.webp",
-  services: "/photos/services.webp",
-  // Colagens: apenas capturas de trabalhos reais da AXIS.
-  collage: [
-    { src: "/portfolio/crison-card.webp", alt: "CrisOn Imóveis" },
-    { src: "/portfolio/pizzafire-card.webp", alt: "Pizza Fire" },
-    { src: "/portfolio/clipes-card.webp", alt: "AXIS CLIPES" },
-    { src: "/Astock/web/01-dashboard.webp", alt: "ASTOCK" },
-  ],
 };
-
-// Fotos que trocam de tempo em tempo nas molduras de Sobre, Proposta e Serviços.
-// A primeira de cada lista é a arte da seção; as demais são capturas reais de projetos.
-const office = (src, pt, en) => ({ src, alt: { "pt-BR": pt, en } });
-export const rotatingPhotos = {
-  about: [
-    { ...office("/photos/about.webp", "Imagem ilustrativa: lojista mostrando a tela de produtos do ASTOCK no tablet", "Illustrative image: a shop owner showing the ASTOCK products screen on a tablet"), position: "50% 50%" },
-    office("/portfolio/crison-card.webp", "Site da CrisOn Imóveis desenvolvido pela AXIS", "CrisOn Imóveis website built by AXIS"),
-    office("/Astock/web/03-produtos.webp", "Tela de produtos do ASTOCK", "ASTOCK products screen"),
-  ],
-  proposal: [
-    { ...office("/photos/proposal.webp", "Imagem ilustrativa: duas pessoas revisando o site da CrisOn Imóveis no notebook", "Illustrative image: two people reviewing the CrisOn Imóveis website on a laptop"), position: "47% 50%" },
-    office("/Astock/web/01-dashboard.webp", "Painel do ASTOCK com visão geral do estoque", "ASTOCK dashboard with a stock overview"),
-    office("/portfolio/pizzafire-card.webp", "Site da Pizza Fire desenvolvido pela AXIS", "Pizza Fire website built by AXIS"),
-  ],
-  services: [
-    { ...office("/photos/services.webp", "Imagem ilustrativa: pessoa usando o AXIS CLIPES no notebook", "Illustrative image: a person using AXIS CLIPES on a laptop"), position: "48% 50%" },
-    office("/portfolio/clipes-card.webp", "Tela do aplicativo AXIS CLIPES", "AXIS CLIPES app screen"),
-    office("/Astock/web/02-dashboard-validades.webp", "Controle de validades no ASTOCK", "Expiry tracking in ASTOCK"),
-  ],
-};
-
-export function localizePhotos(list, language) {
-  return list.map((photo) => ({ src: photo.src, alt: photo.alt[language] || photo.alt["pt-BR"], position: photo.position }));
-}
 
 // Funil de contato (2 etapas curtas e a tela de recompensa). Para ativar o jogo, basta preencher `minigameUrl`
 // (ex.: "/jogo" ou "https://..."). Enquanto estiver vazio, a etapa 3 avisa que o link

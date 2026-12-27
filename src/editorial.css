@@ -469,15 +469,55 @@
 
 /* ---------- Contato ---------- */
 
-/* Foto do celular: recorte centrado no aparelho, cantos discretos. */
+/* Vídeo explicativo no formato 4:7 em qualquer tela, cantos discretos. */
 .ed-home .rd-contact-art {
   overflow: hidden;
   border-radius: 0.35rem;
+  aspect-ratio: 4 / 7;
 }
 
-.ed-home .rd-contact-art img {
+/* ---------- Vídeos das seções ---------- */
+
+/* Fora do fluxo: a moldura não muda de tamanho quando o vídeo carrega. */
+.rd-section-video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  object-position: 49% 50%;
+}
+
+/* A borda do vídeo tem a cor do fundo: cabe inteiro em qualquer moldura, sem emenda. */
+.ed-home .rd-photo-video {
+  background: var(--axis-bg);
+}
+
+.rd-photo-video .rd-section-video {
+  object-fit: contain;
+}
+
+/* Início: cobre a foto, no mesmo enquadramento, só depois que começa a tocar. */
+.rd-section-video.is-overlay {
+  object-position: 57% 50%;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.rd-section-video.is-overlay.is-started {
+  opacity: 1;
+}
+
+@media (min-width: 900px) {
+  .ed-home .ed-hero-figure .rd-section-video.is-overlay {
+    object-position: 50% 50%;
+  }
+}
+
+@media (max-width: 999px) {
+  .ed-home .rd-contact-art {
+    width: min(84%, 20rem);
+  }
 }
 
 /* ---------- Hero com foto de fundo (desktop) ---------- */
