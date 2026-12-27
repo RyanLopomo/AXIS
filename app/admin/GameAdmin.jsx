@@ -73,8 +73,8 @@ export function GameAdmin({ data, api, run, busy, editingState }) {
         <button className={next ? 'primary' : 'danger'} disabled={busy || (next && total === 0)} onClick={() => toggle()}>{next ? 'Ligar jogo' : 'Desligar jogo'}</button>
       </div>
       {reauth && <form className="admin-form game-reauth" onSubmit={(event) => { event.preventDefault(); toggle(new FormData(event.currentTarget).get('password')); }}>
-        <p>Por segurança, confirme sua senha para {next ? 'ligar' : 'desligar'} o jogo.</p>
-        <label>Senha<input name="password" type="password" autoComplete="current-password" required maxLength={128} autoFocus /></label>
+        <p>Por segurança, confirme a senha do painel para {next ? 'ligar' : 'desligar'} o jogo.</p>
+        <label>Senha do painel<input name="password" type="password" autoComplete="current-password" required maxLength={128} autoFocus /></label>
         <div className="admin-actions"><button className="primary" disabled={busy}>{busy ? 'Verificando…' : 'Confirmar e continuar'}</button><button type="button" onClick={() => setReauth(false)}>Cancelar</button></div>
       </form>}
     </section>

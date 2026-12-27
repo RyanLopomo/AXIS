@@ -38,7 +38,7 @@ before(async()=>{
 });
 after(async()=>{await database().end();await control.query(`DROP SCHEMA ${schema} CASCADE`);await control.end();});
 
-test('migrations are repeatable and preserve checksum verification',async()=>{assert.doesNotThrow(()=>execFileSync(process.execPath,['--import','tsx','scripts/database.ts','migrate'],{env:process.env,stdio:'pipe'}));assert.equal((await query('SELECT * FROM schema_migrations')).rowCount,7);});
+test('migrations are repeatable and preserve checksum verification',async()=>{assert.doesNotThrow(()=>execFileSync(process.execPath,['--import','tsx','scripts/database.ts','migrate'],{env:process.env,stdio:'pipe'}));assert.equal((await query('SELECT * FROM schema_migrations')).rowCount,8);});
 test('authentication migration retires old secrets and sessions while preserving passwords and orders',async()=>{
   const client=await control.connect();const legacy=schema+'_legacy';
   try{
@@ -55,7 +55,10 @@ test('authentication migration retires old secrets and sessions while preserving
   }finally{await client.query('ROLLBACK');client.release();}
 });
 test('seed preserves all four existing destinations',async()=>{const state=await publicState();assert.equal(state?.products.length,4);assert.deepEqual(state?.products.map(row=>row.data.href).sort(),['/astock','/axisclipes','https://crisonimoveis.vercel.app','https://pizza-fire.vercel.app'].sort());});
-test('password policy rejects weak, repeated, short and common passwords',()=>{for(const value of ['short','aaaaaaaaaaaaaaa','abcabcabcabcabcabc','password1234567890','12345678901234567890'])assert.equal(passwordSchema.safeParse(value).success,false,value);});
+test('password policy rejects weak, repeated, short and common passwords',()=>{for(const value of ['short','aaaaaaaaaaaaaaa','abcabcabcabcabcabc','password1234567890','12345678901234567890'])assert.equal(passwordSchema.safeParse(value).success,false,value);
+  assert.equal(passwordSchema.safeParse('Zebra#294').success,false,'9 characters');
+  assert.equal(passwordSchema.safeParse('Zebra#2947').success,true,'10 characters');
+});
 test('scrypt verifies only the correct password and uses independent salts',async()=>{const left=await hashPassword(password);const right=await hashPassword(password);assert.notEqual(left,right);assert.equal(await verifyPassword(password,left),true);assert.equal(await verifyPassword('wrong',left),false);});
 test('protected recovery payloads use authenticated encryption with randomized IVs',()=>{const encrypted=encrypt('synthetic');assert.equal(decrypt(encrypted),'synthetic');assert.notEqual(encrypted,encrypt('synthetic'));const bytes=Buffer.from(encrypted,'base64');bytes[14]^=1;assert.throws(()=>decrypt(bytes.toString('base64')));});
 test('admin API refuses every unauthenticated section',async()=>{for(const path of ['session','dashboard','products','settings','media','orders','payments','audit','versions']){const response=await adminGET(request('/api/admin/'+path,undefined,''),context(path));assert.equal(response.status,401,path);assert.match(response.headers.get('cache-control')||'',/no-store/);}});

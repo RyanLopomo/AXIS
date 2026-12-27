@@ -12,7 +12,8 @@
 
 - Next.js App Router, React, TypeScript/JS, PostgreSQL com `pg`, SDKs oficiais Stripe/Mercado Pago e S3 para R2.
 - Código administrativo e credenciais somente no servidor. Toda API administrativa exige autorização, origem e CSRF em mutações.
-- Por instrução explícita do proprietário em 5/12/2026, cadastro, login e reautenticação administrativa usam senha, sem códigos de autenticador. Manter senha forte, rate limiting e confirmação de senha em operações sensíveis; não reintroduzir TOTP sem solicitação.
+- Por instrução explícita do proprietário em 23/12/2026, o painel aceita login com a conta Google autorizada pelo terminal (`npm.cmd run admin:google`), e a senha continua como entrada reserva. Operações sensíveis exigem sempre a senha do painel, inclusive para quem entrou com Google, que não oferece reautenticação sob demanda.
+- Por instrução explícita do proprietário em 5/12/2026, não há códigos de autenticador no cadastro, login e reautenticação administrativa. Manter senha forte, rate limiting e confirmação de senha em operações sensíveis; não reintroduzir TOTP sem solicitação.
 - `npm.cmd run lint`, `npm.cmd run typecheck`, `npm.cmd run build`, `npm.cmd run test:commerce`, `npm.cmd run test:public`.
 - Migrations e bootstrap somente por CLI, em banco explicitamente configurado. Nunca executar automaticamente no build.
 - Valores financeiros em centavos inteiros, snapshots de pedidos, transações, locks e chaves de idempotência.

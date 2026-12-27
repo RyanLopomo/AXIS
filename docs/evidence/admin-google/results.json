@@ -1,0 +1,111 @@
+{
+  "date": "2026-12-23T20:32:11.640Z",
+  "google": "simulado",
+  "results": [
+    {
+      "name": "cli: recusa sem terminal interativo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cli: recusa e-mail invalido",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cli: autoriza a conta",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cli: Enter nao altera",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cli: REMOVER retira",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium: botao Google visivel, 44px ou mais",
+      "ok": true,
+      "detail": "altura 44"
+    },
+    {
+      "name": "chromium: celular sem rolagem lateral",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit: botao Google visivel, 44px ou mais",
+      "ok": true,
+      "detail": "altura 44"
+    },
+    {
+      "name": "webkit: celular sem rolagem lateral",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium: conta estranha recusada com mensagem e URL limpa",
+      "ok": true,
+      "detail": "http://127.0.0.1:3425/admin"
+    },
+    {
+      "name": "chromium: conta autorizada entra no painel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium: operacao sensivel pede a senha apos login Google",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit: conta estranha recusada com mensagem e URL limpa",
+      "ok": true,
+      "detail": "http://127.0.0.1:3425/admin"
+    },
+    {
+      "name": "chromium: edicao preservada ao renovar pelo Google",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit: conta autorizada entra no painel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit: operacao sensivel pede a senha apos login Google",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium: senha reserva continua entrando",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium: sem erros de console",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit: edicao preservada ao renovar pelo Google",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit: senha reserva continua entrando",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit: sem erros de console",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

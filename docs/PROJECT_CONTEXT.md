@@ -19,7 +19,7 @@ Patches do índice e da árvore de trabalho, inventário inicial e ZIP dos arqui
 
 ## Arquitetura adicionada
 
-`app/admin` consome exclusivamente APIs autorizadas em `app/api/admin`. `src/server/auth.ts` centraliza autenticação por senha, sessões e autorização. Por instrução do proprietário em 5/12/2026, códigos de autenticador foram removidos do cadastro, login e reautenticação. `contracts.ts` valida entradas; `catalog.ts` separa rascunho e publicação. O layout público recebe somente snapshots publicados, consultados no servidor por requisição.
+`app/admin` consome exclusivamente APIs autorizadas em `app/api/admin`. `src/server/auth.ts` centraliza autenticação por senha, sessões e autorização; `src/server/admin-google.ts` faz o login do painel com a conta Google autorizada (23/12/2026). Por instrução do proprietário em 5/12/2026, códigos de autenticador foram removidos do cadastro, login e reautenticação. `contracts.ts` valida entradas; `catalog.ts` separa rascunho e publicação. O layout público recebe somente snapshots publicados, consultados no servidor por requisição.
 
 PostgreSQL com `pg` fornece transações, locks, constraints e migrations versionadas em `db/migrations`. O desenvolvimento usa um container exclusivo, `axis-site-commerce-dev`, na interface local e porta 55432, com volume persistente. Os serviços existentes dos aplicativos não foram reutilizados.
 

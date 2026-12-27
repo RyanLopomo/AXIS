@@ -46,3 +46,22 @@ O scan focado de segredos leu 972 blobs históricos e arquivos da árvore de tra
 Validação real das assinaturas/contas, métodos de pagamento, disputas, R2, e-mail e licenciamento permanece BLOCKED. Chaves, permissões do banco e do bucket, backups do serviço gerenciado, retenção, rotação e resposta a incidentes precisam ser verificados no ambiente final. Links já emitidos podem permanecer válidos até seu curto prazo; revogação não remove cópias já baixadas.
 
 As alterações factuais sobre fontes locais não substituem atualização comercial da privacidade. Pedidos/e-mails e provedores exigem revisão do responsável antes de ativação. Referência oficial: [LGPD](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm) e [Decreto 7.962/2013](https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm).
+
+## Login do painel com Google (23/12/2026)
+
+Pedido do proprietário. Código com PKCE, `state` e `nonce` em cookie assinado de 10 minutos, próprio do painel (a assinatura do login de cliente não é aceita, e vice-versa). Só entra a conta autorizada pelo terminal; o `sub` é gravado no primeiro acesso, permitido por 1 hora após a autorização. Nenhuma conta é criada pela web. Trocar ou retirar a conta revoga as sessões.
+
+**Decisão:** a documentação do Google informa que não há suporte a pedidos de reautenticação. Por isso a sessão aberta pelo Google nasce sem identidade recente, e reembolso, versões, encerramento de sessões e ligar/desligar o minijogo continuam exigindo a senha do painel.
+
+**Risco aceito:** quem controlar a conta Google autorizada entra no painel e executa as operações que não pedem senha: consultar pedidos e e-mails de clientes, publicar ou excluir produtos, conteúdo, mídia e prêmios. Isso já valia para uma sessão aberta por senha. A senha reserva permanece como segunda porta de entrada.
+
+| Verificação | Resultado |
+| --- | --- |
+| Integração com banco (`tests/commerce/admin-google.test.ts`) | PASS 10/10 |
+| Navegador com build de produção, Chromium e WebKit, e comando do terminal (`docs/evidence/admin-google/`) | PASS 21/21, com Google simulado |
+| Suíte de comércio com banco | PASS 117/118 (restauração de backup BLOCKED: exige Docker) |
+| Regressão pública, build de produção | PASS: Chromium 45/45, WebKit 45/45 |
+| Revisão independente | 0 alto, 4 médios: prazo do primeiro vínculo e limite de tentativas separado corrigidos; acesso só com Google e lista de operações sensíveis registrados como risco aceito |
+| Login com o Google real | NOT TESTED: depende das credenciais do proprietário |
+
+**Senha do painel (27/12/2026):** por pedido do proprietário, o mínimo passou de 15 para 10 caracteres. Continuam o bloqueio de senhas comuns e repetidas, o limite de tentativas e o scrypt.

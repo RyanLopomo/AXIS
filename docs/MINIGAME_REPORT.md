@@ -163,7 +163,7 @@ Nova seção **Minijogo** no painel (`app/admin/GameAdmin.jsx`; servidor em `src
 | Revisão independente: 0 alto, 6 médios, 2 perguntas, todos tratados (trava compartilhada na jogada, erro 23503 virando 409, `clock_timestamp()`, conflito no formulário, foco, reembolso nas estatísticas, aviso jurídico neutro, testes com dados reais) | PASS |
 | Lint e typecheck | PASS |
 | Suíte de comércio completa com banco | PASS 105/106 (restauração de backup BLOCKED: exige Docker) |
-| Regressão pública (build de produção, sem banco) | Chromium 45/45 PASS. WebKit 44/45: `launch.spec.ts` acusou um erro de página uma vez, sem a mensagem completa no log. Não reproduziu: o arquivo passou 5 vezes seguidas no WebKit (60/60) e 15 aberturas das 3 páginas não tiveram erro. Registrado como intermitente, causa não identificada |
+| Regressão pública (build de produção, sem banco) | Chromium 45/45 PASS. WebKit 44/45: `launch.spec.ts` acusou um erro de página uma vez, sem a mensagem completa no log. Não reproduziu: o arquivo passou 5 vezes seguidas no WebKit (60/60) e 15 aberturas das 3 páginas não tiveram erro. Causa identificada em 23/12/2026: o teste trocava de página com a chamada `/api/game` em curso, e o WebKit registra o corte como erro de página. Sem efeito para o visitante. O teste passou a esperar a rede terminar: WebKit 45/45 |
 
 ## Pendências
 

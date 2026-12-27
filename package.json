@@ -12,6 +12,7 @@
     "db:seed": "node --env-file-if-exists=.env.local --import tsx scripts/database.ts seed",
     "admin:create": "node --env-file-if-exists=.env.local --import tsx scripts/database.ts create-admin",
     "admin:recover": "node --env-file-if-exists=.env.local --import tsx scripts/database.ts recover-admin",
+    "admin:google": "node --env-file-if-exists=.env.local --import tsx scripts/database.ts google-admin",
     "test:commerce": "node --env-file-if-exists=.env.local --import tsx --test tests/commerce/*.test.ts",
     "test:admin": "playwright test --config playwright.commerce.config.ts",
     "db:backup": "node --env-file-if-exists=.env.local --import tsx scripts/backup.ts",

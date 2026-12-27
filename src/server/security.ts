@@ -25,7 +25,8 @@ export function decrypt(value: string) {
   const bytes = Buffer.from(value, 'base64'); const cipher = createDecipheriv('aes-256-gcm', secretKey(), bytes.subarray(0,12));
   cipher.setAuthTag(bytes.subarray(-16)); return Buffer.concat([cipher.update(bytes.subarray(12,-16)),cipher.final()]).toString();
 }
-export const passwordSchema = z.string().min(15).max(128).refine(value =>
+export const passwordMinLength = 10; // definido pelo proprietário em 27/12/2026 (antes, 15)
+export const passwordSchema = z.string().min(passwordMinLength).max(128).refine(value =>
   !/(password|senha|123456|qwerty|administra|letmein|welcome)/i.test(value) && new Set(value.toLowerCase().replace(/\s/g,'')).size>=5 && !/^(.{1,8})\1+$/.test(value),
   'Escolha uma senha longa e exclusiva, sem padrões repetidos.');
 export async function hashPassword(password: string) {

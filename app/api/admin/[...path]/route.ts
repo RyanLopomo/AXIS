@@ -7,12 +7,17 @@ import { paymentConfiguration, testProvider, pendingMercadoPayments, findStripeC
 import { reconcilePayment, requestRefund } from '../../../../src/server/orders';
 import { uploadMedia, storageConfigured, deleteMediaObject, verifyInstaller } from '../../../../src/server/storage';
 import { randomUUID } from 'node:crypto';
+import { startAdminGoogle } from '../../../../src/server/admin-google';
+import { googleConfigured } from '../../../../src/server/google';
 import { gameAdminState, saveGameSettings, savePrize, deletePrize } from '../../../../src/server/game-admin';
 
 export const runtime='nodejs';
 type Context={params:Promise<{path:string[]}>};
 export async function GET(request:Request,context:Context) {return endpoint(async()=>{
-  const path=(await context.params).path.join('/');const session=await authorize(request);
+  const path=(await context.params).path.join('/');
+  // Única leitura pública: a tela de login precisa saber se mostra o botão do Google.
+  if(path==='login-options')return respond({google:googleConfigured()});
+  const session=await authorize(request);
   const url=new URL(request.url);
   if(path==='session')return respond({email:session.email,csrf:session.csrf});
   if(path==='products')return respond((await query('SELECT * FROM products ORDER BY position,id')).rows);
@@ -63,6 +68,7 @@ export async function GET(request:Request,context:Context) {return endpoint(asyn
 export async function POST(request:Request,context:Context) {return endpoint(async()=>{
   const path=(await context.params).path.join('/');
   if(path==='login') {const raw=await login(request,await jsonBody(request,4096));const response=respond({ok:true});response.headers.set('Set-Cookie',sessionCookie(raw));return response;}
+  if(path==='google-start') {const {url,cookie}=await startAdminGoogle(request);const response=respond({url});response.headers.set('Set-Cookie',cookie);return response;}
   if(path==='reauth') {await reauthenticate(request,await jsonBody(request,4096));return respond({ok:true});}
   const session=await authorize(request,true,['refund','versions','version-action','revoke-sessions','game-settings'].includes(path));
   if(path==='logout') {await query('UPDATE sessions SET revoked_at=now() WHERE token_hash=$1',[session.hash]);await audit(session.id,'auth.logout','session');const response=respond({ok:true});response.headers.set('Set-Cookie',sessionCookie('',0));return response;}

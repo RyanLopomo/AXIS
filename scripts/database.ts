@@ -3,7 +3,8 @@ import { randomUUID } from 'node:crypto';
 import { createInterface } from 'node:readline/promises';
 import { z } from 'zod';
 import { database, databaseConfigured, query, transaction } from '../src/server/db';
-import { hashPassword, passwordSchema, secretKey, verifyPassword, audit } from '../src/server/security';
+import { hashPassword, passwordMinLength, passwordSchema, secretKey, verifyPassword, audit } from '../src/server/security';
+import { setAdminGoogle } from '../src/server/admin-google';
 import { portfolioItems } from '../src/data/portfolio';
 import { translations } from '../src/data/translations';
 import { institutionalData } from '../src/config/institutionalData';
@@ -30,7 +31,7 @@ function safeFailure(error:unknown) {
   };
   return messages[code]||`Falha na etapa de ${stage}. Confira a configuração local. Nenhum segredo é exibido.`;
 }
-async function hiddenPassword(prompt='Senha longa e exclusiva (15 a 128 caracteres, entrada oculta): ') {
+async function hiddenPassword(prompt=`Senha exclusiva (${passwordMinLength} a 128 caracteres, entrada oculta): `) {
   process.stdout.write(prompt);
   return new Promise<string>((resolve,reject)=>{
     let value='';const wasRaw=Boolean(process.stdin.isRaw);process.stdin.setRawMode(true);process.stdin.resume();
@@ -97,7 +98,7 @@ async function administrator(recover=false) {
       if(candidate===confirmation){password=candidate;break;}
       console.error('As senhas não coincidem. Digite novamente.');continue;
     }
-    console.error(candidate.length<15?'Senha recusada: use pelo menos 15 caracteres.':candidate.length>128?'Senha recusada: o limite é 128 caracteres.':'Senha recusada: evite palavras comuns como "senha" e "password", sequências e padrões repetidos.');
+    console.error(candidate.length<passwordMinLength?`Senha recusada: use pelo menos ${passwordMinLength} caracteres.`:candidate.length>128?'Senha recusada: o limite é 128 caracteres.':'Senha recusada: evite palavras comuns como "senha" e "password", sequências e padrões repetidos.');
   }
   if(!password)throw new CliError('Senha não aceita após três tentativas. Execute o cadastro novamente com uma frase longa e exclusiva.');
   const passwordHash=await hashPassword(password);
@@ -116,10 +117,34 @@ async function administrator(recover=false) {
     await audit(id,recover?'auth.offline_recovery':'auth.bootstrap','administrator',{},client);
   }); console.log('Administrador salvo. Entre no painel com seu e-mail e senha.');
 }
+// Autoriza, troca ou remove a conta Google que entra no painel.
+async function administratorGoogle() {
+  stage='terminal';
+  if(!process.stdin.isTTY||!process.stdout.isTTY) throw new CliError('Abra um PowerShell interativo e execute o comando diretamente, sem pipe ou redirecionamento.');
+  if(!databaseConfigured())throw new CliError('Configure DATABASE_URL no arquivo .env.local antes de continuar.');
+  stage='banco';
+  const admins=(await query('SELECT id,email,google_email FROM administrators ORDER BY created_at')).rows;
+  if(!admins.length)throw new CliError('Nenhum administrador cadastrado. Execute npm.cmd run admin:create antes.');
+  const rl=createInterface({input:process.stdin,output:process.stdout});
+  try{
+    let admin:typeof admins[number]|undefined=admins[0];
+    if(admins.length>1){const email=(await rl.question('E-mail da conta administrativa: ')).trim().toLowerCase();admin=admins.find(row=>row.email===email);}
+    if(!admin)throw new CliError('Conta não encontrada. Confira o e-mail administrativo.');
+    console.log(`Conta administrativa: ${admin.email}. Google autorizado: ${admin.google_email||'nenhum'}.`);
+    const answer=(await rl.question('E-mail do Google que pode entrar (digite REMOVER para retirar o acesso; Enter cancela): ')).trim();
+    if(!answer)throw new CliError('Nenhuma alteração foi feita.');
+    const remove=answer==='REMOVER';
+    if(!remove&&!z.email().max(254).safeParse(answer).success)throw new CliError('E-mail inválido. Nenhuma alteração foi feita.');
+    stage='gravação da conta';
+    await setAdminGoogle(admin.id,remove?null:answer);
+    console.log(remove?'Acesso com Google retirado e sessões encerradas. A senha continua valendo.':'Conta Google autorizada e sessões encerradas. Entre com ela em até 1 hora para concluir o vínculo.');
+  }finally{rl.close();}
+}
 async function main() {try {
   stage=command==='migrate'?'migrations':command==='seed'?'importação do conteúdo':'inicialização';
   if(command==='migrate') await migrate(); else if(command==='seed') await seed();
   else if(command==='create-admin') await administrator(); else if(command==='recover-admin') await administrator(true);
-  else throw new CliError('Use migrate, seed, create-admin ou recover-admin.');
+  else if(command==='google-admin') await administratorGoogle();
+  else throw new CliError('Use migrate, seed, create-admin, recover-admin ou google-admin.');
 } finally { if(databaseConfigured())await database().end(); }}
 main().catch(error=>{console.error(safeFailure(error));process.exitCode=1;});

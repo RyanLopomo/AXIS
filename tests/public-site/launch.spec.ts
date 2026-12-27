@@ -20,7 +20,9 @@ test("public documents describe the site without publishing app audit or commerc
   for (const path of ["/privacidade", "/termos", "/axisclipes"]) {
     const errors: string[] = [];
     page.on("pageerror", error => errors.push(error.message));
-    await page.goto(path);
+    // Espera a rede terminar: trocar de página com uma chamada em curso faz o WebKit
+    // registrar o corte como erro de página.
+    await page.goto(path, { waitUntil: "networkidle" });
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await expect(page.locator("body")).not.toContainText(/MINUTA PARA REVISÃO|relatório recebido|campos pendentes|REQUIRES_REVIEW|OLLAMA_URL|30 dias de inatividade/i);
     const links = await page.locator('a[href^="mailto:"]').evaluateAll(items => items.map(item => item.getAttribute("href")));

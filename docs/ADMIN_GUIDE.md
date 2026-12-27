@@ -2,7 +2,7 @@
 
 ## Primeiro administrador
 
-No terminal local, entre na pasta do site. Copie `.env.example` para `.env.local` sem sobrescrever uma configuração existente. Defina um PostgreSQL persistente e uma chave `AXIS_SECRET` de 32 bytes aleatórios em base64. Guarde a chave em cofre e backup protegido; ela assina autorizações e protege tokens de recuperação. O acesso administrativo usa e-mail e senha, sem aplicativo autenticador.
+No terminal local, entre na pasta do site. Copie `.env.example` para `.env.local` sem sobrescrever uma configuração existente. Defina um PostgreSQL persistente e uma chave `AXIS_SECRET` de 32 bytes aleatórios em base64. Guarde a chave em cofre e backup protegido; ela assina autorizações e protege tokens de recuperação. O acesso administrativo usa a conta Google autorizada ou e-mail e senha, sem aplicativo autenticador.
 
 ```powershell
 npm.cmd ci --ignore-scripts
@@ -13,11 +13,26 @@ npm.cmd run admin:create
 
 O comando exige terminal interativo e solicita e-mail, senha e confirmação da senha, ambas sem eco. A conta é gravada após as duas senhas coincidirem. Não existe cadastro público nem senha padrão. Um segundo bootstrap é bloqueado.
 
-Use senha exclusiva de 15 a 128 caracteres. Padrões comuns/repetidos e palavras como "senha" e "password" são rejeitados; recuperação offline verifica histórico de senhas. O terminal explica a recusa ou divergência e permite até três tentativas. Entrada e saída precisam ser interativas: não use pipes nem redirecione a saída para arquivo. A conta local de desenvolvimento ainda precisa ser criada pelo proprietário; credenciais dos screenshots pertencem exclusivamente ao schema sintético de testes.
+Use senha exclusiva de 10 a 128 caracteres. Padrões comuns/repetidos e palavras como "senha" e "password" são rejeitados; recuperação offline verifica histórico de senhas. O terminal explica a recusa ou divergência e permite até três tentativas. Entrada e saída precisam ser interativas: não use pipes nem redirecione a saída para arquivo. A conta local de desenvolvimento ainda precisa ser criada pelo proprietário; credenciais dos screenshots pertencem exclusivamente ao schema sintético de testes.
+
+## Entrar com Google
+
+1. No Google Cloud, crie um cliente OAuth do tipo "Aplicativo da Web" e cadastre os endereços de retorno exatos: `<SITE_URL>/api/admin/google/callback` (painel) e `<SITE_URL>/api/auth/google/callback` (clientes do minijogo).
+2. Preencha `GOOGLE_CLIENT_ID` e `GOOGLE_CLIENT_SECRET` no `.env.local`. Sem eles, o botão não aparece e a senha continua funcionando.
+3. Com a conta administrativa já criada, autorize o Gmail e faça o primeiro acesso logo em seguida:
+
+```powershell
+npm.cmd run db:migrate
+npm.cmd run admin:google
+```
+
+O primeiro acesso precisa acontecer em até 1 hora (depois disso, repita o comando) e grava o identificador fixo da conta Google; depois disso só ele vale, mesmo que o e-mail mude. O e-mail precisa ser `@gmail.com` ou de um domínio Google Workspace. O mesmo comando troca a conta ou a retira (`REMOVER`), encerrando as sessões abertas. Recuperar a senha com `admin:recover` não retira o acesso do Google: se a conta Google for invadida, execute `admin:google` e responda `REMOVER`.
+
+Mantenha a verificação em duas etapas ligada na conta Google: o painel não consegue conferir isso.
 
 ## Operação
 
-Abra `/admin`. Informe e-mail e senha. Sessões duram até oito horas e podem ser encerradas individualmente ou em conjunto em Segurança. Operações sensíveis exigem nova confirmação da senha, com validade de cinco minutos. Tentativas de login e de confirmação são limitadas no servidor.
+Abra `/admin`. Use "Entrar com Google" ou e-mail e senha. Sessões duram até oito horas e podem ser encerradas individualmente ou em conjunto em Segurança. Operações sensíveis exigem confirmação da senha do painel, também para quem entrou com Google, com validade de cinco minutos. Tentativas de login e de confirmação são limitadas no servidor.
 
 A migration `005_password_only_admin.sql` remove as chaves antigas e revoga sessões existentes. Senhas, produtos e histórico financeiro são preservados. As colunas antigas ficam nulas para manter compatibilidade com o histórico imutável das migrations; não são usadas na autenticação. Senhas antigas fora da política atual exigem `admin:recover`, com mensagem explícita, antes de entrar.
 

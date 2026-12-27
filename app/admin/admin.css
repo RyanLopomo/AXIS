@@ -13,3 +13,7 @@
 .game-form-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.game-form-grid input[type=color]{padding:4px;cursor:pointer}
 .game-error{color:#fbacac;font-weight:600}.axis-admin[data-admin-theme=light] .game-error{color:#a01c25}
 @media(max-width:760px){.game-form-grid{grid-template-columns:1fr 1fr}}.game-conflict{padding:14px;border:1px solid #f59e0b;border-radius:8px;background:#f59e0b14}.game-conflict p{margin-bottom:10px}
+
+/* Login com Google */
+.axis-admin .google-login{width:100%;font-weight:650;background:#fff;color:#1f1f1f;border-color:#747775}
+.login-divider{display:flex;align-items:center;gap:12px;margin:18px 0!important;color:var(--admin-muted);font-size:.85rem}.login-divider::before,.login-divider::after{content:"";flex:1;height:1px;background:var(--admin-border)}
