@@ -592,11 +592,48 @@
   }
 }
 
-/* No celular a foto fica abaixo do texto, alinhada às margens do conteúdo. */
+/* Celular e tablet: a foto vai de ponta a ponta e sobe por trás dos botões. O topo
+   (parede) e a base (mesa) se dissolvem no fundo do site, sem moldura aparente. */
 @media (max-width: 899px) {
+  .ed-home .ed-hero {
+    padding-bottom: 2.5rem;
+  }
+
+  .ed-home .ed-hero-grid {
+    position: relative;
+    z-index: 1;
+  }
+
   .ed-home .ed-hero-figure {
-    width: min(100% - 3rem, 80rem);
-    margin: 2.5rem auto 0;
+    position: relative;
+    z-index: 0;
+    /* [POSIÇÃO] Quanto a foto sobe por trás do texto. */
+    margin-top: clamp(-9rem, -16vw, -4rem);
+  }
+
+  .ed-home .ed-hero-figure .ed-figure-frame {
+    /* [TAMANHO] Mais alta no celular, mais larga no tablet. */
+    aspect-ratio: 1;
+    border-radius: 0;
+    background: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgb(0 0 0 / 0.35) 14%, #000 32%, #000 68%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, rgb(0 0 0 / 0.35) 14%, #000 32%, #000 68%, transparent 100%);
+  }
+
+  /* [ENQUADRAMENTO] Monitor inteiro e a pessoa ao lado. */
+  .ed-home .ed-hero-figure :is(.ed-figure-frame img, .rd-section-video.is-overlay) {
+    object-position: 92% 50%;
+  }
+
+  .ed-home .ed-hero-figure figcaption {
+    position: relative;
+    margin: 0.25rem 1.5rem 0;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 899px) {
+  .ed-home .ed-hero-figure .ed-figure-frame {
+    aspect-ratio: 6 / 5;
   }
 }
 

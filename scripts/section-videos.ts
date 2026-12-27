@@ -216,19 +216,38 @@ const end=$('#end');end.style.opacity=ease(p(t,7.4,8));end.style.transform='scal
 // ---------- Início: a foto da seção com o ASTOCK real rodando na tela ----------
 // Cantos da tela do monitor, medidos em cada foto (1536 x 1024).
 const heroScreens = { dark: [[611, 319], [1134.5, 321.6], [1133.6, 650.6], [612.5, 668]], light: [[600, 323], [1211.5, 323], [1214, 690], [601, 691]] };
+// Luz e sombra da cena, em coordenadas da foto: [centro x, centro y, largura, altura, força].
+// contact = sombra de contato (oclusão) sob cada objeto; light = luz que a tela e o ambiente espalham.
+const heroLight = {
+  dark: {
+    contact: [[890, 772, 330, 54, .75], [702, 868, 190, 46, .7], [490, 822, 210, 50, .7], [985, 856, 400, 54, .55], [1246, 738, 150, 34, .5], [872, 700, 720, 120, .4]],
+    light: [[872, 470, 1250, 900, '48,110,205', .24], [900, 800, 620, 90, '150,190,255', .1], [1300, 480, 420, 620, '120,170,240', .1]],
+    vignette: 'radial-gradient(75% 80% at 60% 52%,#fff 45%,#7c86a0 100%)', shade: 'radial-gradient(95% 95% at 46% 40%,#eef2fa 20%,#aab6cd 100%)',
+  },
+  light: {
+    contact: [[895, 800, 340, 50, .42], [585, 880, 190, 44, .4], [492, 828, 200, 46, .4], [960, 868, 460, 52, .32], [905, 745, 760, 120, .16]],
+    light: [[1420, 120, 1300, 1000, '255,236,205', .42], [905, 845, 760, 110, '255,255,255', .2]],
+    vignette: 'radial-gradient(85% 90% at 66% 42%,#fff 45%,#cdd3da 100%)', shade: 'linear-gradient(200deg,#fff 30%,#e3e9f0 100%)',
+  },
+};
 function heroScene(_language: Language, theme: Theme) {
   const shots = ['03-produtos', '27-lotes-validades', '33-relatorios', '01-dashboard'];
-  return `<!doctype html><meta charset="utf-8"><style>*{margin:0}body{width:1536px;height:1024px;overflow:hidden;background:#000}#scene{position:absolute;inset:0;transform-origin:58% 48%}#photo{position:absolute;width:1536px;height:1024px}
-#screen{position:absolute;left:0;top:0;width:1200px;height:750px;overflow:hidden;transform-origin:0 0;filter:brightness(${theme === 'dark' ? .95 : 1})}#screen img{position:absolute;left:0;top:0;width:1200px}
+  const mood = heroLight[theme];
+  const spot = ([x, y, w, h]: (number | string)[], paint: string) => `<div class="spot" style="left:${Number(x) - Number(w) / 2}px;top:${Number(y) - Number(h) / 2}px;width:${w}px;height:${h}px;background:${paint}"></div>`;
+  const lighting = `<div class="blend" style="mix-blend-mode:multiply">${mood.contact.map(item => spot(item, `radial-gradient(closest-side,rgba(6,8,16,${item[4]}),rgba(6,8,16,${item[4] * .45}) 50%,transparent)`)).join('')}</div>
+<div class="blend" style="mix-blend-mode:screen">${mood.light.map(item => spot(item, `radial-gradient(closest-side,rgba(${item[4]},${item[5]}),transparent)`)).join('')}</div>
+<div class="blend" style="mix-blend-mode:multiply;background:${mood.vignette}"></div>`;
+  return `<!doctype html><meta charset="utf-8"><style>*{margin:0}.blend{position:absolute;inset:0;pointer-events:none}.spot{position:absolute}#shade{position:absolute;left:0;top:0;width:1200px;height:750px;transform-origin:0 0;mix-blend-mode:multiply}body{width:1536px;height:1024px;overflow:hidden;background:#000}#scene{position:absolute;inset:0;transform-origin:58% 48%}#photo{position:absolute;width:1536px;height:1024px}
+#screen{position:absolute;left:0;top:0;width:1200px;height:750px;overflow:hidden;transform-origin:0 0;filter:brightness(1)}#screen img{position:absolute;left:0;top:0;width:1200px}
 #lamp{position:absolute;left:1000px;top:210px;width:520px;height:460px;background:radial-gradient(closest-side,rgba(255,176,84,.34),transparent);mix-blend-mode:screen}</style>
-<div id="scene"><img id="photo" src="${picture(`photos/hero-${theme}.webp`)}"><div id="screen">${shots.map(shot => `<img src="${picture(`Astock/web/${shot}.webp`)}">`).join('')}</div>${theme === 'dark' ? '<div id="lamp"></div>' : ''}</div>
+<div id="scene"><img id="photo" src="${picture(`photos/hero-${theme}.webp`)}"><div id="screen">${shots.map(shot => `<img src="${picture(`Astock/web/${shot}.webp`)}">`).join('')}</div>${theme === 'dark' ? '<div id="lamp"></div>' : ''}${lighting}<div id="shade" style="background:${mood.shade};box-shadow:inset 0 0 26px rgba(10,16,30,.28)"></div></div>
 <script>
 const END=14,all=s=>[...document.querySelectorAll(s)],p=(t,a,b)=>Math.min(1,Math.max(0,(t-a)/(b-a))),smooth=v=>v*v*(3-2*v);
 // Homografia: leva o retângulo da captura aos quatro cantos do monitor.
 function warp(w,h,[a,b,c,d]){const dx1=b[0]-c[0],dy1=b[1]-c[1],dx2=d[0]-c[0],dy2=d[1]-c[1],sx=a[0]-b[0]+c[0]-d[0],sy=a[1]-b[1]+c[1]-d[1],det=dx1*dy2-dx2*dy1,g=(sx*dy2-dx2*sy)/det,k=(dx1*sy-sx*dy1)/det;
 return 'matrix3d('+[(b[0]-a[0]+g*b[0])/w,(b[1]-a[1]+g*b[1])/w,0,g/w,(d[0]-a[0]+k*d[0])/h,(d[1]-a[1]+k*d[1])/h,0,k/h,0,0,1,0,a[0],a[1],0,1].join()+')'}
-document.querySelector('#screen').style.transform=warp(1200,750,${JSON.stringify(heroScreens[theme])});
-// Começa e termina na foto original, para emendar com a imagem da página e consigo mesmo.
+document.querySelector('#screen').style.transform=document.querySelector('#shade').style.transform=warp(1200,750,${JSON.stringify(heroScreens[theme])});
+// Começa e termina no quadro da capa, para emendar com a imagem da página e consigo mesmo.
 window.frame=t=>{const loop=Math.sin(Math.PI*t/END)**2;document.querySelector('#scene').style.transform='scale('+(1+.045*loop)+')';
   all('#screen img').forEach((e,i)=>{const a=1.4+i*2.9;e.style.opacity=smooth(p(t,a,a+.5))*(i===3?1-smooth(p(t,12.6,13.4)):1);e.style.transform='translateY('+(-150*smooth(p(t,a+.7,a+2.6)))*(i===3?0:1)+'px)'});
   const lamp=document.querySelector('#lamp');if(lamp)lamp.style.opacity=loop*(.75+.25*Math.sin(t*Math.PI*2))};
@@ -238,7 +257,7 @@ window.ready=Promise.all(all('img').map(i=>i.decode())).then(()=>window.frame(0)
 
 type Section = { html: (language: Language, theme: Theme) => string; width: number; height: number; scale: number; duration: number; poster: number; localized: boolean; crf: number };
 const sections: Record<string, Section> = {
-  inicio: { html: heroScene, width: 1536, height: 1024, scale: 0.9375, duration: 14, poster: 0, localized: false, crf: 27 },
+  inicio: { html: heroScene, width: 1536, height: 1024, scale: 0.9375, duration: 14, poster: 0, localized: false, crf: 25 },
   sobre: { html: aboutScene, width: 360, height: 450, scale: 2, duration: 13, poster: 3.4, localized: true, crf: 24 },
   proposta: { html: proposalScene, width: 360, height: 450, scale: 2, duration: 13, poster: 2, localized: true, crf: 24 },
   servicos: { html: servicesScene, width: 360, height: 450, scale: 2, duration: 15.2, poster: 1, localized: true, crf: 30 },
@@ -265,8 +284,7 @@ async function render(browser: Browser, id: string, language: Language, theme: T
     await tab.close();
     return;
   }
-  // A seção inicial usa a própria foto como capa.
-  if (section.localized) await sharp(await shot(section.poster, 'png')).webp({ quality: 86 }).toFile(`${name}.webp`);
+  await sharp(await shot(section.poster, 'png')).webp({ quality: 86 }).toFile(`${name}.webp`);
   const encoder = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
     '-c:v', 'libx264', '-threads', '2', '-preset', 'slow', '-crf', String(section.crf), '-vf', 'scale=in_range=full:out_range=tv,format=yuv420p', '-movflags', '+faststart', '-an', `${name}.mp4`], { stdio: ['pipe', 'inherit', 'inherit'] });
   const finished = new Promise<void>((resolve, reject) => {

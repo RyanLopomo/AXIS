@@ -23,7 +23,7 @@ test("every section except projects has a described video without controls", asy
 
 test("all video files are served", async ({ request }) => {
   const files = sections.flatMap(name => (name === "inicio" ? [""] : ["-pt", "-en"]).flatMap(language => ["dark", "light"].flatMap(theme =>
-    (name === "inicio" ? ["mp4"] : ["mp4", "webp"]).map(type => `/videos/${name}${language}-${theme}.${type}`))));
+    ["mp4", "webp"].map(type => `/videos/${name}${language}-${theme}.${type}`))));
   for (const file of files) expect((await request.head(file)).status(), file).toBe(200);
 });
 

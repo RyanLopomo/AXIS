@@ -83,10 +83,11 @@ export function Hero() {
         </div>
       </div>
 
-      {/* No desktop a foto vira fundo da seção (ver editorial.css); no celular fica abaixo do texto. */}
+      {/* No desktop a foto vira fundo da seção (ver editorial.css); no celular e no tablet
+          fica atrás dos botões e desce até a base, sem moldura. */}
       <figure className="ed-figure ed-hero-figure">
         <div className="ed-figure-frame">
-          <Image src={figure} alt="" fill priority sizes="(max-width: 899px) 92vw, 74vw" />
+          <Image src={figure} alt="" fill priority sizes="(max-width: 899px) 170vw, 74vw" />
           <SectionVideo name="inicio" localized={false} decorative />
         </div>
         <figcaption>{copy.caption}</figcaption>

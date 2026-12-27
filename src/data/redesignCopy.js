@@ -5,9 +5,10 @@
 // As seções existentes (portfólio, serviços, contato) continuam lendo
 // `translations.js`, para que as edições feitas pelo painel admin valham.
 
+// Capas do vídeo do início, geradas por scripts/section-videos.ts a partir de /photos/hero-*.webp.
 export const redesignImages = {
-  heroDark: "/photos/hero-dark.webp",
-  heroLight: "/photos/hero-light.webp",
+  heroDark: "/videos/inicio-dark.webp",
+  heroLight: "/videos/inicio-light.webp",
 };
 
 // Funil de contato (2 etapas curtas e a tela de recompensa). Para ativar o jogo, basta preencher `minigameUrl`
