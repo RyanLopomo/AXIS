@@ -35,6 +35,139 @@ const clamp = (value) => Math.min(1, Math.max(0, value));
 const lerp = (from, to, t) => from + (to - from) * t;
 const ease = (t) => t * t * (3 - 2 * t);
 
+// ============================================================================
+// FUNDO "ANTIGRAVIDADE" DA ABERTURA (inspirado em React Bits "Antigravity")
+// Os pontos da grade são partículas: perto do cursor elas saem do lugar, giram
+// em anel em volta dele e acendem; longe, voltam com mola para a grade.
+// O cursor é lido na janela inteira, então funciona também sobre a logo e o texto.
+// Com "reduzir movimento" ou tela de toque, fica a grade parada do CSS.
+// ============================================================================
+// EDITAR AQUI
+const GRAVITY = {
+  gap: 44, // distância entre pontos (px), igual à grade do CSS
+  ring: 95, // raio do anel em volta do cursor (px)
+  reach: 260, // até onde o cursor puxa os pontos (px)
+  spin: 0.6, // velocidade de giro do anel (voltas por segundo, aprox.)
+  wave: 10, // ondulação do anel (px)
+  stiffness: 0.08, // força da mola (maior = mais rápido)
+  damping: 0.82, // amortecimento (menor = para mais rápido)
+  dot: 1.1, // raio do ponto parado (px)
+  dotActive: 2.6, // raio do ponto aceso (px)
+};
+
+function DotGlow() {
+  const ref = useRef(null);
+  useEffect(() => {
+    const canvas = ref.current;
+    if (!canvas) return undefined;
+    const motion = window.matchMedia("(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)");
+    if (!motion.matches) return undefined;
+    const context = canvas.getContext("2d");
+    if (!context) return undefined;
+    canvas.dataset.active = "true";
+    const styles = getComputedStyle(canvas);
+    const accent = styles.getPropertyValue("--rd-accent").trim() || "#22d3ee";
+    const base = styles.color || "rgba(255,255,255,0.09)";
+    let width = 0;
+    let height = 0;
+    let points = [];
+    let pointer = null;
+    let strength = 0; // 0..1, sobe quando o cursor entra e cai quando sai
+    let frame = 0;
+    let visible = true;
+    const start = performance.now();
+
+    function layout() {
+      const ratio = Math.min(2, window.devicePixelRatio || 1);
+      width = canvas.clientWidth;
+      height = canvas.clientHeight;
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      points = [];
+      for (let y = GRAVITY.gap / 2; y < height + GRAVITY.gap; y += GRAVITY.gap) {
+        for (let x = GRAVITY.gap / 2; x < width + GRAVITY.gap; x += GRAVITY.gap) {
+          points.push({ hx: x, hy: y, x, y, vx: 0, vy: 0 });
+        }
+      }
+    }
+
+    function draw(now) {
+      frame = 0;
+      const time = (now - start) / 1000;
+      strength += ((pointer ? 1 : 0) - strength) * 0.08;
+      context.clearRect(0, 0, width, height);
+      for (const point of points) {
+        let tx = point.hx;
+        let ty = point.hy;
+        let pull = 0;
+        if (pointer && strength > 0.01) {
+          const dx = point.hx - pointer.x;
+          const dy = point.hy - pointer.y;
+          const distance = Math.hypot(dx, dy);
+          if (distance < GRAVITY.reach) {
+            const t = 1 - distance / GRAVITY.reach;
+            pull = t * t * (3 - 2 * t) * strength; // suaviza a borda
+            const angle = Math.atan2(dy, dx) + time * GRAVITY.spin * Math.PI * 2 * 0.25;
+            const radius = GRAVITY.ring + Math.sin(angle * 6 + time * 3) * GRAVITY.wave + distance * 0.25;
+            tx = point.hx + (pointer.x + Math.cos(angle) * radius - point.hx) * pull;
+            ty = point.hy + (pointer.y + Math.sin(angle) * radius - point.hy) * pull;
+          }
+        }
+        point.vx = (point.vx + (tx - point.x) * GRAVITY.stiffness) * GRAVITY.damping;
+        point.vy = (point.vy + (ty - point.y) * GRAVITY.stiffness) * GRAVITY.damping;
+        point.x += point.vx;
+        point.y += point.vy;
+        const glow = Math.min(1, pull * 1.4 + Math.hypot(point.vx, point.vy) * 0.04);
+        context.beginPath();
+        context.arc(point.x, point.y, GRAVITY.dot + (GRAVITY.dotActive - GRAVITY.dot) * glow, 0, Math.PI * 2);
+        if (glow > 0.02) {
+          context.fillStyle = accent;
+          context.globalAlpha = 0.25 + glow * 0.75;
+          context.shadowColor = accent;
+          context.shadowBlur = 10 * glow;
+        } else {
+          context.fillStyle = base;
+          context.globalAlpha = 1;
+          context.shadowBlur = 0;
+        }
+        context.fill();
+      }
+      context.globalAlpha = 1;
+      context.shadowBlur = 0;
+      if (visible) frame = window.requestAnimationFrame(draw);
+    }
+
+    const run = () => { if (!frame && visible) frame = window.requestAnimationFrame(draw); };
+    const onMove = (event) => {
+      const box = canvas.getBoundingClientRect();
+      pointer = { x: event.clientX - box.left, y: event.clientY - box.top };
+    };
+    const onLeave = () => { pointer = null; };
+    const resize = new ResizeObserver(layout);
+    // Some ao rolar para o site: para de desenhar quando a abertura sai da tela.
+    const seen = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) run();
+    });
+    layout();
+    resize.observe(canvas);
+    seen.observe(canvas);
+    window.addEventListener("pointermove", onMove, { passive: true });
+    document.documentElement.addEventListener("pointerleave", onLeave);
+    run();
+    return () => {
+      delete canvas.dataset.active;
+      resize.disconnect();
+      seen.disconnect();
+      window.removeEventListener("pointermove", onMove);
+      document.documentElement.removeEventListener("pointerleave", onLeave);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
+  return <canvas ref={ref} className="ax-intro-glow" aria-hidden="true" />;
+}
+
 function Splash() {
   const { language } = useSitePreferences();
   const words = translations[language].hero.words;
@@ -73,6 +206,7 @@ function Splash() {
 
   return (
     <MotionConfig reducedMotion="user">
+    <DotGlow />
     <div className="ax-intro-splash-inner">
       <motion.div
         initial={{ opacity: 0, y: 64, scale: 0.96 }}

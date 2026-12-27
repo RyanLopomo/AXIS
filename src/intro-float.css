@@ -146,3 +146,22 @@
   transform: none;
   transition: none;
 }
+
+/* Fundo "antigravidade" da abertura (DotGlow em IntroExpand.jsx).
+   Quando o canvas está ativo, ele desenha a grade e a grade do CSS some. */
+.ax-intro-glow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  color: color-mix(in srgb, var(--axis-fg) 9%, transparent);
+}
+
+.ax-intro-splash:has(.ax-intro-glow[data-active]) {
+  background:
+    radial-gradient(ellipse 42% 48% at 50% 44%, color-mix(in srgb, var(--rd-accent) 16%, transparent), transparent 70%),
+    var(--axis-bg);
+}
+
+.ax-intro-splash-inner { position: relative; }
