@@ -10,6 +10,7 @@ const DEDICATED_PRODUCT_ROUTES = { astock: "/astock", axisclipes: "/axisclipes" 
 
 const STATIC_ROUTES = [
   { path: "/", changeFrequency: "monthly", priority: 1 },
+  { path: "/criacao-de-sites-em-jundiai", changeFrequency: "monthly", priority: 0.9 },
   { path: "/astock", changeFrequency: "monthly", priority: 0.8 },
   { path: "/axisclipes", changeFrequency: "monthly", priority: 0.8 },
   { path: "/privacidade", changeFrequency: "yearly", priority: 0.3 },

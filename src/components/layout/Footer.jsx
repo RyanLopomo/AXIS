@@ -34,6 +34,8 @@ export function Footer() {
           {company.supportEmail && company.supportEmail !== company.privacyEmail && <a href={`mailto:${company.supportEmail}`} className="inline-flex min-h-11 items-center transition hover:text-cyan-300">{language === "en" ? "Support" : "Suporte"}</a>}
           <a href={`mailto:${company.privacyEmail}`} className="inline-flex min-h-11 items-center transition hover:text-cyan-300">{company.privacyEmail}</a>
           <a href={institutionalData.officialWebsite} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center transition hover:text-cyan-300">{language === "en" ? "Official website" : "Site oficial"}</a>
+          {/* Página de texto sobre o serviço, fora do menu. */}
+          <a href="/criacao-de-sites-em-jundiai" className="inline-flex min-h-11 items-center transition hover:text-cyan-300">{language === "en" ? "Websites in Jundiaí" : "Criação de sites em Jundiaí"}</a>
           {/* Link de política de privacidade. */}
           <a href="/privacidade" className="inline-flex min-h-11 items-center transition hover:text-cyan-300">{content.privacy}</a>
 
