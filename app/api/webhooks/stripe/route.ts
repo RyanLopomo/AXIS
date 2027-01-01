@@ -1,8 +1,11 @@
+import { after } from 'next/server';
 import { endpoint, respond, HttpError, bodyBytes } from '../../../../src/server/security';
 import { stripeClient } from '../../../../src/server/providers';
 import { reconcilePayment } from '../../../../src/server/orders';
+import { flushOutbox } from '../../../../src/server/recovery';
 import type Stripe from 'stripe';
 export const runtime='nodejs';
+export const maxDuration=60;
 export async function POST(request:Request){return endpoint(async()=>{
   if(Number(request.headers.get('content-length')||0)>262144)throw new HttpError(413,'Evento muito grande.');
   const raw=await bodyBytes(request,262144);
@@ -11,7 +14,8 @@ export async function POST(request:Request){return endpoint(async()=>{
   if(event.account && event.account!==process.env.STRIPE_ACCOUNT_ID)throw new HttpError(400,'Conta divergente.');
   if(event.type.startsWith('checkout.session.')) {
     const session=event.data.object as Stripe.Checkout.Session;
-    return respond(await reconcilePayment('stripe',session.id,event.id,event.type));
+    const result=await reconcilePayment('stripe',session.id,event.id,event.type);
+    after(flushOutbox);return respond(result);
   }
   if(event.type.startsWith('charge.')) {
     const object=event.data.object as unknown as {payment_intent?:string;charge?:string};

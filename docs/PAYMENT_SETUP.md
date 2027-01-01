@@ -40,6 +40,8 @@ A assinatura é validada por `WebhookSignatureValidator`, incluindo limite tempo
 
 O painel permite reconciliar um pedido. `/api/maintenance` exige `Authorization: Bearer <CRON_SECRET>` e pode ser chamado por agendador do ambiente, com intervalo e custo aprovados pelo proprietário. Nenhum agendamento externo foi ativado nesta execução.
 
+Desde 01/01/2027, a fila de e-mails é processada logo após a resposta da recuperação de acesso, dos webhooks e da reconciliação no painel (`flushOutbox`). O envio imediato não substitui `/api/maintenance`: sem agendamento, um e-mail que falhar só é tentado de novo quando outra dessas rotas for usada. Estado: PASS local, com PostgreSQL 18.7 e respostas simuladas de Mercado Pago e Resend; envio real e webhook real NOT TESTED.
+
 Timeout ao criar checkout deixa tentativa incerta e impede repetição automática. Reembolso exige reautenticação recente, confirmação `REEMBOLSAR`, saldo disponível e chave idempotente. Reembolso incerto continua reservado; verificar no provedor antes de qualquer nova solicitação. Cobranças adicionais são registradas para revisão, sem reembolso automático.
 
 Produção exige nova auditoria, aprovação explícita do proprietário e configuração protegida de `PAYMENT_ENV=live` e `LIVE_PAYMENTS_APPROVED=true`. Nenhuma dessas ações foi executada.

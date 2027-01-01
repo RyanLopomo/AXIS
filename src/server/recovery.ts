@@ -42,6 +42,11 @@ export async function sendOutbox(limit=5,deadline=Date.now()+45000){
     }catch{await query("UPDATE email_outbox SET attempts=attempts+1,next_attempt_at=now()+power(2,attempts)*interval '1 minute' WHERE id=$1",[row.id],client);}
   },deadline);return {sent,blocked:false};
 }
+// Executado após a resposta das rotas que enfileiram e-mails. Falhas mantêm o item na fila
+// e nunca afetam a confirmação de pagamento já gravada.
+export async function flushOutbox(){
+  try{await sendOutbox(3,Date.now()+30000);}catch{console.error('axis.email.flush_failed');}
+}
 export function verifyCron(request:Request){
   const secret=process.env.CRON_SECRET;if(!secret || !equal(request.headers.get('authorization')||'','Bearer '+secret))throw new HttpError(401,'Não autorizado.');
 }
