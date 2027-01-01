@@ -15,7 +15,7 @@ import { canTransition, cents } from '../../src/server/payment-state';
 import { startCheckout as checkoutService, applyVerifiedPayment, orderToken, verifyOrderAccess, authorizeDownload, reconcilePayment, requestRefund } from '../../src/server/orders';
 import { validateMedia, signedObject } from '../../src/server/storage';
 import { verifyMercadoSignature, paymentConfiguration, validateMercadoEnvironment, type VerifiedPayment } from '../../src/server/providers';
-import { consumeRecovery, verifyCron, sendOutbox } from '../../src/server/recovery';
+import { consumeRecovery, verifyCron, sendOutbox, flushOutbox } from '../../src/server/recovery';
 import { GET as adminGET, POST as adminPOST } from '../../app/api/admin/[...path]/route';
 
 const source=process.env.DATABASE_URL!;const sourceUrl=new URL(source);const schema='axis_test_'+randomBytes(6).toString('hex');
@@ -196,6 +196,20 @@ test('Mercado Pago refuses production credentials/accounts in sandbox and test a
 test('email worker defers external I/O when execution budget is exhausted',async()=>{
   process.env.RESEND_API_KEY='synthetic-not-used';process.env.EMAIL_FROM='synthetic@example.invalid';const fetch=mock.method(globalThis,'fetch',()=>Promise.reject(new Error('No network allowed')));
   try{assert.deepEqual(await sendOutbox(5,Date.now()-1),{sent:0,blocked:false});assert.equal(fetch.mock.callCount(),0);}finally{fetch.mock.restore();delete process.env.RESEND_API_KEY;delete process.env.EMAIL_FROM;}
+});
+test('confirmed purchase email is delivered once by the post-response flush and survives provider failures',async()=>{
+  await query('UPDATE email_outbox SET sent_at=now() WHERE sent_at IS NULL');
+  process.env.RESEND_API_KEY='synthetic-not-used';process.env.EMAIL_FROM='synthetic@example.invalid';let available=false;const sent:{to:string[];text:string}[]=[];
+  const fetch=mock.method(globalThis,'fetch',async(_url:unknown,init?:RequestInit)=>{if(!available)return new Response('{}',{status:500});sent.push(JSON.parse(String(init?.body)));return new Response('{}',{status:200});});
+  try{
+    const f=await fixture();await applyVerifiedPayment(f.verified,randomUUID(),'synthetic');
+    const row=async()=>(await query("SELECT * FROM email_outbox WHERE recipient=(SELECT c.email FROM customers c JOIN orders o ON o.customer_id=c.id WHERE o.id=$1)",[f.id])).rows[0];
+    await flushOutbox();assert.equal((await row()).sent_at,null);assert.equal((await row()).attempts,1);
+    assert.equal((await query('SELECT status FROM orders WHERE id=$1',[f.id])).rows[0].status,'approved');
+    available=true;await query('UPDATE email_outbox SET next_attempt_at=now() WHERE id=$1',[(await row()).id]);
+    await Promise.all([flushOutbox(),flushOutbox()]);await flushOutbox();
+    assert.ok((await row()).sent_at);assert.equal(sent.length,1);assert.deepEqual(sent[0].to,[(await row()).recipient]);assert.match(sent[0].text,new RegExp('/compra/'+f.id));
+  }finally{fetch.mock.restore();delete process.env.RESEND_API_KEY;delete process.env.EMAIL_FROM;}
 });
 test('audit is append-only and transactions roll back on interruption',async()=>{await assert.rejects(()=>query('DELETE FROM audit_logs'));await assert.rejects(()=>transaction(async client=>{await query("INSERT INTO customers(id,email) VALUES($1,'rollback@example.invalid')",[randomUUID()],client);throw new Error('synthetic interruption');}));assert.equal((await query("SELECT 1 FROM customers WHERE email='rollback@example.invalid'")).rowCount,0);});
 test('database outage returns a private generic failure without claiming success',async()=>{

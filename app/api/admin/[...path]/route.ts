@@ -1,3 +1,4 @@
+import { after } from 'next/server';
 import { z } from 'zod';
 import { authorize, login, sessionCookie, reauthenticate } from '../../../../src/server/auth';
 import { query, transaction } from '../../../../src/server/db';
@@ -5,6 +6,7 @@ import { endpoint, respond, jsonBody, audit, HttpError, originCheck, bodyBytes }
 import { saveProduct, productAction, saveSettings } from '../../../../src/server/catalog';
 import { paymentConfiguration, testProvider, pendingMercadoPayments, findStripeCheckout, type Provider } from '../../../../src/server/providers';
 import { reconcilePayment, requestRefund } from '../../../../src/server/orders';
+import { flushOutbox } from '../../../../src/server/recovery';
 import { uploadMedia, storageConfigured, deleteMediaObject, verifyInstaller } from '../../../../src/server/storage';
 import { randomUUID } from 'node:crypto';
 import { startAdminGoogle } from '../../../../src/server/admin-google';
@@ -123,7 +125,7 @@ export async function POST(request:Request,context:Context) {return endpoint(asy
       const ids=payment.provider==='mercadopago'?await pendingMercadoPayments(id):payment.remote_id?[payment.remote_id]:[];
       for(const remote of ids)await reconcilePayment(payment.provider as Provider,remote,'reconcile:'+randomUUID(),'manual.reconciliation');
     }
-    await audit(session.id,'order.reconciled',id);return respond({ok:true});
+    await audit(session.id,'order.reconciled',id);after(flushOutbox);return respond({ok:true});
   }
   if(path==='refund') {
     const data=z.object({paymentId:z.uuid(),amount:z.number().int().positive(),idempotencyKey:z.uuid(),confirmation:z.literal('REEMBOLSAR')}).strict().parse(input);
